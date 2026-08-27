@@ -1,0 +1,138 @@
+#!/bin/bash
+#BSUB -J DeepVariant_validation
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/output_dv.txt
+#BSUB -e /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/errors_dv.txt
+#BSUB -cwd /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/
+#BSUB -W 48:00    
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"             
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# Init Conda
+conda init
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_env
+
+# Paths
+HOME_DIR="/rsrch8/home/hlth_prof/mle8"
+PROJECT_DIR="${HOME_DIR}/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels"
+REF="${PROJECT_DIR}/ref/MB9081.fna"
+READS_BASE="${PROJECT_DIR}/truth_sets/simulated_reads"
+OUTPUT_DIR="${PROJECT_DIR}/deepvariant_output_raw"
+SIF_DIR="${HOME_DIR}/Thesis_Project/docker_images"
+
+mkdir -p "$OUTPUT_DIR"
+
+# -------------------------------
+# Function: alignment per sample
+# -------------------------------
+align_sample() {
+    QUALITY=$1
+    READS=$2
+
+    BASENAME=$(basename "$READS" .fastq.gz)
+    WORKDIR="${OUTPUT_DIR}/${QUALITY}/${BASENAME}"
+    mkdir -p "$WORKDIR"
+
+    BAM="${WORKDIR}/${BASENAME}.bam"
+
+    if [[ "$QUALITY" == "R9.4.1_Guppy_HAC" ]]; then
+        PRESET="map-ont"
+    else
+        PRESET="lr:hq"
+    fi
+
+    echo "📦 [$QUALITY] Aligning $BASENAME with $PRESET"
+
+    samtools fastq "$READS" | \
+        minimap2 -ax "$PRESET" "$REF" - | \
+        samtools view -Sb - | \
+        samtools sort -o "$BAM"
+
+    samtools index "$BAM"
+}
+export -f align_sample
+export REF OUTPUT_DIR
+
+# -------------------------------
+# Run alignments in parallel
+# -------------------------------
+MAX_PARALLEL=10
+JOBS=0
+for QUAL_DIR in "$READS_BASE"/*; do
+    QUALITY=$(basename "$QUAL_DIR")
+    for READS in "$QUAL_DIR"/*.fastq.gz; do
+        align_sample "$QUALITY" "$READS" &
+
+        ((JOBS++))
+        if [[ "$JOBS" -ge "$MAX_PARALLEL" ]]; then
+            wait
+            JOBS=0
+        fi
+    done
+done
+wait
+echo "✅ All alignments finished"
+
+# Deactivate bio env before Singularity
+conda deactivate
+module load singularity
+
+# ----------------------------
+# Step 2. DeepVariant (parallelized)
+# ----------------------------
+MAX_PARALLEL=8
+JOBS=0
+
+for QUAL_DIR in "$OUTPUT_DIR"/*; do
+    QUALITY=$(basename "$QUAL_DIR")
+
+    # Model type switch (if you later want nanopore2018 for albacore, keep here)
+    if [[ "$QUALITY" == "R9_Albacore" ]]; then
+        MODEL="ONT_R104"   # placeholder — adjust if DeepVariant supports nanopore2018
+    elif [[ "$QUALITY" == "R9.4.1_Guppy_HAC" ]]; then
+        MODEL="ONT_R104"
+    else
+        MODEL="ONT_R104"
+    fi
+
+    for WORKDIR in "$QUAL_DIR"/*; do
+        BASENAME=$(basename "$WORKDIR")
+        BAM="${OUTPUT_DIR}/${QUALITY}/${BASENAME}/${BASENAME}.bam"
+
+        # Skip if already finished
+        if [[ -f "${OUTPUT_DIR}/${QUALITY}/${BASENAME}/output.vcf.gz" ]]; then
+            echo "✅ Skipping $QUALITY/$BASENAME (already done)"
+            continue
+        fi
+
+        (
+        echo "🔬 Running DeepVariant on $QUALITY/$BASENAME with model $MODEL"
+
+        singularity exec \
+          --bind "${HOME_DIR}:/mnt" \
+          "${SIF_DIR}/deepvariant_1.9.0.sif" \
+          /opt/deepvariant/bin/run_deepvariant \
+          --model_type="${MODEL}" \
+          --ref="/mnt/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/ref/MB9081.fna" \
+          --reads="/mnt/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/deepvariant_output_raw/${QUALITY}/${BASENAME}/${BASENAME}.bam" \
+          --output_vcf="/mnt/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/deepvariant_output_raw/${QUALITY}/${BASENAME}/output.vcf.gz" \
+          --output_gvcf="/mnt/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/deepvariant_output_raw/${QUALITY}/${BASENAME}/output.g.vcf.gz" \
+          --intermediate_results_dir="/mnt/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/deepvariant_output_raw/${QUALITY}/${BASENAME}/intermediate" \
+          --num_shards=5 \
+          --vcf_stats_report
+        ) &
+
+        ((JOBS++))
+        if [[ "$JOBS" -ge "$MAX_PARALLEL" ]]; then
+            wait
+            JOBS=0
+        fi
+    done
+done
+
+wait
+echo "✅ DeepVariant pipeline completed."

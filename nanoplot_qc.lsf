@@ -1,0 +1,35 @@
+#!/bin/bash
+#BSUB -J NanoPlot
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/output_qc.txt
+#BSUB -e /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/errors_qc.txt
+#BSUB -cwd /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/
+#BSUB -W 24:00
+#BSUB -q medium
+#BSUB -n 16
+#BSUB -M 64
+#BSUB -R "rusage[mem=64]"
+
+conda init
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/.conda/envs/bioconda2
+
+HOME_DIR="/rsrch8/home/hlth_prof/mle8"
+PROJECT_DIR="$HOME_DIR/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels"
+SIMULATED_READS="$PROJECT_DIR/truth_sets/simulated_reads"
+
+# -------- QC for simulated reads --------
+QC_ROOT="$PROJECT_DIR/qc_reports"
+mkdir -p "$QC_ROOT"
+
+for QUALITY_DIR in "$SIMULATED_READS"/*; do
+    QUALITY=$(basename "$QUALITY_DIR")
+    for FQ in "$QUALITY_DIR"/*.fastq.gz; do
+        SAMPLE=$(basename "$FQ" .fastq.gz)
+        OUTDIR="$QC_ROOT/$QUALITY/$SAMPLE"
+        mkdir -p "$OUTDIR"
+        echo "📊 Running NanoPlot for $SAMPLE in $QUALITY"
+        NanoPlot --fastq "$FQ" --outdir "$OUTDIR" --threads 4 &
+    done
+done
+conda deactivate

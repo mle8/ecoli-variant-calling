@@ -1,0 +1,82 @@
+#!/bin/bash
+#BSUB -J Medaka_Consensus_Variants
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/output_medaka.txt
+#BSUB -e /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/errors_medaka.txt
+#BSUB -cwd /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+conda init
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_env
+
+# Force Medaka/PyTorch to CPU
+export CUDA_VISIBLE_DEVICES=""
+
+HOME_DIR="/rsrch8/home/hlth_prof/mle8"
+PROJECT_DIR="$HOME_DIR/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels"
+SIMULATED_READ_ROOT="$PROJECT_DIR/truth_sets/simulated_reads"
+REF_FASTA="$PROJECT_DIR/ref/MB9081.fna"
+
+# Absolute paths to models inside your env
+MODEL_DIR="/rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_env/lib/python3.10/site-packages/medaka/data"
+MODEL_R9_ALBACORE="${MODEL_DIR}/r941_min_hac_variant_g507_model_pt.tar.gz"
+MODEL_R9_GUPPY="${MODEL_DIR}/r941_e81_hac_variant_g514_model_pt.tar.gz"
+MODEL_R10_SUP="${MODEL_DIR}/r1041_e82_400bps_sup_variant_v5.0.0_model_pt.tar.gz"
+
+process_sample() {
+  FQ=$1
+  QUALITY=$2
+  SAMPLE=$(basename "$FQ" .fastq.gz)
+  CONS_OUT="$PROJECT_DIR/medaka_results/${QUALITY}/${SAMPLE}"
+  mkdir -p "$CONS_OUT"
+
+  # Choose correct model by QUALITY label
+  case "$QUALITY" in
+    *"R9_Albacore"*)
+      MODEL="$MODEL_R9_ALBACORE"
+      ;;
+    *"R9.4.1_Guppy_HAC"*)
+      MODEL="$MODEL_R9_GUPPY"
+      ;;
+    *"R10_K14_simplex_SUP"|*"R10_K14_duplex_SUP"|*"R10_K14_mixed_SUP"*)
+      MODEL="$MODEL_R10_SUP"
+      ;;
+    *)
+      echo "⚠️ Unknown QUALITY='$QUALITY', defaulting to R10 SUP model"
+      MODEL="$MODEL_R10_SUP"
+      ;;
+  esac
+
+  echo "🧬 [$(date)] Running medaka_variant on $SAMPLE with model=$MODEL (CPU only)"
+  medaka_variant -i "$FQ" -r "$REF_FASTA" -o "$CONS_OUT" -t 4 -m "$MODEL"
+
+  # Compress + index VCF
+  if [[ -f "$CONS_OUT/medaka.vcf" ]]; then
+    bgzip -f "$CONS_OUT/medaka.vcf"
+    tabix -p vcf "$CONS_OUT/medaka.vcf.gz"
+  else
+    echo "⚠️ medaka.vcf not found for sample $SAMPLE in $CONS_OUT"
+  fi
+}
+
+export -f process_sample
+export PROJECT_DIR REF_FASTA MODEL_R9_ALBACORE MODEL_R9_GUPPY MODEL_R10_SUP
+
+# Run in parallel batches of 8
+for QUALITY_DIR in "$SIMULATED_READ_ROOT"/*; do
+  QUALITY=$(basename "$QUALITY_DIR")
+
+  for FQ in "$QUALITY_DIR"/*.fastq.gz; do
+    process_sample "$FQ" "$QUALITY" &
+    [[ $(jobs -r | wc -l) -ge 10 ]] && wait
+  done
+done
+
+wait
+conda deactivate
