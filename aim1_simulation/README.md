@@ -65,6 +65,23 @@ Output meanings are critical:
 
 Every component uses `--glitches 10000,25,25`, `--junk_reads 1`, `--random_reads 1`, `--chimeras 1`, and disabled start/end adapter sequences. The mixed profile concatenates 64x simplex and 16x duplex output, for approximately 80x total. The R10 duplex profile is a Q30-like high-accuracy approximation, not a mechanistic duplex-chemistry simulation.
 
+## Software environments
+
+| Stage | Environment |
+| --- | --- |
+| Truth and mutant-reference generation | `environments/create_mutref.yaml` |
+| Badread simulation | `environments/badread.yaml` |
+
+The curated YAML files contain direct runtime requirements rather than every package present in the historical working environments. For example, recreate the truth-generation environment from the repository root with:
+
+```bash
+conda env create -f aim1_simulation/environments/create_mutref.yaml
+```
+
+The files in `environments/provenance/` are complete historical `conda list` snapshots retained only as version evidence; they are not intended as installation specifications. The create-mutref snapshot supports the versions pinned in its curated YAML. Its associated from-history export also listed `genome_updater` and `samtools`, but the preserved LSF supplies an existing donor with `-f` and the local script does not invoke SAMtools, so those unrelated or unnecessary packages are omitted. `ncbi-datasets-cli` is retained because the local script explicitly checks for its `datasets` executable even on this path. The much broader Badread working environment contained many tools from other analyses; only Python, Badread, and HTSlib (which supplies the script's final `bgzip` command) are included in the curated simulation environment.
+
+The Badread snapshot records Badread 0.4.1 installed from PyPI, matching the final manuscript. The manuscript also reports skani 0.2.1 and bcftools 1.21; these agree with the create-mutref snapshot. It does not report versions for the other truth-generation dependencies, whose pins therefore come from that historical snapshot.
+
 ## Later benchmark stages
 
 Later NanoPlot QC will summarize the simulated reads. In the final variant-calling benchmark, R9 profiles were aligned with Minimap2 `map-ont`, while R10 simplex, mixed, and duplex profiles used Minimap2 `lr:hq`. Clair3 was evaluated using its native `merge_output.vcf.gz`, without additional study-specific filtering. Final vcfdist v2.6.4 metrics used only unthresholded results (`Threshold = NONE`). Scripts and outputs for these later stages are intentionally outside this first pass.

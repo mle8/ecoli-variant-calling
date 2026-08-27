@@ -1,4 +1,4 @@
-# packages in environment at /rsrch8/home/hlth_prof/mle8/.conda/envs/bioconda1:
+# packages in the historical bioconda1 working environment used for Badread:
 #
 # Name                                   Version          Build                Channel
 _libgcc_mutex                            0.1              conda_forge          conda-forge
