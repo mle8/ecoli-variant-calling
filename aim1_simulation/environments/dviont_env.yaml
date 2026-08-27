@@ -1,0 +1,21 @@
+name: dviont_env
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - clair3=1.2.0
+  - minimap2=2.30
+  - winnowmap=2.03
+  - meryl=1.4.1
+  - samtools=1.21
+  - bcftools=1.21
+  - htslib=1.21
+  - biopython>=1.82
+  - pysam>=0.22
+  - whatshap>=1.7
+  - snpeff
+  - snp-dists
+  - parallel
+  - requests
+  - pip

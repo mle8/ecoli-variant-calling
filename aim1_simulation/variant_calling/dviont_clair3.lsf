@@ -17,6 +17,7 @@ READS_DIR="${READS_DIR:-$PROJECT_DIR/aim1_simulation/truth_sets/simulated_reads}
 REFERENCE="${REFERENCE:-$PROJECT_DIR/MB9081.fna}"
 OUTPUT_DIR="${OUTPUT_DIR:-$PROJECT_DIR/aim1_simulation/results/dviont_clair3}"
 DVIONT="${DVIONT:-dviont}"
+DVIONT_ENV="${DVIONT_ENV:-dviont_env}"
 MODEL_ROOT="${MODEL_ROOT:-/path/to/clair3_models}"
 ALIGNER="${ALIGNER:-minimap2}"       # minimap2 or winnowmap
 MODEL_NAME="${MODEL_NAME:-r1041_e82_400bps_sup_v430_bacteria_finetuned}"
@@ -41,14 +42,15 @@ process_sample() {
     # DviONT owns alignment, aligner-specific setup, and Clair3 execution.
     sample_out="$OUTPUT_DIR/$ALIGNER/$MODEL_NAME/$quality/$sample"
     mkdir -p "$(dirname "$sample_out")"
-    "$DVIONT" -o "$sample_out" -r "$REFERENCE" -i "$fastq" -t "$THREADS" \
+    conda run -n "$DVIONT_ENV" "$DVIONT" \
+        -o "$sample_out" -r "$REFERENCE" -i "$fastq" -t "$THREADS" \
         --aligner "$ALIGNER" --preset "$preset" \
         -m "$MODEL_NAME" -p "$MODEL_PATH" -s "$sample"
     # The benchmark input is $sample_out/clair3/merge_output.vcf.gz (native
     # Clair3 output), not a DviONT custom filtered/merged callset.
 }
 export -f process_sample
-export DVIONT REFERENCE OUTPUT_DIR ALIGNER MODEL_NAME MODEL_PATH THREADS
+export DVIONT DVIONT_ENV REFERENCE OUTPUT_DIR ALIGNER MODEL_NAME MODEL_PATH THREADS
 
 jobs=0
 for quality_dir in "$READS_DIR"/*; do

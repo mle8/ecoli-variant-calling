@@ -75,6 +75,7 @@ Every component uses `--glitches 10000,25,25`, `--junk_reads 1`, `--random_reads
 | Truth and mutant-reference generation | `environments/create_mutref.yaml` |
 | Badread simulation | `environments/badread.yaml` |
 | NanoPlot descriptive QC | `environments/nanoplot.yaml` |
+| DviONT / Clair3 | `environments/dviont_env.yaml` |
 | Minimap2/Winnowmap alignment before DeepVariant | `environments/deepvariant_alignment.yaml` |
 | Medaka | `environments/medaka.yaml` |
 
@@ -88,7 +89,9 @@ The files in `environments/provenance/` are complete historical `conda list` sna
 
 The Badread snapshot records Badread 0.4.1 installed from PyPI, matching the final manuscript. The manuscript also reports skani 0.2.1 and bcftools 1.21; these agree with the create-mutref snapshot. It does not report versions for the other truth-generation dependencies, whose pins therefore come from that historical snapshot.
 
-The three new caller/QC YAMLs are **practical reconstructed environments**, not historical exports. Their primary tool pins follow the manuscript: NanoPlot 1.46.1, Minimap2 2.30, Winnowmap 2.03, Meryl 1.4.1, SAMtools 1.21, and Medaka 2.1.1. The supplied reconstructed snapshots resolved some secondary tools differently (for example SAMtools 1.3.1 in the supplied DeepVariant-alignment snapshot, and bcftools 1.24/SAMtools 1.23.1 in the Medaka snapshot). Those versions are not treated as historical evidence, and unrelated and transitive packages from the broad snapshots are intentionally omitted. DeepVariant itself runs in a separately supplied version-1.9.0 image, not in the alignment Conda environment. DviONT/Clair3 uses the separately maintained DviONT installation and its documented environment; its dependency stack and Clair3 model data are not duplicated here.
+The new caller/QC YAMLs are **practical reconstructed environments**, not historical exports. Their primary tool pins follow the manuscript: NanoPlot 1.46.1, Clair3 1.2.0, Minimap2 2.30, Winnowmap 2.03, Meryl 1.4.1, SAMtools 1.21, bcftools 1.21, and Medaka 2.1.1. The supplied reconstructed snapshots resolved some secondary tools differently (for example Minimap2 2.31, Meryl 1.4.2, SAMtools 1.24, and bcftools 1.24 in the supplied DviONT snapshot; SAMtools 1.3.1 in the DeepVariant-alignment snapshot; and bcftools 1.24/SAMtools 1.23.1 in the Medaka snapshot). Those versions are not treated as historical evidence, and unrelated and transitive packages from the broad snapshots are intentionally omitted. DeepVariant itself runs in a separately supplied version-1.9.0 image, not in the alignment Conda environment.
+
+`environments/dviont_env.yaml` retains the supplied DviONT runtime dependencies while applying the manuscript-authoritative pins for the primary scientific tools. Create that environment and install the separately maintained DviONT v0.3.1 pipeline into it according to the DviONT repository instructions. This repository does not vendor DviONT, its implementation, or Clair3 model data; `DVIONT` and `MODEL_ROOT` in the LSF point to those external installations.
 
 ## 4. NanoPlot descriptive QC
 
@@ -98,7 +101,7 @@ The three new caller/QC YAMLs are **practical reconstructed environments**, not 
 
 ### DviONT / Clair3
 
-`variant_calling/dviont_clair3.lsf` is the single configurable DviONT benchmark entry point. Set `ALIGNER` to `minimap2` or `winnowmap`, and set `MODEL_NAME`/`MODEL_ROOT` to select one of the three evaluated Clair3 v1.2.0 models:
+`variant_calling/dviont_clair3.lsf` is the single configurable DviONT benchmark entry point. It runs DviONT in the configurable `DVIONT_ENV` Conda environment. Set `ALIGNER` to `minimap2` or `winnowmap`, and set `MODEL_NAME`/`MODEL_ROOT` to select one of the three evaluated Clair3 v1.2.0 models:
 
 - `r1041_e82_400bps_sup_v430_bacteria_finetuned` (Clair3-R10-bacteria);
 - `r1041_e82_400bps_sup_v500` (Clair3-R10); and
