@@ -1,0 +1,42 @@
+#!/bin/bash
+#BSUB -J aim1_generate_truth
+#BSUB -o generate_truth_sets.%J.out
+#BSUB -e generate_truth_sets.%J.err
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# Set these paths for the local installation before submission.
+PROJECT_DIR="/path/to/ecoli-variant-calling/aim1_simulation"
+REPOSITORY_DIR="$(dirname "$PROJECT_DIR")"
+REF="${REPOSITORY_DIR}/MB9081.fna"
+DONOR_DIR="${PROJECT_DIR}/donors"
+OUT_DIR="${PROJECT_DIR}/truth_sets"
+TRUTH_ENV="/path/to/conda/envs/create_mutref"
+TRUTH_SCRIPT="${PROJECT_DIR}/truth_generation/create_mutref_local.py"
+
+conda init
+source ~/.bashrc
+conda activate "$TRUTH_ENV"
+
+for DONOR in "$DONOR_DIR"/*.fasta; do
+    BASENAME=$(basename "$DONOR")
+    BASENAME="${BASENAME%%.*}"
+    WORKDIR="$OUT_DIR/$BASENAME"
+    mkdir -p "$WORKDIR"
+
+    DONOR_TMP="$WORKDIR/single_donor"
+    mkdir -p "$DONOR_TMP"
+    cp "$DONOR" "$DONOR_TMP"
+
+    echo "Creating truth set for $BASENAME"
+    python "$TRUTH_SCRIPT" \
+      -r "$REF" \
+      -d "$DONOR" \
+      -f "$DONOR_TMP" \
+      -o "$WORKDIR" \
+      -t 8
+done

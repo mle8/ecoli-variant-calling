@@ -216,3 +216,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Aim 1.1 generated sequencing inputs and outputs
+aim1_simulation/donors/
+aim1_simulation/truth_sets/
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.crai
+*.vcf.gz
+*.vcf.gz.csi
+*.vcf.gz.tbi
+*.bcf
+*.bcf.csi
+*.fai
+*.mmi
+*.out
+*.err

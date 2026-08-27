@@ -1,55 +1,27 @@
 #!/bin/bash
-#BSUB -J DviONT_validation_ani100
-#BSUB -u mle8@mdanderson.org
-#BSUB -o /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/output.txt
-#BSUB -e /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/errors.txt
-#BSUB -cwd /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation_ani100_minimap2indels/
-#BSUB -W 48:00                 
-#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"                     
+#BSUB -J aim1_badread
+#BSUB -o simulate_badread_profiles.%J.out
+#BSUB -e simulate_badread_profiles.%J.err
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
 #BSUB -q egpu
-#BSUB -n 40                       
-#BSUB -M 256          
-#BSUB -R "rusage[mem=256]"                        
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# Set these paths for the local installation before submission.
+PROJECT_DIR="/path/to/ecoli-variant-calling/aim1_simulation"
+OUT_DIR="${PROJECT_DIR}/truth_sets"
+BADREAD_ENV="/path/to/conda/envs/badread"
 
 conda init
 source ~/.bashrc
-conda activate /rsrch8/home/hlth_prof/mle8/.conda/envs/bioconda1/envs/create_mutref
-
-HOME_DIR="/rsrch8/home/hlth_prof/mle8/Thesis_Project"
-PROJECT_DIR="$HOME_DIR/simulated_dviont_validation_ani100_minimap2indels"
-REF="$PROJECT_DIR/ref/MB9081.fna"
-DONOR_DIR="$PROJECT_DIR/donors"
-OUT_DIR="$PROJECT_DIR/truth_sets"
-
-for DONOR in "$DONOR_DIR"/*.fasta; do
-    BASENAME=$(basename "$DONOR")
-    BASENAME="${BASENAME%%.*}"  # strip extension
-    WORKDIR="$OUT_DIR/$BASENAME"
-    mkdir -p "$WORKDIR"
-
-    # Create a temp subdir with just this donor genome
-    DONOR_TMP="$WORKDIR/single_donor"
-    mkdir -p "$DONOR_TMP"
-    cp "$DONOR" "$DONOR_TMP"
-
-    echo "🧬 Creating truth set for $BASENAME"
-    python "$PROJECT_DIR/create_mutref_local.py" \
-      -r "$REF" \
-      -d "$DONOR" \
-      -f "$DONOR_TMP" \
-      -o "$WORKDIR" \
-      -t 8
-done
-
-# Activate badread environment
-conda deactivate
-conda activate /rsrch8/home/hlth_prof/mle8/.conda/envs/bioconda1
+conda activate "$BADREAD_ENV"
 
 READ_DEPTH="80x"
 MAX_PARALLEL=40
 JOBS=0
 
-# Define real ONT profiles
 declare -A PROFILES
 
 PROFILES[R9_Albacore]="--error_model nanopore2018 --qscore_model nanopore2018 \
@@ -68,21 +40,18 @@ PROFILES[R10_K14_duplex_SUP]="--error_model nanopore2023 --qscore_model ideal \
 --glitches 10000,25,25 --junk_reads 1 --random_reads 1 --chimeras 1 \
 --identity 31,1 --length 15000,13000"
 
-# Loop through each individual profile (1, 3, 4, 5)
 for PROFILE in "${!PROFILES[@]}"; do
     mkdir -p "$OUT_DIR/simulated_reads/$PROFILE"
-    for VCF in "$OUT_DIR"/*/truth.vcf.gz; do
-        SAMPLE=$(basename "$(dirname "$VCF")")
-        WORKDIR="$OUT_DIR/$SAMPLE"
-        REF_MUT="$WORKDIR/mutreference.fna"
+    for REF_MUT in "$OUT_DIR"/*/mutreference.fna; do
+        SAMPLE=$(basename "$(dirname "$REF_MUT")")
 
         if [[ ! -f "$REF_MUT" ]]; then
-            echo "❌ Skipping $SAMPLE — mutated genome not found: $REF_MUT"
+            echo "Skipping $SAMPLE: mutated genome not found: $REF_MUT"
             continue
         fi
 
         (
-            echo "🎯 Simulating $PROFILE reads for $SAMPLE"
+            echo "Simulating $PROFILE reads for $SAMPLE"
             badread simulate --reference "$REF_MUT" \
                 --quantity "$READ_DEPTH" ${PROFILES[$PROFILE]} \
                 --start_adapter_seq "" --end_adapter_seq "" \
@@ -97,40 +66,33 @@ for PROFILE in "${!PROFILES[@]}"; do
     done
 done
 
-# Wait for all above simulations to finish
 wait
 JOBS=0
 
-# Mixed Profile (Profile 6): Simulate 80% simplex + 20% duplex
 PROFILE="R10_K14_mixed_SUP"
 mkdir -p "$OUT_DIR/simulated_reads/$PROFILE"
 
-for VCF in "$OUT_DIR"/*/truth.vcf.gz; do
-    SAMPLE=$(basename "$(dirname "$VCF")")
-    WORKDIR="$OUT_DIR/$SAMPLE"
-    REF_MUT="$WORKDIR/mutreference.fna"
+for REF_MUT in "$OUT_DIR"/*/mutreference.fna; do
+    SAMPLE=$(basename "$(dirname "$REF_MUT")")
 
     if [[ ! -f "$REF_MUT" ]]; then
-        echo "❌ Skipping $SAMPLE — mutated genome not found: $REF_MUT"
+        echo "Skipping $SAMPLE: mutated genome not found: $REF_MUT"
         continue
     fi
 
     (
-        echo "🎯 Simulating $PROFILE reads for $SAMPLE"
+        echo "Simulating $PROFILE reads for $SAMPLE"
 
-        # 80% simplex (64x)
         badread simulate --reference "$REF_MUT" \
             --quantity 64x ${PROFILES[R10_K14_simplex_SUP]} \
             --start_adapter_seq "" --end_adapter_seq "" \
             > "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}_simplex.fastq"
 
-        # 20% duplex (16x)
         badread simulate --reference "$REF_MUT" \
             --quantity 16x ${PROFILES[R10_K14_duplex_SUP]} \
             --start_adapter_seq "" --end_adapter_seq "" \
             > "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}_duplex.fastq"
 
-        # Combine
         cat "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}_simplex.fastq" \
             "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}_duplex.fastq" \
             > "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}.fastq"
@@ -146,10 +108,9 @@ for VCF in "$OUT_DIR"/*/truth.vcf.gz; do
     fi
 done
 
-wait  # final batch
-echo "✅ All simulations complete."
+wait
+echo "All simulations complete."
 
-# Compress all simulated FASTQ files with bgzip
 find "$OUT_DIR/simulated_reads" -name "*.fastq" -exec bgzip -@ 8 {} \;
 
 conda deactivate
