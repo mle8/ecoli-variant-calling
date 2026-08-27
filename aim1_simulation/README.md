@@ -1,6 +1,6 @@
 # Aim 1.1: simulated ONT variant-calling benchmark
 
-This directory contains the first-pass organization of the Aim 1.1 reproducibility workflow. The final manuscript is authoritative where historical scripts and final reported methods differ.
+This directory contains the organized Aim 1.1 simulation and caller-benchmark workflows. The final manuscript is authoritative where historical scripts and reconstructed environments differ.
 
 ## Workflow overview
 
@@ -11,16 +11,19 @@ truth and mutant-reference generation
     ↓
 Badread read simulation
     ↓
-NanoPlot QC
+NanoPlot descriptive QC
     ↓
 variant calling
+    ├── DviONT / Clair3
+    ├── DeepVariant
+    └── Medaka
     ↓
 vcfdist evaluation
     ↓
 statistical analysis
 ```
 
-Only donor selection, truth generation, and read simulation are organized in this pass. NanoPlot QC, variant calling, vcfdist evaluation, and statistical analysis are shown for context and will be added in later passes; no missing analysis has been recreated here.
+Donor selection, truth generation, read simulation, descriptive QC, and variant calling are represented here. vcfdist evaluation and statistical analysis are shown only as the next stages and are not included yet.
 
 ## 1. Donor selection
 
@@ -71,8 +74,11 @@ Every component uses `--glitches 10000,25,25`, `--junk_reads 1`, `--random_reads
 | --- | --- |
 | Truth and mutant-reference generation | `environments/create_mutref.yaml` |
 | Badread simulation | `environments/badread.yaml` |
+| NanoPlot descriptive QC | `environments/nanoplot.yaml` |
+| Minimap2/Winnowmap alignment before DeepVariant | `environments/deepvariant_alignment.yaml` |
+| Medaka | `environments/medaka.yaml` |
 
-The curated YAML files contain direct runtime requirements rather than every package present in the historical working environments. For example, recreate the truth-generation environment from the repository root with:
+The curated YAML files contain direct runtime requirements rather than every package present in a working environment. For example, recreate the truth-generation environment from the repository root with:
 
 ```bash
 conda env create -f aim1_simulation/environments/create_mutref.yaml
@@ -82,10 +88,38 @@ The files in `environments/provenance/` are complete historical `conda list` sna
 
 The Badread snapshot records Badread 0.4.1 installed from PyPI, matching the final manuscript. The manuscript also reports skani 0.2.1 and bcftools 1.21; these agree with the create-mutref snapshot. It does not report versions for the other truth-generation dependencies, whose pins therefore come from that historical snapshot.
 
+The three new caller/QC YAMLs are **practical reconstructed environments**, not historical exports. Their primary tool pins follow the manuscript: NanoPlot 1.46.1, Minimap2 2.30, Winnowmap 2.03, Meryl 1.4.1, SAMtools 1.21, and Medaka 2.1.1. The supplied reconstructed snapshots resolved some secondary tools differently (for example SAMtools 1.3.1 in the supplied DeepVariant-alignment snapshot, and bcftools 1.24/SAMtools 1.23.1 in the Medaka snapshot). Those versions are not treated as historical evidence, and unrelated and transitive packages from the broad snapshots are intentionally omitted. DeepVariant itself runs in a separately supplied version-1.9.0 image, not in the alignment Conda environment. DviONT/Clair3 uses the separately maintained DviONT installation and its documented environment; its dependency stack and Clair3 model data are not duplicated here.
+
+## 4. NanoPlot descriptive QC
+
+`../shared/read_qc/nanoplot_qc.lsf` is shared across Aim 1.1, Aim 1.2, and Aim 2. Set `INPUT_DIR` and `OUTPUT_DIR` at submission time. It preserves the historical `NanoPlot --fastq ... --threads 4` invocation and performs descriptive QC only—no read filtering. For Aim 1.1 these summaries confirm that simulated read-length and quality distributions are consistent with the intended Badread profiles.
+
+## 5. Variant calling
+
+### DviONT / Clair3
+
+`variant_calling/dviont_clair3.lsf` is the single configurable DviONT benchmark entry point. Set `ALIGNER` to `minimap2` or `winnowmap`, and set `MODEL_NAME`/`MODEL_ROOT` to select one of the three evaluated Clair3 v1.2.0 models:
+
+- `r1041_e82_400bps_sup_v430_bacteria_finetuned` (Clair3-R10-bacteria);
+- `r1041_e82_400bps_sup_v500` (Clair3-R10); and
+- `r941_prom_sup_g5014` (Clair3-R9).
+
+The LSF passes aligner, preset, model name, and model path to the separately maintained DviONT v0.3.1 program; it does not reproduce DviONT internals. For Minimap2, DviONT's `ont-legacy` configuration gives `map-ont` for both R9 profiles, while `ont-q20` gives `lr:hq` for all R10 profiles. Winnowmap uses its ONT `map-ont` behavior. The historical debugging gap-open/extension override is not used. The reported benchmark callset is the native `clair3/merge_output.vcf.gz`; no DviONT custom merge and no post hoc AF/DP/QUAL filter is substituted.
+
+### DeepVariant
+
+DeepVariant v1.9.0 with `--model_type=ONT_R104` is preserved in two workflows because alignment preceded calling: `variant_calling/deepvariant_minimap2.lsf` and `variant_calling/deepvariant_winnowmap.lsf`. The Minimap2 workflow uses `map-ont` for R9 and `lr:hq` for R10. The Winnowmap workflow generates the historical weighted repetitive 15-mer list with Meryl and maps every profile with `-W ... -ax map-ont`.
+
+The original analysis ran a locally prepared Apptainer-compatible DeepVariant 1.9.0 image. Its build command was not retained and is neither required nor reconstructed here. Set `DEEPVARIANT_IMAGE` to the local path of that image, or an equivalent DeepVariant 1.9.0 image. Both scripts bind the configurable `PROJECT_DIR` at `/work`, eliminating the historical user/institution path while preserving `--output_vcf`, `--output_gvcf`, intermediate results, shard count, and VCF statistics options.
+
+### Medaka
+
+`variant_calling/medaka.lsf` runs Medaka v2.1.1 directly with `medaka_variant`; it is not wrapped by DviONT and there is no Winnowmap Medaka benchmark. It selects the historical profile-specific models `r941_min_hac_variant_g507`, `r941_e81_hac_variant_g514`, and `r1041_e82_400bps_sup_variant_v5.0.0`, and preserves CPU execution and four threads.
+
 ## Later benchmark stages
 
-Later NanoPlot QC will summarize the simulated reads. In the final variant-calling benchmark, R9 profiles were aligned with Minimap2 `map-ont`, while R10 simplex, mixed, and duplex profiles used Minimap2 `lr:hq`. Clair3 was evaluated using its native `merge_output.vcf.gz`, without additional study-specific filtering. Final vcfdist v2.6.4 metrics used only unthresholded results (`Threshold = NONE`). Scripts and outputs for these later stages are intentionally outside this first pass.
+vcfdist evaluation and statistics will be organized in a later pass. The manuscript reports vcfdist v2.6.4 and only unthresholded results (`Threshold = NONE`); no results are added here.
 
 ## Generated files
 
-Donor FASTAs belong under the untracked `donors/` input directory, and generated truth sets and reads belong under the untracked `truth_sets/` output directory. Do not commit donor genomes, mutated references, FASTQs, BAMs, generated VCFs, Conda environments, or LSF logs.
+Donor FASTAs belong under the untracked `donors/` input directory, and generated truth sets and reads belong under the untracked `truth_sets/` output directory. Results belong under the untracked `results/` directory. Do not commit donor genomes, mutated references, FASTQs, BAM/CRAM files, generated VCFs, Clair3 or Medaka model data, container images, NanoPlot output, Conda installations, or LSF logs.
