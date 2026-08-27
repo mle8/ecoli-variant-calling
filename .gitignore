@@ -220,6 +220,10 @@ __marimo__/
 # Aim 1.1 generated sequencing inputs and outputs
 aim1_simulation/donors/
 aim1_simulation/truth_sets/
+aim1_simulation/results/
+**/qc_reports/
+*.sif
+*.simg
 *.fastq
 *.fastq.gz
 *.fq
@@ -237,3 +241,5 @@ aim1_simulation/truth_sets/
 *.mmi
 *.out
 *.err
+*.%J.out
+*.%J.err

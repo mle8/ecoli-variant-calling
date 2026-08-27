@@ -1,9 +1,0 @@
-name: medaka_env
-channels:
-  - bioconda
-  - conda-forge
-  - r
-dependencies:
-  - medaka=2.1.1
-  - minimap2=2.30
-prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/medaka_env
