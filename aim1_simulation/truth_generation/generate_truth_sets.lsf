@@ -1,4 +1,5 @@
 #!/bin/bash
+# Conda environment: ../environments/create_mutref.yaml
 #BSUB -J aim1_generate_truth
 #BSUB -o generate_truth_sets.%J.out
 #BSUB -e generate_truth_sets.%J.err

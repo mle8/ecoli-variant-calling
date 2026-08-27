@@ -1,0 +1,10 @@
+name: aim1-badread
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11.0
+  - htslib=1.12
+  - pip
+  - pip:
+      - badread==0.4.1

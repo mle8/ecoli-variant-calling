@@ -1,4 +1,5 @@
 #!/bin/bash
+# Conda environment: ../environments/badread.yaml
 #BSUB -J aim1_badread
 #BSUB -o simulate_badread_profiles.%J.out
 #BSUB -e simulate_badread_profiles.%J.err

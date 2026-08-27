@@ -1,4 +1,4 @@
-# packages in environment at /rsrch8/home/hlth_prof/mle8/.conda/envs/bioconda1/envs/create_mutref:
+# packages in the historical create_mutref environment:
 #
 # Name                     Version          Build                 Channel
 _libgcc_mutex              0.1              conda_forge           conda-forge

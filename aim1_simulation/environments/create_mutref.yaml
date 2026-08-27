@@ -1,0 +1,15 @@
+name: aim1-create-mutref
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12.3
+  - pyfastaq=3.18.0
+  - intervaltree=3.1.0
+  - loguru=0.7.3
+  - minimap2=2.28
+  - mummer4=4.0.0rc1
+  - bcftools=1.21
+  - htslib=1.21
+  - skani=0.2.1
+  - ncbi-datasets-cli=16.4.9
