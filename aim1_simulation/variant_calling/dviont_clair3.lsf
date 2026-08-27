@@ -1,0 +1,64 @@
+#!/bin/bash
+#BSUB -J dviont_clair3
+#BSUB -o dviont_clair3.%J.out
+#BSUB -e dviont_clair3.%J.err
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+set -euo pipefail
+shopt -s nullglob
+
+PROJECT_DIR="${PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+READS_DIR="${READS_DIR:-$PROJECT_DIR/aim1_simulation/truth_sets/simulated_reads}"
+REFERENCE="${REFERENCE:-$PROJECT_DIR/MB9081.fna}"
+OUTPUT_DIR="${OUTPUT_DIR:-$PROJECT_DIR/aim1_simulation/results/dviont_clair3}"
+DVIONT="${DVIONT:-dviont}"
+DVIONT_ENV="${DVIONT_ENV:-dviont_env}"
+MODEL_ROOT="${MODEL_ROOT:-/path/to/clair3_models}"
+ALIGNER="${ALIGNER:-minimap2}"       # minimap2 or winnowmap
+MODEL_NAME="${MODEL_NAME:-r1041_e82_400bps_sup_v430_bacteria_finetuned}"
+THREADS="${THREADS:-8}"
+MAX_PARALLEL="${MAX_PARALLEL:-10}"
+
+# Exact models evaluated in Aim 1.1:
+# r1041_e82_400bps_sup_v430_bacteria_finetuned
+# r1041_e82_400bps_sup_v500
+# r941_prom_sup_g5014
+MODEL_PATH="${MODEL_PATH:-$MODEL_ROOT/$MODEL_NAME}"
+[[ -d "$MODEL_PATH" ]] || { echo "Clair3 model directory not found: $MODEL_PATH" >&2; exit 1; }
+
+process_sample() {
+    local quality="$1" fastq="$2" sample preset sample_out
+    sample="$(basename "$fastq" .fastq.gz)"
+    case "$quality" in
+        R9_Albacore|R9.4.1_Guppy_HAC) preset="ont-legacy" ;; # Minimap2 map-ont
+        R10_*)                         preset="ont-q20" ;;    # Minimap2 lr:hq
+        *) echo "Unknown read profile: $quality" >&2; return 1 ;;
+    esac
+    # DviONT owns alignment, aligner-specific setup, and Clair3 execution.
+    sample_out="$OUTPUT_DIR/$ALIGNER/$MODEL_NAME/$quality/$sample"
+    mkdir -p "$(dirname "$sample_out")"
+    conda run -n "$DVIONT_ENV" "$DVIONT" \
+        -o "$sample_out" -r "$REFERENCE" -i "$fastq" -t "$THREADS" \
+        --aligner "$ALIGNER" --preset "$preset" \
+        -m "$MODEL_NAME" -p "$MODEL_PATH" -s "$sample"
+    # The benchmark input is $sample_out/clair3/merge_output.vcf.gz (native
+    # Clair3 output), not a DviONT custom filtered/merged callset.
+}
+export -f process_sample
+export DVIONT DVIONT_ENV REFERENCE OUTPUT_DIR ALIGNER MODEL_NAME MODEL_PATH THREADS
+
+jobs=0
+for quality_dir in "$READS_DIR"/*; do
+    [[ -d "$quality_dir" ]] || continue
+    quality="$(basename "$quality_dir")"
+    for fastq in "$quality_dir"/*.fastq.gz; do
+        process_sample "$quality" "$fastq" &
+        (( ++jobs % MAX_PARALLEL == 0 )) && wait
+    done
+done
+wait
