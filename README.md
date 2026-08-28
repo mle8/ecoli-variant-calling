@@ -1,4 +1,4 @@
-# E. coli ONT variant-calling reproducibility repository
+# _E. coli_ ONT variant-calling reproducibility repository
 
 Reproducibility scripts and analysis workflows for benchmarking Oxford Nanopore Technologies (ONT) variant calling and deriving lineage-aware SNP thresholds for *Escherichia coli* outbreak genomics.
 
