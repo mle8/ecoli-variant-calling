@@ -1,0 +1,43 @@
+#!/bin/bash
+#BSUB -J medaka_variants
+#BSUB -o medaka_variants.%J.out
+#BSUB -e medaka_variants.%J.err
+#BSUB -W 48:00
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# Edit these
+READS_DIR="/path/to/simulated_reads"
+REFERENCE="/path/to/MB9081.fna"
+OUTPUT_DIR="/path/to/medaka_output"
+MEDAKA_ENV="aim1-medaka"
+THREADS=4
+
+MODEL_R9_ALBACORE="r941_min_hac_variant_g507"
+MODEL_R9_GUPPY="r941_e81_hac_variant_g514"
+MODEL_R10="r1041_e82_400bps_sup_variant_v5.0.0"
+
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$MEDAKA_ENV"
+export CUDA_VISIBLE_DEVICES=""
+
+for profile_dir in "$READS_DIR"/*; do
+    profile=$(basename "$profile_dir")
+    case "$profile" in
+        R9_Albacore) MODEL="$MODEL_R9_ALBACORE" ;;
+        R9.4.1_Guppy_HAC) MODEL="$MODEL_R9_GUPPY" ;;
+        R10_*) MODEL="$MODEL_R10" ;;
+    esac
+
+    for fastq in "$profile_dir"/*.fastq.gz; do
+        sample=$(basename "$fastq" .fastq.gz)
+        sample_out="$OUTPUT_DIR/$profile/$sample"
+        mkdir -p "$sample_out"
+        medaka_variant -i "$fastq" -r "$REFERENCE" -o "$sample_out" \
+            -t "$THREADS" -m "$MODEL"
+        bgzip -f "$sample_out/medaka.vcf"
+        tabix -f -p vcf "$sample_out/medaka.vcf.gz"
+    done
+done

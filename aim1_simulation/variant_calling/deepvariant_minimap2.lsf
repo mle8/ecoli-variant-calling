@@ -1,0 +1,55 @@
+#!/bin/bash
+#BSUB -J deepvariant_minimap2
+#BSUB -o deepvariant_minimap2.%J.out
+#BSUB -e deepvariant_minimap2.%J.err
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# Edit these
+READS_DIR="/path/to/simulated_reads"
+REFERENCE="/path/to/MB9081.fna"
+OUTPUT_DIR="/path/to/deepvariant_minimap2_output"
+ALIGNMENT_ENV="aim1-deepvariant-alignment"
+DEEPVARIANT_IMAGE="/path/to/deepvariant_1.9.0.sif"
+THREADS=40
+NUM_SHARDS=5
+
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$ALIGNMENT_ENV"
+mkdir -p "$OUTPUT_DIR"
+
+for profile_dir in "$READS_DIR"/*; do
+    profile=$(basename "$profile_dir")
+    case "$profile" in
+        R9_Albacore|R9.4.1_Guppy_HAC) PRESET="map-ont" ;;
+        R10_*) PRESET="lr:hq" ;;
+    esac
+
+    for fastq in "$profile_dir"/*.fastq.gz; do
+        sample=$(basename "$fastq" .fastq.gz)
+        sample_out="$OUTPUT_DIR/$profile/$sample"
+        mkdir -p "$sample_out"
+
+        minimap2 -t "$THREADS" -ax "$PRESET" "$REFERENCE" "$fastq" | \
+            samtools sort -@ "$THREADS" -o "$sample_out/$sample.bam"
+        samtools index "$sample_out/$sample.bam"
+
+        apptainer exec \
+            --bind "$REFERENCE:/reference.fna" \
+            --bind "$sample_out:/output" \
+            "$DEEPVARIANT_IMAGE" \
+            /opt/deepvariant/bin/run_deepvariant \
+            --model_type=ONT_R104 \
+            --ref=/reference.fna \
+            --reads="/output/$sample.bam" \
+            --output_vcf=/output/output.vcf.gz \
+            --output_gvcf=/output/output.g.vcf.gz \
+            --intermediate_results_dir=/output/intermediate \
+            --num_shards="$NUM_SHARDS" \
+            --vcf_stats_report
+    done
+done
