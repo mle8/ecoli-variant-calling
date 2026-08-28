@@ -1,6 +1,6 @@
 # Aim 1.1: simulated ONT variant-calling benchmark
 
-This directory contains the first-pass organization of the Aim 1.1 reproducibility workflow. The final manuscript is authoritative where historical scripts and final reported methods differ.
+This directory contains the organized Aim 1.1 simulation and caller-benchmark workflows. The final manuscript is authoritative where historical scripts and reconstructed environments differ.
 
 ## Workflow overview
 
@@ -11,16 +11,19 @@ truth and mutant-reference generation
     ↓
 Badread read simulation
     ↓
-NanoPlot QC
+NanoPlot descriptive QC
     ↓
 variant calling
+    ├── DviONT / Clair3
+    ├── DeepVariant
+    └── Medaka
     ↓
 vcfdist evaluation
     ↓
 statistical analysis
 ```
 
-Only donor selection, truth generation, and read simulation are organized in this pass. NanoPlot QC, variant calling, vcfdist evaluation, and statistical analysis are shown for context and will be added in later passes; no missing analysis has been recreated here.
+Donor selection, truth generation, read simulation, descriptive QC, and variant calling are represented here. vcfdist evaluation and statistical analysis are shown only as the next stages and are not included yet.
 
 ## 1. Donor selection
 
@@ -71,21 +74,31 @@ Every component uses `--glitches 10000,25,25`, `--junk_reads 1`, `--random_reads
 | --- | --- |
 | Truth and mutant-reference generation | `environments/create_mutref.yaml` |
 | Badread simulation | `environments/badread.yaml` |
+| NanoPlot descriptive QC | `environments/nanoplot.yaml` |
+| DviONT / Clair3 | `environments/dviont_env.yaml` |
+| Minimap2/Winnowmap alignment before DeepVariant | `environments/deepvariant_alignment.yaml` |
+| Medaka | `environments/medaka.yaml` |
 
-The curated YAML files contain direct runtime requirements rather than every package present in the historical working environments. For example, recreate the truth-generation environment from the repository root with:
+The QC/caller YAMLs are practical reconstructed environments, not exact historical exports. Primary versions follow the final manuscript; resolved secondary dependencies are not historical evidence. DviONT itself and Clair3 model data remain external to this repository. DeepVariant runs from a locally supplied version 1.9.0 Apptainer-compatible image; the historical image-build command was not retained.
 
-```bash
-conda env create -f aim1_simulation/environments/create_mutref.yaml
-```
+## 4. NanoPlot QC and variant calling
 
-The files in `environments/provenance/` are complete historical `conda list` snapshots retained only as version evidence; they are not intended as installation specifications. The create-mutref snapshot supports the versions pinned in its curated YAML. Its associated from-history export also listed `genome_updater` and `samtools`, but the preserved LSF supplies an existing donor with `-f` and the local script does not invoke SAMtools, so those unrelated or unnecessary packages are omitted. `ncbi-datasets-cli` is retained because the local script explicitly checks for its `datasets` executable even on this path. The much broader Badread working environment contained many tools from other analyses; only Python, Badread, and HTSlib (which supplies the script's final `bgzip` command) are included in the curated simulation environment.
+Edit the variables under `# Edit these` in the appropriate LSF, then submit it with `bsub < script.lsf`.
 
-The Badread snapshot records Badread 0.4.1 installed from PyPI, matching the final manuscript. The manuscript also reports skani 0.2.1 and bcftools 1.21; these agree with the create-mutref snapshot. It does not report versions for the other truth-generation dependencies, whose pins therefore come from that historical snapshot.
+| Script | Edit | Requires |
+| --- | --- | --- |
+| `../shared/read_qc/nanoplot.lsf` | `READS_DIR`, `OUTPUT_DIR`, `NANOPLOT_ENV`, `THREADS` | NanoPlot 1.46.1 environment |
+| `variant_calling/dviont_clair3.lsf` | paths, `DVIONT_ENV`, `ALIGNER`, model, threads | DviONT v0.3.1 environment and Clair3 model |
+| `variant_calling/deepvariant_minimap2.lsf` | paths, alignment environment, image, threads/shards | Minimap2 2.30 and DeepVariant 1.9.0 image |
+| `variant_calling/deepvariant_winnowmap.lsf` | paths, alignment environment, image, threads/shards | Winnowmap 2.03, Meryl 1.4.1, and DeepVariant 1.9.0 image |
+| `variant_calling/medaka.lsf` | paths, environment, models, threads | Medaka 2.1.1 environment |
+
+NanoPlot is descriptive QC only; it does not filter reads. DviONT uses single-sample `dviont call`: R9 profiles use `ont-legacy` (Minimap2 `map-ont`) and R10 profiles use `ont-q20` (Minimap2 `lr:hq`). The Aim 1.1 Clair3 benchmark callset is native `clair3/merge_output.vcf.gz`, without added filtering. Medaka uses the read-profile-specific models recorded in its LSF and was not benchmarked with Winnowmap.
 
 ## Later benchmark stages
 
-Later NanoPlot QC will summarize the simulated reads. In the final variant-calling benchmark, R9 profiles were aligned with Minimap2 `map-ont`, while R10 simplex, mixed, and duplex profiles used Minimap2 `lr:hq`. Clair3 was evaluated using its native `merge_output.vcf.gz`, without additional study-specific filtering. Final vcfdist v2.6.4 metrics used only unthresholded results (`Threshold = NONE`). Scripts and outputs for these later stages are intentionally outside this first pass.
+vcfdist evaluation and statistics will be organized in a later pass. The manuscript reports vcfdist v2.6.4 and only unthresholded results (`Threshold = NONE`); no results are added here.
 
 ## Generated files
 
-Donor FASTAs belong under the untracked `donors/` input directory, and generated truth sets and reads belong under the untracked `truth_sets/` output directory. Do not commit donor genomes, mutated references, FASTQs, BAMs, generated VCFs, Conda environments, or LSF logs.
+Donor FASTAs belong under the untracked `donors/` input directory, and generated truth sets and reads belong under the untracked `truth_sets/` output directory. Results belong under the untracked `results/` directory. Do not commit donor genomes, mutated references, FASTQs, BAM/CRAM files, generated VCFs, Clair3 or Medaka model data, container images, NanoPlot output, Conda installations, or LSF logs.

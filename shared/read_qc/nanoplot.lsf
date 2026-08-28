@@ -1,0 +1,28 @@
+#!/bin/bash
+#BSUB -J nanoplot_qc
+#BSUB -o nanoplot_qc.%J.out
+#BSUB -e nanoplot_qc.%J.err
+#BSUB -W 24:00
+#BSUB -q medium
+#BSUB -n 16
+#BSUB -M 64
+#BSUB -R "rusage[mem=64]"
+
+# Edit these
+READS_DIR="/path/to/reads"
+OUTPUT_DIR="/path/to/nanoplot_output"
+NANOPLOT_ENV="nanoplot"
+THREADS=4
+
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$NANOPLOT_ENV"
+
+for profile_dir in "$READS_DIR"/*; do
+    profile=$(basename "$profile_dir")
+    for fastq in "$profile_dir"/*.fastq.gz; do
+        sample=$(basename "$fastq" .fastq.gz)
+        sample_out="$OUTPUT_DIR/$profile/$sample"
+        mkdir -p "$sample_out"
+        NanoPlot --fastq "$fastq" --outdir "$sample_out" --threads "$THREADS"
+    done
+done

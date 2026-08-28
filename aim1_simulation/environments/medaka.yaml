@@ -1,0 +1,7 @@
+name: aim1-medaka
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - medaka=2.1.1
+  - htslib
