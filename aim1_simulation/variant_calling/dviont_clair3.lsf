@@ -41,7 +41,6 @@ process_sample() {
     esac
     # DviONT owns alignment, aligner-specific setup, and Clair3 execution.
     sample_out="$OUTPUT_DIR/$ALIGNER/$MODEL_NAME/$quality/$sample"
-    mkdir -p "$(dirname "$sample_out")"
     conda run -n "$DVIONT_ENV" "$DVIONT" \
         -o "$sample_out" -r "$REFERENCE" -i "$fastq" -t "$THREADS" \
         --aligner "$ALIGNER" --preset "$preset" \
