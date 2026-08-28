@@ -24,7 +24,7 @@ vcfdist evaluation and statistical analysis are not included in this directory y
 
 ## Reference and donors
 
-`../MB9081.fna` is the simulation reference. The 40 donors comprise 10 genomes in each nominal ANI tier (100%, 99.5%, 98.5%, and 97%). `donor_selection/donor_manifest.tsv` records donor identifiers, accessions, skani ANI, reciprocal aligned percentages, and ANI tiers. `donor_selection/checkm2_selected_donors.tsv` contains the corresponding CheckM2 results.
+`../MB9081.fna` is the simulation reference (BioSample `SAMN28174088`; SRA `SRS12965117`). The 40 donors comprise 10 genomes in each nominal ANI tier (100%, 99.5%, 98.5%, and 97%). `donor_selection/donor_manifest.tsv` records donor identifiers, accessions, skani ANI, reciprocal aligned percentages, and ANI tiers. `donor_selection/checkm2_selected_donors.tsv` contains the corresponding CheckM2 results.
 
 ## Scripts
 
