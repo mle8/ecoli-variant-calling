@@ -1,0 +1,9 @@
+name: aim1-deepvariant-alignment
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - minimap2=2.30
+  - winnowmap=2.03
+  - meryl=1.4.1
+  - samtools=1.21

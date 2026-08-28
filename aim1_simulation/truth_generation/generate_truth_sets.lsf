@@ -1,5 +1,4 @@
 #!/bin/bash
-# Conda environment: ../environments/create_mutref.yaml
 #BSUB -J aim1_generate_truth
 #BSUB -o generate_truth_sets.%J.out
 #BSUB -e generate_truth_sets.%J.err
@@ -10,34 +9,29 @@
 #BSUB -M 256
 #BSUB -R "rusage[mem=256]"
 
-# Set these paths for the local installation before submission.
-PROJECT_DIR="/path/to/ecoli-variant-calling/aim1_simulation"
-REPOSITORY_DIR="$(dirname "$PROJECT_DIR")"
-REF="${REPOSITORY_DIR}/MB9081.fna"
-DONOR_DIR="${PROJECT_DIR}/donors"
-OUT_DIR="${PROJECT_DIR}/truth_sets"
-TRUTH_ENV="/path/to/conda/envs/create_mutref"
-TRUTH_SCRIPT="${PROJECT_DIR}/truth_generation/create_mutref_local.py"
+# Edit these
+REFERENCE="/path/to/MB9081.fna"
+DONOR_DIR="/path/to/donors"
+OUTPUT_DIR="/path/to/truth_sets"
+TRUTH_SCRIPT="/path/to/create_mutref_local.py"
+TRUTH_ENV="create_mutref"
+THREADS=8
 
-conda init
-source ~/.bashrc
+source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate "$TRUTH_ENV"
 
-for DONOR in "$DONOR_DIR"/*.fasta; do
-    BASENAME=$(basename "$DONOR")
-    BASENAME="${BASENAME%%.*}"
-    WORKDIR="$OUT_DIR/$BASENAME"
-    mkdir -p "$WORKDIR"
+for donor in "$DONOR_DIR"/*.fasta; do
+    sample=$(basename "$donor")
+    sample="${sample%%.*}"
+    sample_out="$OUTPUT_DIR/$sample"
+    donor_tmp="$sample_out/single_donor"
+    mkdir -p "$donor_tmp"
+    cp "$donor" "$donor_tmp"
 
-    DONOR_TMP="$WORKDIR/single_donor"
-    mkdir -p "$DONOR_TMP"
-    cp "$DONOR" "$DONOR_TMP"
-
-    echo "Creating truth set for $BASENAME"
     python "$TRUTH_SCRIPT" \
-      -r "$REF" \
-      -d "$DONOR" \
-      -f "$DONOR_TMP" \
-      -o "$WORKDIR" \
-      -t 8
+        -r "$REFERENCE" \
+        -d "$donor" \
+        -f "$donor_tmp" \
+        -o "$sample_out" \
+        -t "$THREADS"
 done

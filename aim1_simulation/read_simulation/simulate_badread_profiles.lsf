@@ -1,5 +1,4 @@
 #!/bin/bash
-# Conda environment: ../environments/badread.yaml
 #BSUB -J aim1_badread
 #BSUB -o simulate_badread_profiles.%J.out
 #BSUB -e simulate_badread_profiles.%J.err
@@ -10,108 +9,68 @@
 #BSUB -M 256
 #BSUB -R "rusage[mem=256]"
 
-# Set these paths for the local installation before submission.
-PROJECT_DIR="/path/to/ecoli-variant-calling/aim1_simulation"
-OUT_DIR="${PROJECT_DIR}/truth_sets"
-BADREAD_ENV="/path/to/conda/envs/badread"
+# Edit these
+TRUTH_DIR="/path/to/truth_sets"
+READS_DIR="/path/to/simulated_reads"
+BADREAD_ENV="badread"
+BGZIP_THREADS=8
 
-conda init
-source ~/.bashrc
+source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate "$BADREAD_ENV"
 
-READ_DEPTH="80x"
-MAX_PARALLEL=40
-JOBS=0
+for profile in R9_Albacore R9.4.1_Guppy_HAC R10_K14_simplex_SUP R10_K14_duplex_SUP; do
+    case "$profile" in
+        R9_Albacore)
+            ERROR_MODEL="nanopore2018"; QSCORE_MODEL="nanopore2018"; IDENTITY="85,95,5" ;;
+        R9.4.1_Guppy_HAC)
+            ERROR_MODEL="nanopore2020"; QSCORE_MODEL="nanopore2020"; IDENTITY="92,98,3" ;;
+        R10_K14_simplex_SUP)
+            ERROR_MODEL="nanopore2023"; QSCORE_MODEL="nanopore2023"; IDENTITY="96,99,1.5" ;;
+        R10_K14_duplex_SUP)
+            ERROR_MODEL="nanopore2023"; QSCORE_MODEL="ideal"; IDENTITY="31,1" ;;
+    esac
 
-declare -A PROFILES
-
-PROFILES[R9_Albacore]="--error_model nanopore2018 --qscore_model nanopore2018 \
---glitches 10000,25,25 --junk_reads 1 --random_reads 1 --chimeras 1 \
---identity 85,95,5 --length 15000,13000"
-
-PROFILES[R9.4.1_Guppy_HAC]="--error_model nanopore2020 --qscore_model nanopore2020 \
---glitches 10000,25,25 --junk_reads 1 --random_reads 1 --chimeras 1 \
---identity 92,98,3 --length 15000,13000"
-
-PROFILES[R10_K14_simplex_SUP]="--error_model nanopore2023 --qscore_model nanopore2023 \
---glitches 10000,25,25 --junk_reads 1 --random_reads 1 --chimeras 1 \
---identity 96,99,1.5 --length 15000,13000"
-
-PROFILES[R10_K14_duplex_SUP]="--error_model nanopore2023 --qscore_model ideal \
---glitches 10000,25,25 --junk_reads 1 --random_reads 1 --chimeras 1 \
---identity 31,1 --length 15000,13000"
-
-for PROFILE in "${!PROFILES[@]}"; do
-    mkdir -p "$OUT_DIR/simulated_reads/$PROFILE"
-    for REF_MUT in "$OUT_DIR"/*/mutreference.fna; do
-        SAMPLE=$(basename "$(dirname "$REF_MUT")")
-
-        if [[ ! -f "$REF_MUT" ]]; then
-            echo "Skipping $SAMPLE: mutated genome not found: $REF_MUT"
-            continue
-        fi
-
-        (
-            echo "Simulating $PROFILE reads for $SAMPLE"
-            badread simulate --reference "$REF_MUT" \
-                --quantity "$READ_DEPTH" ${PROFILES[$PROFILE]} \
-                --start_adapter_seq "" --end_adapter_seq "" \
-                > "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}.fastq"
-        ) &
-
-        ((JOBS++))
-        if [[ "$JOBS" -ge "$MAX_PARALLEL" ]]; then
-            wait
-            JOBS=0
-        fi
+    mkdir -p "$READS_DIR/$profile"
+    for mutated_reference in "$TRUTH_DIR"/*/mutreference.fna; do
+        sample=$(basename "$(dirname "$mutated_reference")")
+        badread simulate \
+            --reference "$mutated_reference" \
+            --quantity 80x \
+            --error_model "$ERROR_MODEL" \
+            --qscore_model "$QSCORE_MODEL" \
+            --glitches 10000,25,25 \
+            --junk_reads 1 \
+            --random_reads 1 \
+            --chimeras 1 \
+            --identity "$IDENTITY" \
+            --length 15000,13000 \
+            --start_adapter_seq "" \
+            --end_adapter_seq "" \
+            > "$READS_DIR/$profile/$sample.fastq"
     done
 done
 
-wait
-JOBS=0
+profile="R10_K14_mixed_SUP"
+mkdir -p "$READS_DIR/$profile"
+for mutated_reference in "$TRUTH_DIR"/*/mutreference.fna; do
+    sample=$(basename "$(dirname "$mutated_reference")")
+    simplex="$READS_DIR/$profile/${sample}_simplex.fastq"
+    duplex="$READS_DIR/$profile/${sample}_duplex.fastq"
 
-PROFILE="R10_K14_mixed_SUP"
-mkdir -p "$OUT_DIR/simulated_reads/$PROFILE"
+    badread simulate --reference "$mutated_reference" --quantity 64x \
+        --error_model nanopore2023 --qscore_model nanopore2023 \
+        --glitches 10000,25,25 --junk_reads 1 --random_reads 1 --chimeras 1 \
+        --identity 96,99,1.5 --length 15000,13000 \
+        --start_adapter_seq "" --end_adapter_seq "" > "$simplex"
 
-for REF_MUT in "$OUT_DIR"/*/mutreference.fna; do
-    SAMPLE=$(basename "$(dirname "$REF_MUT")")
+    badread simulate --reference "$mutated_reference" --quantity 16x \
+        --error_model nanopore2023 --qscore_model ideal \
+        --glitches 10000,25,25 --junk_reads 1 --random_reads 1 --chimeras 1 \
+        --identity 31,1 --length 15000,13000 \
+        --start_adapter_seq "" --end_adapter_seq "" > "$duplex"
 
-    if [[ ! -f "$REF_MUT" ]]; then
-        echo "Skipping $SAMPLE: mutated genome not found: $REF_MUT"
-        continue
-    fi
-
-    (
-        echo "Simulating $PROFILE reads for $SAMPLE"
-
-        badread simulate --reference "$REF_MUT" \
-            --quantity 64x ${PROFILES[R10_K14_simplex_SUP]} \
-            --start_adapter_seq "" --end_adapter_seq "" \
-            > "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}_simplex.fastq"
-
-        badread simulate --reference "$REF_MUT" \
-            --quantity 16x ${PROFILES[R10_K14_duplex_SUP]} \
-            --start_adapter_seq "" --end_adapter_seq "" \
-            > "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}_duplex.fastq"
-
-        cat "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}_simplex.fastq" \
-            "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}_duplex.fastq" \
-            > "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}.fastq"
-
-        rm "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}_simplex.fastq" \
-           "$OUT_DIR/simulated_reads/$PROFILE/${SAMPLE}_duplex.fastq"
-    ) &
-
-    ((JOBS++))
-    if [[ "$JOBS" -ge "$MAX_PARALLEL" ]]; then
-        wait
-        JOBS=0
-    fi
+    cat "$simplex" "$duplex" > "$READS_DIR/$profile/$sample.fastq"
+    rm "$simplex" "$duplex"
 done
 
-wait
-echo "All simulations complete."
-
-find "$OUT_DIR/simulated_reads" -name "*.fastq" -exec bgzip -@ 8 {} \;
-
-conda deactivate
+find "$READS_DIR" -name '*.fastq' -exec bgzip -@ "$BGZIP_THREADS" {} \;

@@ -1,0 +1,47 @@
+#!/bin/bash
+#BSUB -J dviont_clair3
+#BSUB -o dviont_clair3.%J.out
+#BSUB -e dviont_clair3.%J.err
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# Edit these
+READS_DIR="/path/to/simulated_reads"
+REFERENCE="/path/to/MB9081.fna"
+OUTPUT_DIR="/path/to/dviont_output"
+DVIONT_ENV="dviont_env"
+ALIGNER="minimap2"
+MODEL_NAME="r1041_e82_400bps_sup_v430_bacteria_finetuned"
+MODEL_PATH="/path/to/r1041_e82_400bps_sup_v430_bacteria_finetuned"
+THREADS=8
+
+# Other models evaluated: r1041_e82_400bps_sup_v500 and r941_prom_sup_g5014
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$DVIONT_ENV"
+
+for profile_dir in "$READS_DIR"/*; do
+    profile=$(basename "$profile_dir")
+    case "$profile" in
+        R9_Albacore|R9.4.1_Guppy_HAC) PRESET="ont-legacy" ;; # Minimap2 map-ont
+        R10_*) PRESET="ont-q20" ;;                            # Minimap2 lr:hq
+    esac
+
+    for fastq in "$profile_dir"/*.fastq.gz; do
+        sample=$(basename "$fastq" .fastq.gz)
+        sample_out="$OUTPUT_DIR/$ALIGNER/$MODEL_NAME/$profile/$sample"
+        dviont call \
+            -r "$REFERENCE" \
+            -i "$fastq" \
+            -o "$sample_out" \
+            -s "$sample" \
+            -t "$THREADS" \
+            --aligner "$ALIGNER" \
+            --preset "$PRESET" \
+            --model-name "$MODEL_NAME" \
+            --model-path "$MODEL_PATH"
+    done
+done

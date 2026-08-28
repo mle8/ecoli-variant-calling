@@ -1,0 +1,55 @@
+#!/bin/bash
+#BSUB -J deepvariant_winnowmap
+#BSUB -o deepvariant_winnowmap.%J.out
+#BSUB -e deepvariant_winnowmap.%J.err
+#BSUB -W 48:00
+#BSUB -q long
+#BSUB -n 16
+#BSUB -M 128
+#BSUB -R "rusage[mem=128]"
+
+# Edit these
+READS_DIR="/path/to/simulated_reads"
+REFERENCE="/path/to/MB9081.fna"
+OUTPUT_DIR="/path/to/deepvariant_winnowmap_output"
+ALIGNMENT_ENV="aim1-deepvariant-alignment"
+DEEPVARIANT_IMAGE="/path/to/deepvariant_1.9.0.sif"
+THREADS=16
+NUM_SHARDS=4
+
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$ALIGNMENT_ENV"
+mkdir -p "$OUTPUT_DIR"
+
+MERYL_DB="$OUTPUT_DIR/meryl_k15"
+REPETITIVE_KMERS="$OUTPUT_DIR/repetitive_k15.txt"
+meryl count k=15 output "$MERYL_DB" "$REFERENCE"
+meryl print greater-than distinct=0.9998 "$MERYL_DB" > "$REPETITIVE_KMERS"
+
+for profile_dir in "$READS_DIR"/*; do
+    profile=$(basename "$profile_dir")
+    for fastq in "$profile_dir"/*.fastq.gz; do
+        sample=$(basename "$fastq" .fastq.gz)
+        sample_out="$OUTPUT_DIR/$profile/$sample"
+        mkdir -p "$sample_out"
+
+        winnowmap -t "$THREADS" -W "$REPETITIVE_KMERS" -ax map-ont \
+            "$REFERENCE" "$fastq" | \
+            samtools sort -@ "$THREADS" -o "$sample_out/$sample.bam"
+        samtools index "$sample_out/$sample.bam"
+
+        apptainer exec \
+            --bind "$REFERENCE:/reference.fna" \
+            --bind "$sample_out:/output" \
+            "$DEEPVARIANT_IMAGE" \
+            /opt/deepvariant/bin/run_deepvariant \
+            --model_type=ONT_R104 \
+            --ref=/reference.fna \
+            --reads="/output/$sample.bam" \
+            --output_vcf=/output/output.vcf.gz \
+            --output_gvcf=/output/output.g.vcf.gz \
+            --intermediate_results_dir=/output/intermediate \
+            --num_shards="$NUM_SHARDS" \
+            --vcf_stats_report
+    done
+done
