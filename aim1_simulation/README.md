@@ -79,15 +79,21 @@ Every component uses `--glitches 10000,25,25`, `--junk_reads 1`, `--random_reads
 | Minimap2/Winnowmap alignment before DeepVariant | `environments/deepvariant_alignment.yaml` |
 | Medaka | `environments/medaka.yaml` |
 
-The curated YAML files contain direct runtime requirements rather than every package present in a working environment. For example, recreate the truth-generation environment from the repository root with:
+The QC/caller YAMLs are practical reconstructed environments, not exact historical exports. Primary versions follow the final manuscript; resolved secondary dependencies are not historical evidence. DviONT itself and Clair3 model data remain external to this repository. DeepVariant runs from a locally supplied version 1.9.0 Apptainer-compatible image; the historical image-build command was not retained.
 
-```bash
-conda env create -f aim1_simulation/environments/create_mutref.yaml
-```
+## 4. NanoPlot QC and variant calling
 
-The files in `environments/provenance/` are complete historical `conda list` snapshots retained only as version evidence; they are not intended as installation specifications. The create-mutref snapshot supports the versions pinned in its curated YAML. Its associated from-history export also listed `genome_updater` and `samtools`, but the preserved LSF supplies an existing donor with `-f` and the local script does not invoke SAMtools, so those unrelated or unnecessary packages are omitted. `ncbi-datasets-cli` is retained because the local script explicitly checks for its `datasets` executable even on this path. The much broader Badread working environment contained many tools from other analyses; only Python, Badread, and HTSlib (which supplies the script's final `bgzip` command) are included in the curated simulation environment.
+Edit the variables under `# Edit these` in the appropriate LSF, then submit it with `bsub < script.lsf`.
 
-The Badread snapshot records Badread 0.4.1 installed from PyPI, matching the final manuscript. The manuscript also reports skani 0.2.1 and bcftools 1.21; these agree with the create-mutref snapshot. It does not report versions for the other truth-generation dependencies, whose pins therefore come from that historical snapshot.
+| Script | Edit | Requires |
+| --- | --- | --- |
+| `../shared/read_qc/nanoplot.lsf` | `READS_DIR`, `OUTPUT_DIR`, `NANOPLOT_ENV`, `THREADS` | NanoPlot 1.46.1 environment |
+| `variant_calling/dviont_clair3.lsf` | paths, `DVIONT_ENV`, `ALIGNER`, model, threads | DviONT v0.3.1 environment and Clair3 model |
+| `variant_calling/deepvariant_minimap2.lsf` | paths, alignment environment, image, threads/shards | Minimap2 2.30 and DeepVariant 1.9.0 image |
+| `variant_calling/deepvariant_winnowmap.lsf` | paths, alignment environment, image, threads/shards | Winnowmap 2.03, Meryl 1.4.1, and DeepVariant 1.9.0 image |
+| `variant_calling/medaka.lsf` | paths, environment, models, threads | Medaka 2.1.1 environment |
+
+NanoPlot is descriptive QC only; it does not filter reads. DviONT uses single-sample `dviont call`: R9 profiles use `ont-legacy` (Minimap2 `map-ont`) and R10 profiles use `ont-q20` (Minimap2 `lr:hq`). The Aim 1.1 Clair3 benchmark callset is native `clair3/merge_output.vcf.gz`, without added filtering. Medaka uses the read-profile-specific models recorded in its LSF and was not benchmarked with Winnowmap.
 
 The new caller/QC YAMLs are **practical reconstructed environments**, not historical exports. Their primary tool pins follow the manuscript: NanoPlot 1.46.1, Clair3 1.2.0, Minimap2 2.30, Winnowmap 2.03, Meryl 1.4.1, SAMtools 1.21, bcftools 1.21, and Medaka 2.1.1. The supplied reconstructed snapshots resolved some secondary tools differently (for example Minimap2 2.31, Meryl 1.4.2, SAMtools 1.24, and bcftools 1.24 in the supplied DviONT snapshot; SAMtools 1.3.1 in the DeepVariant-alignment snapshot; and bcftools 1.24/SAMtools 1.23.1 in the Medaka snapshot). Those versions are not treated as historical evidence, and unrelated and transitive packages from the broad snapshots are intentionally omitted. DeepVariant itself runs in a separately supplied version-1.9.0 image, not in the alignment Conda environment.
 

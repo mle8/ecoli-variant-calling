@@ -9,40 +9,47 @@
 #BSUB -M 256
 #BSUB -R "rusage[mem=256]"
 
-set -euo pipefail
-shopt -s nullglob
-PROJECT_DIR="${PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-READS_DIR="${READS_DIR:-$PROJECT_DIR/aim1_simulation/truth_sets/simulated_reads}"
-REFERENCE="${REFERENCE:-$PROJECT_DIR/MB9081.fna}"
-OUTPUT_DIR="${OUTPUT_DIR:-$PROJECT_DIR/aim1_simulation/results/deepvariant_minimap2}"
-ALIGNMENT_ENV="${ALIGNMENT_ENV:-aim1-deepvariant-alignment}"
-DEEPVARIANT_IMAGE="${DEEPVARIANT_IMAGE:-/path/to/deepvariant_1.9.0.sif}"
-APPTAINER="${APPTAINER:-apptainer}"
-NUM_SHARDS="${NUM_SHARDS:-5}"
+# Edit these
+READS_DIR="/path/to/simulated_reads"
+REFERENCE="/path/to/MB9081.fna"
+OUTPUT_DIR="/path/to/deepvariant_minimap2_output"
+ALIGNMENT_ENV="aim1-deepvariant-alignment"
+DEEPVARIANT_IMAGE="/path/to/deepvariant_1.9.0.sif"
+THREADS=40
+NUM_SHARDS=5
 
-[[ -f "$DEEPVARIANT_IMAGE" ]] || { echo "Set DEEPVARIANT_IMAGE to a DeepVariant 1.9.0 image" >&2; exit 1; }
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$ALIGNMENT_ENV"
 mkdir -p "$OUTPUT_DIR"
-for quality_dir in "$READS_DIR"/*; do
-    [[ -d "$quality_dir" ]] || continue
-    quality="$(basename "$quality_dir")"
-    case "$quality" in
-        R9_Albacore|R9.4.1_Guppy_HAC) preset="map-ont" ;;
-        R10_*)                         preset="lr:hq" ;;
-        *) echo "Unknown read profile: $quality" >&2; exit 1 ;;
+
+for profile_dir in "$READS_DIR"/*; do
+    profile=$(basename "$profile_dir")
+    case "$profile" in
+        R9_Albacore|R9.4.1_Guppy_HAC) PRESET="map-ont" ;;
+        R10_*) PRESET="lr:hq" ;;
     esac
-    for fastq in "$quality_dir"/*.fastq.gz; do
-        sample="$(basename "$fastq" .fastq.gz)"; work="$OUTPUT_DIR/$quality/$sample"
-        mkdir -p "$work"
-        conda run -n "$ALIGNMENT_ENV" bash -c \
-          'minimap2 -ax "$1" "$2" "$3" | samtools sort -o "$4" && samtools index "$4"' \
-          _ "$preset" "$REFERENCE" "$fastq" "$work/$sample.bam"
-        "$APPTAINER" exec --bind "$PROJECT_DIR:/work" "$DEEPVARIANT_IMAGE" \
-          /opt/deepvariant/bin/run_deepvariant --model_type=ONT_R104 \
-          --ref="/work/${REFERENCE#"$PROJECT_DIR"/}" \
-          --reads="/work/${work#"$PROJECT_DIR"/}/$sample.bam" \
-          --output_vcf="/work/${work#"$PROJECT_DIR"/}/output.vcf.gz" \
-          --output_gvcf="/work/${work#"$PROJECT_DIR"/}/output.g.vcf.gz" \
-          --intermediate_results_dir="/work/${work#"$PROJECT_DIR"/}/intermediate" \
-          --num_shards="$NUM_SHARDS" --vcf_stats_report
+
+    for fastq in "$profile_dir"/*.fastq.gz; do
+        sample=$(basename "$fastq" .fastq.gz)
+        sample_out="$OUTPUT_DIR/$profile/$sample"
+        mkdir -p "$sample_out"
+
+        minimap2 -t "$THREADS" -ax "$PRESET" "$REFERENCE" "$fastq" | \
+            samtools sort -@ "$THREADS" -o "$sample_out/$sample.bam"
+        samtools index "$sample_out/$sample.bam"
+
+        apptainer exec \
+            --bind "$REFERENCE:/reference.fna" \
+            --bind "$sample_out:/output" \
+            "$DEEPVARIANT_IMAGE" \
+            /opt/deepvariant/bin/run_deepvariant \
+            --model_type=ONT_R104 \
+            --ref=/reference.fna \
+            --reads="/output/$sample.bam" \
+            --output_vcf=/output/output.vcf.gz \
+            --output_gvcf=/output/output.g.vcf.gz \
+            --intermediate_results_dir=/output/intermediate \
+            --num_shards="$NUM_SHARDS" \
+            --vcf_stats_report
     done
 done

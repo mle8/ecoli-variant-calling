@@ -8,43 +8,48 @@
 #BSUB -M 128
 #BSUB -R "rusage[mem=128]"
 
-set -euo pipefail
-shopt -s nullglob
-PROJECT_DIR="${PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-READS_DIR="${READS_DIR:-$PROJECT_DIR/aim1_simulation/truth_sets/simulated_reads}"
-REFERENCE="${REFERENCE:-$PROJECT_DIR/MB9081.fna}"
-OUTPUT_DIR="${OUTPUT_DIR:-$PROJECT_DIR/aim1_simulation/results/deepvariant_winnowmap}"
-ALIGNMENT_ENV="${ALIGNMENT_ENV:-aim1-deepvariant-alignment}"
-DEEPVARIANT_IMAGE="${DEEPVARIANT_IMAGE:-/path/to/deepvariant_1.9.0.sif}"
-APPTAINER="${APPTAINER:-apptainer}"
-NUM_SHARDS="${NUM_SHARDS:-4}"
-KMER_SIZE="${KMER_SIZE:-15}"
-MERYL_DB="${MERYL_DB:-$OUTPUT_DIR/meryl_k$KMER_SIZE}"
-REPETITIVE_KMERS="${REPETITIVE_KMERS:-$OUTPUT_DIR/repetitive_k$KMER_SIZE.txt}"
+# Edit these
+READS_DIR="/path/to/simulated_reads"
+REFERENCE="/path/to/MB9081.fna"
+OUTPUT_DIR="/path/to/deepvariant_winnowmap_output"
+ALIGNMENT_ENV="aim1-deepvariant-alignment"
+DEEPVARIANT_IMAGE="/path/to/deepvariant_1.9.0.sif"
+THREADS=16
+NUM_SHARDS=4
 
-[[ -f "$DEEPVARIANT_IMAGE" ]] || { echo "Set DEEPVARIANT_IMAGE to a DeepVariant 1.9.0 image" >&2; exit 1; }
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$ALIGNMENT_ENV"
 mkdir -p "$OUTPUT_DIR"
-if [[ ! -s "$REPETITIVE_KMERS" ]]; then
-    rm -rf "$MERYL_DB"
-    conda run -n "$ALIGNMENT_ENV" meryl count k="$KMER_SIZE" output "$MERYL_DB" "$REFERENCE"
-    conda run -n "$ALIGNMENT_ENV" meryl print greater-than distinct=0.9998 "$MERYL_DB" > "$REPETITIVE_KMERS"
-fi
-for quality_dir in "$READS_DIR"/*; do
-    [[ -d "$quality_dir" ]] || continue
-    quality="$(basename "$quality_dir")"
-    for fastq in "$quality_dir"/*.fastq.gz; do
-        sample="$(basename "$fastq" .fastq.gz)"; work="$OUTPUT_DIR/$quality/$sample"
-        mkdir -p "$work"
-        conda run -n "$ALIGNMENT_ENV" bash -c \
-          'winnowmap -W "$1" -ax map-ont "$2" "$3" | samtools sort -o "$4" && samtools index "$4"' \
-          _ "$REPETITIVE_KMERS" "$REFERENCE" "$fastq" "$work/$sample.bam"
-        "$APPTAINER" exec --bind "$PROJECT_DIR:/work" "$DEEPVARIANT_IMAGE" \
-          /opt/deepvariant/bin/run_deepvariant --model_type=ONT_R104 \
-          --ref="/work/${REFERENCE#"$PROJECT_DIR"/}" \
-          --reads="/work/${work#"$PROJECT_DIR"/}/$sample.bam" \
-          --output_vcf="/work/${work#"$PROJECT_DIR"/}/output.vcf.gz" \
-          --output_gvcf="/work/${work#"$PROJECT_DIR"/}/output.g.vcf.gz" \
-          --intermediate_results_dir="/work/${work#"$PROJECT_DIR"/}/intermediate" \
-          --num_shards="$NUM_SHARDS" --vcf_stats_report
+
+MERYL_DB="$OUTPUT_DIR/meryl_k15"
+REPETITIVE_KMERS="$OUTPUT_DIR/repetitive_k15.txt"
+meryl count k=15 output "$MERYL_DB" "$REFERENCE"
+meryl print greater-than distinct=0.9998 "$MERYL_DB" > "$REPETITIVE_KMERS"
+
+for profile_dir in "$READS_DIR"/*; do
+    profile=$(basename "$profile_dir")
+    for fastq in "$profile_dir"/*.fastq.gz; do
+        sample=$(basename "$fastq" .fastq.gz)
+        sample_out="$OUTPUT_DIR/$profile/$sample"
+        mkdir -p "$sample_out"
+
+        winnowmap -t "$THREADS" -W "$REPETITIVE_KMERS" -ax map-ont \
+            "$REFERENCE" "$fastq" | \
+            samtools sort -@ "$THREADS" -o "$sample_out/$sample.bam"
+        samtools index "$sample_out/$sample.bam"
+
+        apptainer exec \
+            --bind "$REFERENCE:/reference.fna" \
+            --bind "$sample_out:/output" \
+            "$DEEPVARIANT_IMAGE" \
+            /opt/deepvariant/bin/run_deepvariant \
+            --model_type=ONT_R104 \
+            --ref=/reference.fna \
+            --reads="/output/$sample.bam" \
+            --output_vcf=/output/output.vcf.gz \
+            --output_gvcf=/output/output.g.vcf.gz \
+            --intermediate_results_dir=/output/intermediate \
+            --num_shards="$NUM_SHARDS" \
+            --vcf_stats_report
     done
 done
