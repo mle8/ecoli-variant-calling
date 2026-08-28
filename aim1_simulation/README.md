@@ -95,6 +95,36 @@ Edit the variables under `# Edit these` in the appropriate LSF, then submit it w
 
 NanoPlot is descriptive QC only; it does not filter reads. DviONT uses single-sample `dviont call`: R9 profiles use `ont-legacy` (Minimap2 `map-ont`) and R10 profiles use `ont-q20` (Minimap2 `lr:hq`). The Aim 1.1 Clair3 benchmark callset is native `clair3/merge_output.vcf.gz`, without added filtering. Medaka uses the read-profile-specific models recorded in its LSF and was not benchmarked with Winnowmap.
 
+The new caller/QC YAMLs are **practical reconstructed environments**, not historical exports. Their primary tool pins follow the manuscript: NanoPlot 1.46.1, Clair3 1.2.0, Minimap2 2.30, Winnowmap 2.03, Meryl 1.4.1, SAMtools 1.21, bcftools 1.21, and Medaka 2.1.1. The supplied reconstructed snapshots resolved some secondary tools differently (for example Minimap2 2.31, Meryl 1.4.2, SAMtools 1.24, and bcftools 1.24 in the supplied DviONT snapshot; SAMtools 1.3.1 in the DeepVariant-alignment snapshot; and bcftools 1.24/SAMtools 1.23.1 in the Medaka snapshot). Those versions are not treated as historical evidence, and unrelated and transitive packages from the broad snapshots are intentionally omitted. DeepVariant itself runs in a separately supplied version-1.9.0 image, not in the alignment Conda environment.
+
+`environments/dviont_env.yaml` retains the supplied DviONT runtime dependencies while applying the manuscript-authoritative pins for the primary scientific tools. Create that environment and install the separately maintained DviONT v0.3.1 pipeline into it according to the DviONT repository instructions. This repository does not vendor DviONT, its implementation, or Clair3 model data; `DVIONT` and `MODEL_ROOT` in the LSF point to those external installations.
+
+## 4. NanoPlot descriptive QC
+
+`../shared/read_qc/nanoplot_qc.lsf` is shared across Aim 1.1, Aim 1.2, and Aim 2. Set `INPUT_DIR` and `OUTPUT_DIR` at submission time. It preserves the historical `NanoPlot --fastq ... --threads 4` invocation and performs descriptive QC only—no read filtering. For Aim 1.1 these summaries confirm that simulated read-length and quality distributions are consistent with the intended Badread profiles.
+
+## 5. Variant calling
+
+### DviONT / Clair3
+
+`variant_calling/dviont_clair3.lsf` is the single configurable DviONT benchmark entry point. It runs DviONT in the configurable `DVIONT_ENV` Conda environment. Set `ALIGNER` to `minimap2` or `winnowmap`, and set `MODEL_NAME`/`MODEL_ROOT` to select one of the three evaluated Clair3 v1.2.0 models:
+
+- `r1041_e82_400bps_sup_v430_bacteria_finetuned` (Clair3-R10-bacteria);
+- `r1041_e82_400bps_sup_v500` (Clair3-R10); and
+- `r941_prom_sup_g5014` (Clair3-R9).
+
+The LSF passes aligner, preset, model name, and model path to the separately maintained DviONT v0.3.1 program; it does not reproduce DviONT internals. For Minimap2, DviONT's `ont-legacy` configuration gives `map-ont` for both R9 profiles, while `ont-q20` gives `lr:hq` for all R10 profiles. Winnowmap uses its ONT `map-ont` behavior. The historical debugging gap-open/extension override is not used. The reported benchmark callset is the native `clair3/merge_output.vcf.gz`; no DviONT custom merge and no post hoc AF/DP/QUAL filter is substituted.
+
+### DeepVariant
+
+DeepVariant v1.9.0 with `--model_type=ONT_R104` is preserved in two workflows because alignment preceded calling: `variant_calling/deepvariant_minimap2.lsf` and `variant_calling/deepvariant_winnowmap.lsf`. The Minimap2 workflow uses `map-ont` for R9 and `lr:hq` for R10. The Winnowmap workflow generates the historical weighted repetitive 15-mer list with Meryl and maps every profile with `-W ... -ax map-ont`.
+
+The original analysis ran a locally prepared Apptainer-compatible DeepVariant 1.9.0 image. Its build command was not retained and is neither required nor reconstructed here. Set `DEEPVARIANT_IMAGE` to the local path of that image, or an equivalent DeepVariant 1.9.0 image. Both scripts bind the configurable `PROJECT_DIR` at `/work`, eliminating the historical user/institution path while preserving `--output_vcf`, `--output_gvcf`, intermediate results, shard count, and VCF statistics options.
+
+### Medaka
+
+`variant_calling/medaka.lsf` runs Medaka v2.1.1 directly with `medaka_variant`; it is not wrapped by DviONT and there is no Winnowmap Medaka benchmark. It selects the historical profile-specific models `r941_min_hac_variant_g507`, `r941_e81_hac_variant_g514`, and `r1041_e82_400bps_sup_variant_v5.0.0`, and preserves CPU execution and four threads.
+
 ## Later benchmark stages
 
 vcfdist evaluation and statistics will be organized in a later pass. The manuscript reports vcfdist v2.6.4 and only unthresholded results (`Threshold = NONE`); no results are added here.
