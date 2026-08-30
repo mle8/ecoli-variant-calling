@@ -1,0 +1,97 @@
+#!/bin/bash
+#BSUB -J Flyest
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/2025_10_09_Illumina_WGS/logs/output_flyest_meta_3.txt
+#BSUB -e /rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/2025_10_09_Illumina_WGS/logs/errors_flyest_meta_3.txt
+#BSUB -cwd /rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/2025_10_09_Illumina_WGS/
+#BSUB -W 12:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# ---------- Environment ----------
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/flyest_env
+
+# Force Medaka/PyTorch to CPU
+export CUDA_VISIBLE_DEVICES=""
+
+# ---------- Directories ----------
+BASE="/rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/2025_10_09_Illumina_WGS"
+LONG_READS="${BASE}/long_reads"
+SHORT_READS="${BASE}/short_reads_trimmed"
+OUTBASE="${BASE}/flyest_meta_out_3"
+mkdir -p "$OUTBASE"
+
+# ---------- Medaka model ----------
+MODEL_DIR="/rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_env/lib/python3.10/site-packages/medaka/data"
+MODEL_R10_SUP="${MODEL_DIR}/r1041_e82_400bps_sup_variant_v5.0.0_model_pt.tar.gz"
+
+# ---------- Samples ----------
+SAMPLES=(
+CR0005
+CR0063 
+MB9183 
+MB9846 
+MB9902 
+MB10129 
+MB10484 
+MB10674
+MB13894 
+MB14012 
+MB14152 
+MB15204 
+MB15634 
+MB16505 
+MB16614 
+MB16388
+MB17374 
+MB17626 
+MB18120 
+MB18359 
+MB18403 
+MB18413 
+MB18458 
+OONT121
+)
+
+MAX_JOBS=4    # number of parallel runs
+THREADS_PER_JOB=10   # each Flyest run uses 5 threads (8×5=40 total)
+
+# ---------- Function ----------
+run_flyest() {
+    SAMPLE=$1
+    LONG="${LONG_READS}/${SAMPLE}.fastq.gz"
+    R1="${SHORT_READS}/${SAMPLE}_R1.fastq.gz"
+    R2="${SHORT_READS}/${SAMPLE}_R2.fastq.gz"
+    OUTDIR="${OUTBASE}/${SAMPLE}"
+	
+    echo "🚀  Starting ${SAMPLE}..."
+    flyest_pipeline.sh \
+        -i "$LONG" \
+        -1 "$R1" \
+        -2 "$R2" \
+        -o "$OUTDIR" \
+        -t "$THREADS_PER_JOB" \
+        -s "$SAMPLE" \
+        -m "$MODEL_R10_SUP" \
+		--meta
+    echo "✅  ${SAMPLE} finished"
+}
+
+# ---------- Parallel launcher ----------
+for SAMPLE in "${SAMPLES[@]}"; do
+    run_flyest "$SAMPLE" &
+    # keep only 8 concurrent jobs
+    while [[ $(jobs -r | wc -l) -ge $MAX_JOBS ]]; do
+        sleep 10
+    done
+done
+
+# wait for remaining jobs to finish
+wait
+
+conda deactivate
+echo "🎯  All 24 assemblies complete."

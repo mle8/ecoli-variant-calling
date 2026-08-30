@@ -1,0 +1,228 @@
+#!/bin/bash
+#BSUB -J EcVC_aim1_assembly
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch8/home/hlth_prof/mle8/Thesis_Project/2025_10_09_Illumina_WGS/output.txt
+#BSUB -e /rsrch8/home/hlth_prof/mle8/Thesis_Project/2025_10_09_Illumina_WGS/errors.txt
+#BSUB -cwd /rsrch8/home/hlth_prof/mle8/Thesis_Project/2025_10_09_Illumina_WGS/
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# ---- Setup ----
+conda init
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/.conda/envs/bioconda1
+
+# Threads (fall back to 40 if LSF var is missing)
+NTHREADS="${LSB_DJOB_NUMPROC:-40}"
+
+# Define directories
+HOME_DIR="/rsrch8/home/hlth_prof/mle8"
+PROJECT_DIR="$HOME_DIR/Thesis_Project/2025_10_09_Illumina_WGS"
+LONGREAD_DIR="$PROJECT_DIR/long_reads"
+SHORTREAD_DIR="$PROJECT_DIR/short_reads"
+TRIMMED_READS_DIR="$PROJECT_DIR/short_reads_trimmed"
+FASTP_REPORTS_DIR="$PROJECT_DIR/fastp_reports"
+FASTQC_DIR="$PROJECT_DIR/fastqc_reports"
+QC_REPORTS_DIR="$PROJECT_DIR/long_reads_qc"
+
+# ----------------------------
+# Step 1: fastp (trim + QC)
+# ----------------------------
+echo "Step 1: Running fastp for trimming and quality control on short reads..."
+
+mkdir -p "$TRIMMED_READS_DIR" "$FASTP_REPORTS_DIR"
+
+for r1_file in "$SHORTREAD_DIR"/*_R1.fastq.gz; do
+    sample=$(basename "$r1_file" _R1.fastq.gz)
+    r2_file="$SHORTREAD_DIR/${sample}_R2.fastq.gz"
+
+    if [[ -f "$r2_file" ]]; then
+        echo "Processing $sample ..."
+        fastp \
+            -i "$r1_file" \
+            -I "$r2_file" \
+            -o "$TRIMMED_READS_DIR/${sample}_R1.fastq.gz" \
+            -O "$TRIMMED_READS_DIR/${sample}_R2.fastq.gz" \
+            -h "$FASTP_REPORTS_DIR/${sample}_fastp.html" \
+            -j "$FASTP_REPORTS_DIR/${sample}_fastp.json" \
+            -w "$NTHREADS"
+    else
+        echo "Warning: Missing R2 for $sample — skipped fastp."
+    fi
+done
+
+echo "Fastp processing completed."
+
+# -------------------------------------
+# Step 2: FastQC on trimmed short reads
+# -------------------------------------
+echo "Step 2: Running FastQC on trimmed short reads..."
+mkdir -p "$FASTQC_DIR"
+
+trimmed_files=("$TRIMMED_READS_DIR"/*.fastq.gz)
+
+if [[ ${#trimmed_files[@]} -gt 0 ]]; then
+    fastqc "${trimmed_files[@]}" -o "$FASTQC_DIR" --threads "$NTHREADS"
+    echo "FastQC analysis completed."
+else
+    echo "Warning: No trimmed fastq.gz files found in $TRIMMED_READS_DIR."
+fi
+
+conda deactivate
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/kraken2_env
+
+# =======================================================
+# Step 3 – Pathogen identification with Kraken2
+# =======================================================
+echo "Step 3: Kraken2 pathogen identification on trimmed reads..."
+
+# --- EDIT THESE TWO if needed ---
+# If you only have the tarball, set KRAKEN_DB_TARBALL to its UNIX path (NOT Z:\...).
+# If you already unpacked the DB, set KRAKEN_DB to that directory.
+KRAKEN_DB_TARBALL="/rsrch8/home/hlth_prof/mle8/Thesis_Project/kraken2_db/k2_standard_16_GB_20250714.tar.gz"
+KRAKEN_DB_DIR_PARENT="/rsrch8/home/hlth_prof/mle8/Thesis_Project/kraken2_db"
+KRAKEN_DB=""   # leave empty if you want auto-detect from tarball unpack
+
+# If tarball exists and KRAKEN_DB is empty, unpack it
+if [[ -z "$KRAKEN_DB" && -f "$KRAKEN_DB_TARBALL" ]]; then
+    echo "Unpacking Kraken2 DB tarball..."
+    mkdir -p "$KRAKEN_DB_DIR_PARENT"
+    tar -xzf "$KRAKEN_DB_TARBALL" -C "$KRAKEN_DB_DIR_PARENT"
+    # Try to guess extracted folder (first directory containing *.k2d)
+    KRAKEN_DB=$(find "$KRAKEN_DB_DIR_PARENT" -maxdepth 2 -type f -name "*.k2d" -printf '%h\n' | head -n1)
+fi
+
+echo "Using Kraken2 DB: $KRAKEN_DB"
+
+# Output folders
+KRAKEN_OUT_DIR="$PROJECT_DIR/kraken2_out"
+KRAKEN_REPORT_DIR="$PROJECT_DIR/kraken2_reports"
+mkdir -p "$KRAKEN_OUT_DIR" "$KRAKEN_REPORT_DIR"
+
+# Classify each trimmed pair
+for r1 in "$TRIMMED_READS_DIR"/*_R1.fastq.gz; do
+    sample=$(basename "$r1" _R1.fastq.gz)
+    r2="$TRIMMED_READS_DIR/${sample}_R2.fastq.gz"
+
+    if [[ ! -f "$r2" ]]; then
+        echo "Warning: Missing trimmed R2 for $sample — skipping Kraken2."
+        continue
+    fi
+
+    echo "Kraken2: classifying $sample ..."
+    kraken2 \
+      --db "$KRAKEN_DB" \
+      --threads "$NTHREADS" \
+      --paired \
+      --use-names \
+      --report "$KRAKEN_REPORT_DIR/${sample}.report" \
+      --output "$KRAKEN_OUT_DIR/${sample}.kraken" \
+      "$r1" "$r2"
+done
+
+echo "Kraken2 classification completed."
+
+# =======================================================
+# Step 4 – Summarize Kraken2 reports to a TSV
+# =======================================================
+# echo "Step 4: Summarizing Kraken2 reports..."
+
+SUMMARY_TSV="$PROJECT_DIR/kraken2_summary.tsv"
+echo -e "sample\ttop_species\ttop_species_pct\ttop_species_reads\ttop_genus\ttop_genus_pct\ttop_family\ttop_family_pct\tbacteria_pct\tunclassified_pct\ttotal_reads" > "$SUMMARY_TSV"
+
+for rep in "$KRAKEN_REPORT_DIR"/*.report; do
+  sample=$(basename "$rep" .report)
+
+  awk -v sample="$sample" '{
+      pct=$1; clade=$2; tax=$3; rank=$4; taxid=$5;
+
+      # reconstruct the (possibly multi-word) name from col 6..NF and trim left spaces
+      name=$6; for(i=7;i<=NF;i++) name=name " " $i; sub(/^ +/, "", name);
+
+      # total reads from root line
+      if(rank=="R" && taxid==1) total_reads=clade;
+
+      # unclassified percent
+      if(rank=="U") unclassified_pct=pct;
+
+      # bacteria percent (taxid 2)
+      if(taxid==2) bacteria_pct=pct;
+
+      # best family/genus/species by percent
+      if(rank=="F" && pct>bestF){ bestF=pct; fam=name }
+      if(rank=="G" && pct>bestG){ bestG=pct; gen=name }
+      if(rank=="S" && pct>bestS){ bestS=pct; spec=name; spec_reads=clade }
+    }
+    END{
+      if(spec=="") spec="NA";
+      if(gen=="") gen="NA";
+      if(fam=="") fam="NA";
+      if(unclassified_pct=="") unclassified_pct=0;
+      if(bacteria_pct=="") bacteria_pct=0;
+      if(spec_reads=="") spec_reads=0;
+      if(total_reads=="") total_reads=0;
+
+      printf "%s\t%s\t%.2f\t%d\t%s\t%.2f\t%s\t%.2f\t%.2f\t%.2f\t%d\n",
+             sample, spec, bestS, spec_reads, gen, bestG, fam, bestF, bacteria_pct, unclassified_pct, total_reads;
+    }' "$rep" >> "$SUMMARY_TSV"
+done
+
+echo "Kraken2 summary written to: $SUMMARY_TSV"
+
+# =======================================================
+# Step 5 – Run Bracken for abundance estimation
+# =======================================================
+echo "Step 5: Running Bracken abundance estimation..."
+
+BRACKEN_DB="$KRAKEN_DB"  # Bracken uses the same folder as Kraken2
+BRACKEN_OUT_DIR="$PROJECT_DIR/bracken_reports"
+mkdir -p "$BRACKEN_OUT_DIR"
+
+for rep in "$KRAKEN_REPORT_DIR"/*.report; do
+    sample=$(basename "$rep" .report)
+    echo "Bracken: processing $sample ..."
+    bracken \
+        -d "$BRACKEN_DB" \
+        -i "$rep" \
+        -o "$BRACKEN_OUT_DIR/${sample}.bracken" \
+        -r 300 \
+        -l S
+done
+
+echo "Bracken abundance estimation completed."
+
+# =======================================================
+# Step 6 – Summarize Bracken reports to a TSV
+# =======================================================
+echo "Step 6: Summarizing Bracken reports..."
+
+BRACKEN_SUMMARY_TSV="$PROJECT_DIR/bracken_summary.tsv"
+echo -e "sample\ttop_species\tbracken_reads\tbracken_fraction" > "$BRACKEN_SUMMARY_TSV"
+
+for bfile in "$BRACKEN_OUT_DIR"/*.bracken; do
+  sample=$(basename "$bfile" .bracken)
+  # Skip empty files
+  if [[ ! -s "$bfile" ]]; then
+    echo -e "$sample\tNA\t0\t0" >> "$BRACKEN_SUMMARY_TSV"
+    continue
+  fi
+
+  # Find top species by read count (column 6 usually contains the estimated number)
+  awk -v sample="$sample" '
+    BEGIN {FS="\t"; max_reads=0; species="NA"; frac=0}
+    NR>1 {
+      name=$1; reads=$6; fraction=$7;
+      if(reads > max_reads) {
+        max_reads=reads;
+        species=name;
+        frac=fraction;
+      }
+    }
+    END {printf "%s\t%s\t%d\t%.4f\n", sample, species, max_reads, frac}' "$bfile" >> "$BRACKEN_SUMMARY_TSV"
+done
+
+echo "Bracken summary written to: $BRACKEN_SUMMARY_TSV"
