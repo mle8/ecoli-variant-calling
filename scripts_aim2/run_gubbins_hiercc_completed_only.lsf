@@ -1,0 +1,354 @@
+#!/bin/bash
+#BSUB -J hiercc_gubbins
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/output_hiercc_gubbins_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/errors_hiercc_gubbins_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 16
+#BSUB -M 64
+#BSUB -R "rusage[mem=64]"
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/gubbins
+
+BASE="/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies"
+VARIANT_DIR="${BASE}/hiercc_variant"
+
+THREADS_PER_GROUP=${THREADS_PER_GROUP:-5}
+MAX_JOBS=${MAX_JOBS:-3}
+
+# Leave these as defaults unless you want to restrict the run.
+# The script will skip any HC/category/group without dviont_cohort_complete.flag.
+HC_LEVELS=(
+  # HC400
+  # HC1500
+  # HC1700
+  # HC2000
+  HC2200
+)
+
+CATEGORIES=(
+  primary
+  secondary
+  expanded_coverage
+  exploratory
+)
+
+mkdir -p "${BASE}/logs"
+
+echo "============================================================"
+echo "[$(date)] Starting HierCC Gubbins runs"
+echo "BASE=${BASE}"
+echo "VARIANT_DIR=${VARIANT_DIR}"
+echo "THREADS_PER_GROUP=${THREADS_PER_GROUP}"
+echo "MAX_JOBS=${MAX_JOBS}"
+echo "HC_LEVELS=${HC_LEVELS[*]}"
+echo "CATEGORIES=${CATEGORIES[*]}"
+echo "Only groups with dviont_cohort/dviont_cohort_complete.flag will be processed."
+echo "============================================================"
+
+echo ""
+echo "Tools:"
+which run_gubbins.py || { echo "ERROR: run_gubbins.py not found"; exit 1; }
+which snp-dists || { echo "ERROR: snp-dists not found"; exit 1; }
+run_gubbins.py --version || true
+snp-dists --version || true
+
+if [[ ! -d "${VARIANT_DIR}" ]]; then
+    echo "ERROR: HierCC variant directory not found: ${VARIANT_DIR}"
+    exit 1
+fi
+
+write_status_row() {
+    local status_file="$1"
+    local hc="$2"
+    local category="$3"
+    local group_id="$4"
+    local status="$5"
+    local message="$6"
+
+    mkdir -p "$(dirname "${status_file}")"
+
+    if [[ ! -s "${status_file}" ]]; then
+        echo -e "hc_level\tcategory\tgroup_id\tstatus\tmessage" > "${status_file}"
+    fi
+
+    echo -e "${hc}\t${category}\t${group_id}\t${status}\t${message}" >> "${status_file}"
+}
+
+run_one_group() {
+    local hc="$1"
+    local category="$2"
+    local group_dir="$3"
+
+    local group_id
+    group_id=$(basename "${group_dir}")
+
+    local dviont_dir="${group_dir}/dviont_cohort"
+    local done_flag="${dviont_dir}/dviont_cohort_complete.flag"
+    local input_alignment="${dviont_dir}/alignments/cohort.snp_alignment.fasta"
+
+    local outdir="${group_dir}/gubbins"
+    local log="${outdir}/gubbins_run.log"
+    local gubbins_done_flag="${outdir}/gubbins_complete.flag"
+    local group_status="${outdir}/gubbins_status.tsv"
+
+    mkdir -p "${outdir}"
+
+    {
+        echo "============================================================"
+        echo "HC level:       ${hc}"
+        echo "Category:       ${category}"
+        echo "Group:          ${group_id}"
+        echo "Group dir:      ${group_dir}"
+        echo "DviONT dir:     ${dviont_dir}"
+        echo "DviONT flag:    ${done_flag}"
+        echo "Input aln:      ${input_alignment}"
+        echo "Started:        $(date)"
+        echo "============================================================"
+
+        if [[ -s "${gubbins_done_flag}" ]]; then
+            echo "Already complete; skipping: ${gubbins_done_flag}"
+            write_status_row "${group_status}" "${hc}" "${category}" "${group_id}" "ALREADY_COMPLETE" "gubbins_complete.flag exists"
+            return 0
+        fi
+
+        if [[ ! -s "${done_flag}" ]]; then
+            echo "SKIP: DviONT completion flag not found. Ignoring unfinished group."
+            write_status_row "${group_status}" "${hc}" "${category}" "${group_id}" "SKIPPED_NO_DVIONT_COMPLETE_FLAG" "missing ${done_flag}"
+            return 0
+        fi
+
+        if [[ ! -s "${input_alignment}" ]]; then
+            echo "SKIP/ERROR: DviONT complete flag exists, but SNP alignment is missing: ${input_alignment}"
+            write_status_row "${group_status}" "${hc}" "${category}" "${group_id}" "SKIPPED_MISSING_ALIGNMENT" "missing ${input_alignment}"
+            return 0
+        fi
+
+        local nseq
+        nseq=$(grep -c '^>' "${input_alignment}" || true)
+
+        echo "Number of sequences: ${nseq}"
+
+        if [[ "${nseq}" -lt 3 ]]; then
+            echo "SKIP/ERROR: Gubbins needs at least 3 sequences; found ${nseq}"
+            write_status_row "${group_status}" "${hc}" "${category}" "${group_id}" "SKIPPED_TOO_FEW_SEQUENCES" "nseq=${nseq}"
+            return 0
+        fi
+
+        cd "${outdir}" || {
+            echo "ERROR: could not cd into ${outdir}"
+            write_status_row "${group_status}" "${hc}" "${category}" "${group_id}" "ERROR_CD_FAILED" "could not cd into outdir"
+            return 0
+        }
+
+        local safe_group_id
+        safe_group_id=$(echo "${group_id}" | sed 's/[^A-Za-z0-9_.-]/_/g')
+
+        local prefix
+        prefix="${hc}_${category}_${safe_group_id}.gubbins"
+
+        echo "Running Gubbins..."
+        echo "Prefix: ${prefix}"
+        echo "Output dir: ${outdir}"
+
+        set +e
+        run_gubbins.py \
+            --prefix "${prefix}" \
+            --threads "${THREADS_PER_GROUP}" \
+            "${input_alignment}" \
+            >> "${log}" 2>&1
+        gubbins_status=$?
+        set -e
+
+        if [[ "${gubbins_status}" -ne 0 ]]; then
+            echo "ERROR: Gubbins failed with exit code ${gubbins_status}"
+            write_status_row "${group_status}" "${hc}" "${category}" "${group_id}" "ERROR_GUBBINS_FAILED" "exit_code=${gubbins_status}"
+            return 0
+        fi
+
+        echo "Gubbins finished at $(date)"
+
+        local filtered_alignment="${outdir}/${prefix}.filtered_polymorphic_sites.fasta"
+
+        if [[ ! -s "${filtered_alignment}" ]]; then
+            echo "ERROR: Gubbins filtered alignment not found: ${filtered_alignment}"
+            ls -lh "${outdir}"
+            write_status_row "${group_status}" "${hc}" "${category}" "${group_id}" "ERROR_MISSING_FILTERED_ALIGNMENT" "missing ${filtered_alignment}"
+            return 0
+        fi
+
+        local masked_snp_matrix="${outdir}/${safe_group_id}.gubbins_masked_snp_dists.tsv"
+
+        echo "Running snp-dists on Gubbins filtered alignment..."
+        set +e
+        snp-dists "${filtered_alignment}" > "${masked_snp_matrix}"
+        snpdists_status=$?
+        set -e
+
+        if [[ "${snpdists_status}" -ne 0 || ! -s "${masked_snp_matrix}" ]]; then
+            echo "ERROR: snp-dists failed or SNP matrix not created: ${masked_snp_matrix}"
+            write_status_row "${group_status}" "${hc}" "${category}" "${group_id}" "ERROR_SNPDISTS_FAILED" "exit_code=${snpdists_status}"
+            return 0
+        fi
+
+        local filtered_len
+        filtered_len=$(awk '
+            /^>/ {
+                if (seq != "") {
+                    print length(seq)
+                    exit
+                }
+                next
+            }
+            {
+                seq = seq $0
+            }
+            END {
+                if (seq != "") print length(seq)
+            }
+        ' "${filtered_alignment}" | head -n 1)
+
+        local summary="${outdir}/${safe_group_id}.gubbins_summary.tsv"
+
+        {
+            echo -e "hc_level\tcategory\tgroup_id\tn_sequences\tdviont_complete_flag\tinput_alignment\tfiltered_alignment\tmasked_snp_matrix\tfiltered_alignment_length"
+            echo -e "${hc}\t${category}\t${group_id}\t${nseq}\t${done_flag}\t${input_alignment}\t${filtered_alignment}\t${masked_snp_matrix}\t${filtered_len}"
+        } > "${summary}"
+
+        touch "${gubbins_done_flag}"
+        write_status_row "${group_status}" "${hc}" "${category}" "${group_id}" "COMPLETE" "OK"
+
+        echo "Masked SNP distance matrix: ${masked_snp_matrix}"
+        echo "Summary: ${summary}"
+        echo "Completed ${hc}/${category}/${group_id} at $(date)"
+    } &> "${log}"
+}
+
+echo ""
+echo "[$(date)] Discovering completed DviONT groups..."
+
+n_launched=0
+n_skipped_no_flag=0
+
+for hc in "${HC_LEVELS[@]}"; do
+    hc_dir="${VARIANT_DIR}/${hc}"
+
+    if [[ ! -d "${hc_dir}" ]]; then
+        echo "Skipping missing HC folder: ${hc_dir}"
+        continue
+    fi
+
+    for category in "${CATEGORIES[@]}"; do
+        cat_dir="${hc_dir}/${category}"
+
+        if [[ ! -d "${cat_dir}" ]]; then
+            echo "Skipping missing category folder: ${cat_dir}"
+            continue
+        fi
+
+        for group_dir in "${cat_dir}"/*; do
+            [[ -d "${group_dir}" ]] || continue
+
+            group_id=$(basename "${group_dir}")
+            done_flag="${group_dir}/dviont_cohort/dviont_cohort_complete.flag"
+
+            if [[ ! -s "${done_flag}" ]]; then
+                echo "Ignoring unfinished DviONT group: ${hc}/${category}/${group_id}"
+                n_skipped_no_flag=$((n_skipped_no_flag + 1))
+                continue
+            fi
+
+            echo "Launching Gubbins: ${hc}/${category}/${group_id}"
+            run_one_group "${hc}" "${category}" "${group_dir}" &
+            n_launched=$((n_launched + 1))
+
+            while [[ $(jobs -r -p | wc -l) -ge "${MAX_JOBS}" ]]; do
+                wait -n || true
+            done
+        done
+    done
+done
+
+wait || true
+
+echo ""
+echo "[$(date)] Gubbins group loop finished."
+echo "Groups launched: ${n_launched}"
+echo "Groups ignored because DviONT was not complete: ${n_skipped_no_flag}"
+
+echo ""
+echo "Building combined summaries..."
+
+combined="${VARIANT_DIR}/gubbins_all_completed_hiercc_groups_summary.tsv"
+status_combined="${VARIANT_DIR}/gubbins_all_completed_hiercc_groups_status.tsv"
+rm -f "${combined}" "${status_combined}"
+
+first=1
+while IFS= read -r summary; do
+    if [[ "${first}" -eq 1 ]]; then
+        cat "${summary}" >> "${combined}"
+        first=0
+    else
+        tail -n +2 "${summary}" >> "${combined}"
+    fi
+done < <(find "${VARIANT_DIR}" -path "*/gubbins/*.gubbins_summary.tsv" | sort)
+
+first=1
+while IFS= read -r status; do
+    if [[ "${first}" -eq 1 ]]; then
+        cat "${status}" >> "${status_combined}"
+        first=0
+    else
+        tail -n +2 "${status}" >> "${status_combined}"
+    fi
+done < <(find "${VARIANT_DIR}" -path "*/gubbins/gubbins_status.tsv" | sort)
+
+if [[ -s "${combined}" ]]; then
+    echo "Combined Gubbins summary written:"
+    echo "${combined}"
+    cat "${combined}"
+else
+    echo "WARNING: no combined Gubbins summary created."
+fi
+
+if [[ -s "${status_combined}" ]]; then
+    echo ""
+    echo "Combined Gubbins status written:"
+    echo "${status_combined}"
+    cat "${status_combined}"
+else
+    echo "WARNING: no combined Gubbins status created."
+fi
+
+echo ""
+echo "Checking groups with DviONT complete flag but missing Gubbins complete flag..."
+
+for hc in "${HC_LEVELS[@]}"; do
+    hc_dir="${VARIANT_DIR}/${hc}"
+    [[ -d "${hc_dir}" ]] || continue
+
+    for category in "${CATEGORIES[@]}"; do
+        cat_dir="${hc_dir}/${category}"
+        [[ -d "${cat_dir}" ]] || continue
+
+        for group_dir in "${cat_dir}"/*; do
+            [[ -d "${group_dir}" ]] || continue
+
+            group_id=$(basename "${group_dir}")
+            dviont_flag="${group_dir}/dviont_cohort/dviont_cohort_complete.flag"
+            gubbins_flag="${group_dir}/gubbins/gubbins_complete.flag"
+
+            if [[ -s "${dviont_flag}" && ! -s "${gubbins_flag}" ]]; then
+                echo "MISSING_OR_FAILED_GUBBINS: ${hc}/${category}/${group_id}"
+            fi
+        done
+    done
+done
+
+echo ""
+echo "[$(date)] Done."
+conda deactivate

@@ -1,0 +1,27 @@
+#!/bin/bash
+#BSUB -J hiercc_dviont
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/Aim_2/logs/output_hiercc_dviont_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/Aim_2/logs/errors_hiercc_dviont_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/Aim_2/
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 4
+#BSUB -M 16
+#BSUB -R "rusage[mem=16]"
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_env
+
+CLAIR3_MODEL_PATH="/rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/2025_06_11_dorado101_ONT_Run_demux_fastq_files/clair3_models/r1041_e82_400bps_sup_v430_bacteria_finetuned"
+CLAIR3_MODEL_NAME="r1041_e82_400bps_sup_v430_bacteria_finetuned"
+
+dviont call \
+    -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/Aim_2/hiercc_variant/HC400/test3/dviont_call \
+    -r /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/Aim_2/hiercc_variant/HC400/test3/CR0548.gbff \
+    -i /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/Aim_2/hiercc_variant/HC400/test3/CR0548.fastq.gz \
+    -t 4 \
+    --model-name "${CLAIR3_MODEL_NAME}" \
+	--model-path "${CLAIR3_MODEL_PATH}" \
+    --preset ont-q20

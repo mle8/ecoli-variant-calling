@@ -1,0 +1,193 @@
+#!/bin/bash
+#BSUB -J hiercc_select_refs
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/output_hiercc_select_refs_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/errors_hiercc_select_refs_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+#BSUB -W 12:00
+#BSUB -q medium
+#BSUB -n 8
+#BSUB -M 32
+#BSUB -R "rusage[mem=32]"
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/mash_env
+
+BASE=/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies
+SCRIPT_DIR=${SCRIPT_DIR:-${BASE}/scripts}
+
+SELECT_SCRIPT=${SELECT_SCRIPT:-${SCRIPT_DIR}/select_central_references.py}
+TRIM_SCRIPT=${TRIM_SCRIPT:-${SCRIPT_DIR}/plasmid_trimming.py}
+
+# Fallbacks if you keep the Python scripts directly under BASE.
+[[ -s "${SELECT_SCRIPT}" ]] || SELECT_SCRIPT=${BASE}/select_central_references.py
+[[ -s "${TRIM_SCRIPT}" ]] || TRIM_SCRIPT=${BASE}/plasmid_trimming.py
+
+VARIANT_DIR=${BASE}/hiercc_variant
+META=${BASE}/metadata.tsv
+
+# These are HC folders inside hiercc_variant.
+HC_LEVELS=(
+  HC400
+  HC1500
+  HC1700
+  HC2000
+  HC2200
+)
+
+# These are category folders inside each HC folder.
+INCLUDE_CATEGORIES=primary,secondary,expanded_coverage,exploratory
+
+THREADS=${LSB_DJOB_NUMPROC:-8}
+
+if [[ ! -f "${SELECT_SCRIPT}" ]]; then
+    echo "ERROR: reference selection script not found: ${SELECT_SCRIPT}"
+    exit 1
+fi
+
+if [[ ! -f "${TRIM_SCRIPT}" ]]; then
+    echo "ERROR: plasmid/chromosome trimming script not found: ${TRIM_SCRIPT}"
+    exit 1
+fi
+
+if [[ ! -d "${VARIANT_DIR}" ]]; then
+    echo "ERROR: HierCC variant directory not found: ${VARIANT_DIR}"
+    exit 1
+fi
+
+if [[ ! -f "${META}" ]]; then
+    echo "ERROR: metadata file not found: ${META}"
+    exit 1
+fi
+
+normalize_ref_names() {
+    local hc_root="$1"
+
+    # select_central_references.py with --rename-reference normally creates ref.fasta
+    # when the selected assembly has .fasta suffix. This block is a safety fallback
+    # if a selected reference ended as ref.fa/ref.fna/ref.fas.
+    while IFS= read -r ref_dir; do
+        [[ -d "${ref_dir}" ]] || continue
+        if [[ -s "${ref_dir}/ref.fasta" ]]; then
+            continue
+        fi
+
+        for alt in "${ref_dir}/ref.fa" "${ref_dir}/ref.fna" "${ref_dir}/ref.fas"; do
+            if [[ -s "${alt}" ]]; then
+                echo "Normalizing ${alt} -> ${ref_dir}/ref.fasta"
+                cp -f "${alt}" "${ref_dir}/ref.fasta"
+                break
+            fi
+        done
+    done < <(find "${hc_root}" -path "*/ref" -type d | sort)
+}
+
+echo "============================================================"
+echo "HierCC reference selection + plasmid/chromosome trimming"
+echo "Started:       $(date)"
+echo "BASE:          ${BASE}"
+echo "VARIANT_DIR:   ${VARIANT_DIR}"
+echo "Metadata:      ${META}"
+echo "Select script: ${SELECT_SCRIPT}"
+echo "Trim script:   ${TRIM_SCRIPT}"
+echo "HC levels:     ${HC_LEVELS[*]}"
+echo "Categories:    ${INCLUDE_CATEGORIES}"
+echo "Threads:       ${THREADS}"
+echo "============================================================"
+
+for hc in "${HC_LEVELS[@]}"; do
+    HC_ROOT="${VARIANT_DIR}/${hc}"
+
+    if [[ ! -d "${HC_ROOT}" ]]; then
+        echo "Skipping missing HC folder: ${HC_ROOT}"
+        continue
+    fi
+
+    echo ""
+    echo "============================================================"
+    echo "[$(date)] Processing ${hc}"
+    echo "HC root: ${HC_ROOT}"
+    echo "============================================================"
+
+    python "${SELECT_SCRIPT}" \
+      --variant-dir "${HC_ROOT}" \
+      --metadata "${META}" \
+      --metadata-sep tab \
+      --metadata-id-col full_id \
+      --quality-rank-col assembly_quality_rank \
+      --quality-score-col assembly_quality_score \
+      --circular-col largest_contig_circular \
+      --largest-contig-col largest_contig_length \
+      --contig-count-col n_contigs \
+      --total-length-col total_length \
+      --include-decisions "${INCLUDE_CATEGORIES}" \
+      --exclude-decisions "" \
+      --min-count 20 \
+      --min-count-mode either \
+      --max-quality-rank-num 2 \
+      --allow-unqualified-fallback \
+      --threads "${THREADS}" \
+      --mash-k 21 \
+      --mash-s 10000 \
+      --rename-reference \
+      --copy-reference
+
+    normalize_ref_names "${HC_ROOT}"
+
+    echo ""
+    echo "[$(date)] Trimming selected references to largest/chromosomal contig for ${hc}"
+
+    python "${TRIM_SCRIPT}" \
+      --variant-dir "${HC_ROOT}" \
+      --stop-categories "${INCLUDE_CATEGORIES}" \
+      --ref-name ref.fasta \
+      --backup-name ref.full_assembly.fasta
+
+    echo ""
+    echo "Checking final ref.fasta contig counts for ${hc}:"
+    while IFS= read -r ref; do
+        n_contigs=$(grep -c '^>' "${ref}" || true)
+        length=$(awk '
+            /^>/ {next}
+            {total += length($0)}
+            END {print total + 0}
+        ' "${ref}")
+        echo -e "${hc}\t${n_contigs}\t${length}\t${ref}"
+    done < <(find "${HC_ROOT}" -path "*/ref/ref.fasta" | sort)
+done
+
+echo ""
+echo "[$(date)] Building combined reference selection and trim summaries..."
+
+combined_ref="${VARIANT_DIR}/hiercc_reference_selection_summary_all_HC.tsv"
+combined_trim="${VARIANT_DIR}/hiercc_reference_chromosome_trim_summary_all_HC.tsv"
+rm -f "${combined_ref}" "${combined_trim}"
+
+first=1
+while IFS= read -r f; do
+    hc=$(basename "$(dirname "${f}")")
+    if [[ "${first}" -eq 1 ]]; then
+        awk -v hc="${hc}" 'BEGIN{FS=OFS="\t"} NR==1{print "hc_level",$0} NR>1{print hc,$0}' "${f}" >> "${combined_ref}"
+        first=0
+    else
+        awk -v hc="${hc}" 'BEGIN{FS=OFS="\t"} NR>1{print hc,$0}' "${f}" >> "${combined_ref}"
+    fi
+done < <(find "${VARIANT_DIR}" -mindepth 2 -maxdepth 2 -name "reference_selection_summary.tsv" | sort)
+
+first=1
+while IFS= read -r f; do
+    hc=$(basename "$(dirname "${f}")")
+    if [[ "${first}" -eq 1 ]]; then
+        awk -v hc="${hc}" 'BEGIN{FS=OFS="\t"} NR==1{print "hc_level",$0} NR>1{print hc,$0}' "${f}" >> "${combined_trim}"
+        first=0
+    else
+        awk -v hc="${hc}" 'BEGIN{FS=OFS="\t"} NR>1{print hc,$0}' "${f}" >> "${combined_trim}"
+    fi
+done < <(find "${VARIANT_DIR}" -mindepth 2 -maxdepth 2 -name "reference_chromosome_trim_summary.tsv" | sort)
+
+echo "Combined reference summary: ${combined_ref}"
+echo "Combined trim summary:      ${combined_trim}"
+
+echo ""
+echo "Finished HierCC reference selection + trimming at $(date)"
+conda deactivate

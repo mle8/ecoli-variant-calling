@@ -1,0 +1,255 @@
+#!/bin/bash
+#BSUB -J hiercc_dviont
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/Aim_2/logs/output_hiercc_dviont_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/Aim_2/logs/errors_hiercc_dviont_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/Aim_2/
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 16
+#BSUB -M 64
+#BSUB -R "rusage[mem=64]"
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_env
+
+BASE=/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/Aim_2
+VARIANT_DIR=${BASE}/hiercc_variant
+LOG_DIR=${BASE}/logs
+
+mkdir -p "${LOG_DIR}"
+
+CLAIR3_MODEL_PATH="/rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/2025_06_11_dorado101_ONT_Run_demux_fastq_files/clair3_models/r1041_e82_400bps_sup_v430_bacteria_finetuned"
+CLAIR3_MODEL_NAME="r1041_e82_400bps_sup_v430_bacteria_finetuned"
+
+# Parallel settings
+MAX_JOBS=${MAX_JOBS:-8}
+THREADS_PER_GROUP=${THREADS_PER_GROUP:-5}
+
+HC_LEVELS=(
+  HC400
+  #HC1500
+  #HC1700
+  #HC2000
+  #HC2200
+)
+
+CATEGORIES=(
+  #primary
+  #secondary
+  #expanded_coverage
+  #exploratory
+  test2
+)
+
+if [[ ! -d "${VARIANT_DIR}" ]]; then
+    echo "ERROR: HierCC variant directory not found: ${VARIANT_DIR}"
+    exit 1
+fi
+
+make_samples_tsv() {
+    local membership_tsv="$1"
+    local fastq_dir="$2"
+    local reads_list="$3"
+    local missing_list="$4"
+
+    python - "$membership_tsv" "$fastq_dir" "$reads_list" "$missing_list" <<'PY'
+import csv
+import re
+import sys
+from pathlib import Path
+
+membership_tsv, fastq_dir, reads_list, missing_list = sys.argv[1:5]
+fastq_dir = Path(fastq_dir)
+
+FASTQ_SUFFIXES = (".fastq.gz", ".fq.gz", ".fastq", ".fq")
+
+def strip_fastq(name):
+    low = name.lower()
+    for suf in FASTQ_SUFFIXES:
+        if low.endswith(suf):
+            return name[:-len(suf)]
+    return Path(name).stem
+
+def clean(v):
+    return "" if v is None else str(v).strip()
+
+fastqs = sorted([p for p in fastq_dir.iterdir() if p.is_file() or p.is_symlink()])
+fastqs = [p for p in fastqs if p.name.lower().endswith(FASTQ_SUFFIXES)]
+
+with open(membership_tsv, newline="") as fh:
+    reader = csv.DictReader(fh, delimiter="\t")
+    rows = list(reader)
+
+seen = set()
+samples = []
+for r in rows:
+    sid = (
+        clean(r.get("metadata_id")) or
+        clean(r.get("clean_id")) or
+        clean(r.get("id"))
+    )
+    if not sid:
+        continue
+    if sid in seen:
+        continue
+    seen.add(sid)
+    samples.append((sid, r))
+
+with open(reads_list, "w", newline="") as out, open(missing_list, "w", newline="") as miss:
+    miss.write("clean_id\tstatus\tmatched_pattern\n")
+
+    for sid, row in samples:
+        matches = []
+        for p in fastqs:
+            stem = strip_fastq(p.name)
+            if stem == sid or stem.startswith(sid + "_") or stem.startswith(sid + "-"):
+                matches.append(str(p.resolve()))
+
+        if not matches:
+            miss.write(f"{sid}\tNO_FASTQ_FOUND\t{sid}\n")
+            continue
+
+        out.write(f"{sid}\t{','.join(matches)}\n")
+PY
+}
+
+run_group() {
+    local hc="$1"
+    local category="$2"
+    local group_dir="$3"
+
+    local group_id
+    group_id=$(basename "${group_dir}")
+
+    local FASTA_DIR="${group_dir}/fasta_files"
+    local FASTQ_DIR="${group_dir}/fastq_files"
+    local MEMBERSHIP="${group_dir}/group_membership.tsv"
+    local REF="${group_dir}/ref/ref.fasta"
+    local READS_LIST="${FASTQ_DIR}/samples.tsv"
+    local MISSING_LIST="${group_dir}/dviont_missing_fastq.tsv"
+    local OUTPUT_BASE="${group_dir}/dviont_cohort"
+    local DONE_FLAG="${OUTPUT_BASE}/dviont_cohort_complete.flag"
+    local GROUP_LOG="${group_dir}/dviont_group_run.log"
+
+    {
+        echo "============================================================"
+        echo "HC level:  ${hc}"
+        echo "Category:  ${category}"
+        echo "Group:     ${group_id}"
+        echo "Dir:       ${group_dir}"
+        echo "Started:   $(date)"
+        echo "============================================================"
+
+        if [[ -f "${DONE_FLAG}" ]]; then
+            echo "Already completed; skipping: ${DONE_FLAG}"
+            return 0
+        fi
+
+        if [[ ! -s "${REF}" ]]; then
+            echo "ERROR: missing reference: ${REF}"
+            return 1
+        fi
+
+        if [[ ! -d "${FASTA_DIR}" ]]; then
+            echo "ERROR: missing fasta_files: ${FASTA_DIR}"
+            return 1
+        fi
+
+        if [[ ! -d "${FASTQ_DIR}" ]]; then
+            echo "ERROR: missing fastq_files: ${FASTQ_DIR}"
+            return 1
+        fi
+
+        if [[ ! -s "${MEMBERSHIP}" ]]; then
+            echo "ERROR: missing group_membership.tsv: ${MEMBERSHIP}"
+            return 1
+        fi
+
+        mkdir -p "${OUTPUT_BASE}"
+
+        make_samples_tsv "${MEMBERSHIP}" "${FASTQ_DIR}" "${READS_LIST}" "${MISSING_LIST}"
+
+        n_samples=$(wc -l < "${READS_LIST}")
+        missing_count=$(awk 'NR > 1' "${MISSING_LIST}" | wc -l)
+
+        echo "Reference: ${REF}"
+        echo "Reads list: ${READS_LIST}"
+        echo "Sample count: ${n_samples}"
+        echo "Missing FASTQ entries: ${missing_count}"
+
+        echo "First 10 samples:"
+        head "${READS_LIST}" || true
+
+        if [[ "${missing_count}" -gt 0 ]]; then
+            echo "First 20 missing entries:"
+            head -20 "${MISSING_LIST}" || true
+        fi
+
+        if [[ "${n_samples}" -lt 2 ]]; then
+            echo "ERROR: fewer than 2 samples; skipping ${hc}/${category}/${group_id}"
+            return 1
+        fi
+
+        echo "Running DviONT cohort for ${hc}/${category}/${group_id}..."
+
+        dviont cohort \
+			--ref "${REF}" \
+			--reads-list "${READS_LIST}" \
+			--out "${OUTPUT_BASE}" \
+			--threads "${THREADS_PER_GROUP}" \
+			--model-name "${CLAIR3_MODEL_NAME}" \
+			--model-path "${CLAIR3_MODEL_PATH}" \
+			--preset ont-q20 \
+			--aligner minimap2
+
+        date > "${DONE_FLAG}"
+
+        echo "DviONT cohort complete for ${hc}/${category}/${group_id}"
+        echo "Output: ${OUTPUT_BASE}"
+        echo "Finished group at $(date)"
+    } &> "${GROUP_LOG}"
+}
+
+echo "============================================================"
+echo "Starting HierCC DviONT cohort runs at $(date)"
+echo "VARIANT_DIR: ${VARIANT_DIR}"
+echo "MAX_JOBS: ${MAX_JOBS}"
+echo "THREADS_PER_GROUP: ${THREADS_PER_GROUP}"
+echo "HC_LEVELS: ${HC_LEVELS[*]}"
+echo "CATEGORIES: ${CATEGORIES[*]}"
+echo "============================================================"
+
+for hc in "${HC_LEVELS[@]}"; do
+    hc_dir="${VARIANT_DIR}/${hc}"
+    if [[ ! -d "${hc_dir}" ]]; then
+        echo "Skipping missing HC folder: ${hc_dir}"
+        continue
+    fi
+
+    for category in "${CATEGORIES[@]}"; do
+        category_dir="${hc_dir}/${category}"
+        if [[ ! -d "${category_dir}" ]]; then
+            echo "Skipping missing category folder: ${category_dir}"
+            continue
+        fi
+
+        for group_dir in "${category_dir}"/*; do
+            [[ -d "${group_dir}" ]] || continue
+
+            echo "Launching: ${hc}/${category}/$(basename "${group_dir}")"
+            run_group "${hc}" "${category}" "${group_dir}" &
+
+            while [[ $(jobs -r -p | wc -l) -ge "${MAX_JOBS}" ]]; do
+                wait -n
+            done
+        done
+    done
+done
+
+wait
+
+echo ""
+echo "All HierCC DviONT cohort runs complete at $(date)"
+conda deactivate

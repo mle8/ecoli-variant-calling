@@ -1,0 +1,78 @@
+#!/bin/bash
+#BSUB -J rec_cgmlst
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/output_rec_cgmlst_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/errors_rec_cgmlst_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+#BSUB -W 48:00
+#BSUB -q long
+#BSUB -n 16
+#BSUB -M 128
+#BSUB -R "rusage[mem=128]"
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/chewbbaca_env
+
+BASE=/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies
+SCRIPT=${BASE}/recursive_cgmlst_split_with_pairs.py
+FASTA_DIR=${BASE}/fasta_files
+SCHEMA=/rsrch8/home/hlth_prof/mle8/ecoli_schema
+PTF=${SCHEMA}/Escherichia_coli.trn
+META=${BASE}/metadata.tsv
+
+ALLELE_OUT=${BASE}/chewbbaca_out
+
+echo "Starting AlleleCall once at $(date)"
+
+chewBBACA.py AlleleCall \
+  -i "$FASTA_DIR" \
+  -g "$SCHEMA" \
+  -o "$ALLELE_OUT" \
+  --cpu 16 \
+  --pm single \
+  --ptf "$PTF" \
+  --no-inferred
+
+MASTER=$(find "$ALLELE_OUT" \
+  -name "results_alleles.tsv" \
+  -type f \
+  -printf "%T@ %p\n" \
+  | sort -nr \
+  | head -n 1 \
+  | cut -d' ' -f2-)
+
+if [[ -z "$MASTER" || ! -f "$MASTER" ]]; then
+    echo "ERROR: could not find results_alleles.tsv under $ALLELE_OUT"
+    exit 1
+fi
+
+echo "Using master allele file: $MASTER"
+
+for L in 2500 2750 3000 3250; do
+    echo "============================================"
+    echo "Running recursive cgMLST with stop-loci: ${L}"
+    echo "============================================"
+
+    python "$SCRIPT" \
+      --master-results-alleles "$MASTER" \
+      --metadata-file "$META" \
+      --metadata-sep tab \
+      --metadata-id-col full_id \
+      --pair-id-col record_id \
+      --index-col first_serial \
+      --index-value 1 \
+      --recurrent-value 0 \
+      --pair-count-mode subject \
+      --workdir "${BASE}/recursive_cgmlst_final_loci${L}" \
+      --threshold 0.99 \
+      --min-taxa 20 \
+      --min-recurse-taxa 50 \
+      --stop-loci "${L}" \
+      --primary-min-taxa 40 \
+      --primary-min-pairs 10 \
+      --exploratory-min-taxa 20 \
+      --exploratory-min-pairs 5 \
+      --max-depth 6
+done
+
+echo "Finished at $(date)"

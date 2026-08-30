@@ -1,0 +1,50 @@
+#!/bin/bash
+#BSUB -J chewie
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/output_chewie_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/errors_chewie_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+#BSUB -W 24:00
+#BSUB -q medium
+#BSUB -n 8
+#BSUB -M 64
+#BSUB -R "rusage[mem=64]"
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/chewbbaca_env
+
+BASE=/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+SCHEMA=/rsrch8/home/hlth_prof/mle8/ecoli_schema
+CHEW_OUT=${BASE}/chewbbaca_out
+CGMLST_OUT=${BASE}/cgmlst_out
+
+chewBBACA.py AlleleCall \
+  -i ${BASE}/fasta_files \
+  -g ${SCHEMA}/ \
+  -o ${CHEW_OUT}/ \
+  --cpu 16 \
+  --pm single \
+  --ptf ${SCHEMA}/Escherichia_coli.trn \
+  --no-inferred
+
+ALLELES=$(find "${CHEW_OUT}" \
+  -name "results_alleles.tsv" \
+  -type f \
+  -printf "%T@ %p\n" \
+  | sort -nr \
+  | head -n 1 \
+  | cut -d' ' -f2-)
+
+if [[ -z "${ALLELES}" ]]; then
+  echo "ERROR: Could not find results_alleles.tsv under ${CHEW_OUT}"
+  exit 1
+fi
+
+echo "Using allele matrix:"
+echo "${ALLELES}"
+
+chewBBACA.py ExtractCgMLST \
+  -i "${ALLELES}" \
+  -o "${CGMLST_OUT}/"
+
+conda deactivate  

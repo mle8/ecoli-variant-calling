@@ -1,0 +1,213 @@
+#!/bin/bash
+#BSUB -J dviont_groups
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/output_dviont_groups_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/errors_dviont_groups_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+#BSUB -W 48:00
+#BSUB -q long
+#BSUB -n 16
+#BSUB -M 128
+#BSUB -R "rusage[mem=128]"
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_test
+
+BASE=/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies
+VARIANT_DIR=${BASE}/variant_calling
+META=${BASE}/metadata.tsv
+LOG_DIR=${BASE}/logs
+
+CLAIR3_MODEL_PATH="/rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/2025_06_11_dorado101_ONT_Run_demux_fastq_files/clair3_models/r1041_e82_400bps_sup_v430_bacteria_finetuned"
+CLAIR3_MODEL_NAME="r1041_e82_400bps_sup_v430_bacteria_finetuned"
+
+THREADS=16
+
+INCLUDE_DECISIONS=(
+  STOP_PRIMARY
+  STOP_EXPLORATORY
+  STOP_TERMINAL_SIZE
+  STOP_MAX_DEPTH
+)
+
+if [[ ! -d "$VARIANT_DIR" ]]; then
+    echo "ERROR: variant_calling directory not found: $VARIANT_DIR"
+    exit 1
+fi
+
+if [[ ! -f "$META" ]]; then
+    echo "ERROR: metadata.tsv not found: $META"
+    exit 1
+fi
+
+make_samples_tsv() {
+    local fasta_dir="$1"
+    local fastq_dir="$2"
+    local reads_list="$3"
+    local missing_list="$4"
+
+    rm -f "$reads_list" "$missing_list"
+    touch "$reads_list"
+    echo -e "full_id\tclean_id\tissue" > "$missing_list"
+
+    for fasta in "$fasta_dir"/*.fasta "$fasta_dir"/*.fa "$fasta_dir"/*.fna "$fasta_dir"/*.fas; do
+        [[ -e "$fasta" ]] || continue
+
+        fname=$(basename "$fasta")
+
+        full_id="$fname"
+        full_id="${full_id%.fasta}"
+        full_id="${full_id%.fa}"
+        full_id="${full_id%.fna}"
+        full_id="${full_id%.fas}"
+
+        # metadata.tsv:
+        # column 1 = clean id
+        # column 5 = full_id
+        clean_id=$(awk -F'\t' -v q="$full_id" '
+            NR > 1 {
+                gsub(/\r/, "", $1)
+                gsub(/\r/, "", $5)
+                if ($5 == q) {
+                    print $1
+                    exit
+                }
+            }
+        ' "$META")
+
+        if [[ -z "$clean_id" ]]; then
+            echo -e "${full_id}\tNA\tNO_METADATA_MATCH" >> "$missing_list"
+            continue
+        fi
+
+        matches=$(find "$fastq_dir" \( -type f -o -type l \) \( \
+            -name "${clean_id}.fastq.gz" -o \
+            -name "${clean_id}_*.fastq.gz" -o \
+            -name "${clean_id}-*.fastq.gz" -o \
+            -name "${clean_id}*.fastq.gz" -o \
+            -name "${clean_id}.fq.gz" -o \
+            -name "${clean_id}_*.fq.gz" -o \
+            -name "${clean_id}-*.fq.gz" -o \
+            -name "${clean_id}*.fq.gz" \
+        \) | sort)
+
+        if [[ -z "$matches" ]]; then
+            echo -e "${full_id}\t${clean_id}\tNO_FASTQ_FOUND" >> "$missing_list"
+            continue
+        fi
+
+        # One row per sample. If there are multiple FASTQs, comma-join them.
+        reads=$(echo "$matches" | paste -sd "," -)
+
+        echo -e "${clean_id}\t${reads}" >> "$reads_list"
+    done
+}
+
+echo "Starting DviONT cohort runs at $(date)"
+echo "Variant dir: $VARIANT_DIR"
+echo "Metadata: $META"
+
+for decision in "${INCLUDE_DECISIONS[@]}"; do
+    decision_dir="${VARIANT_DIR}/${decision}"
+
+    if [[ ! -d "$decision_dir" ]]; then
+        echo "Skipping missing decision folder: $decision_dir"
+        continue
+    fi
+
+    for group_dir in "$decision_dir"/*; do
+        [[ -d "$group_dir" ]] || continue
+
+        group_id=$(basename "$group_dir")
+
+        FASTA_DIR=${group_dir}/fasta_files
+        FASTQ_DIR=${group_dir}/fastq_files
+        REF=${group_dir}/ref/ref.fasta
+        READS_LIST=${FASTQ_DIR}/samples.tsv
+        MISSING_LIST=${group_dir}/dviont_missing_fastq.tsv
+        OUTPUT_BASE=${group_dir}/dviont_cohort
+        DONE_FLAG=${OUTPUT_BASE}/dviont_cohort_complete.flag
+
+        echo "============================================================"
+        echo "Decision: $decision"
+        echo "Group:    $group_id"
+        echo "Dir:      $group_dir"
+        echo "Started:  $(date)"
+        echo "============================================================"
+
+        if [[ -f "$DONE_FLAG" ]]; then
+            echo "Already completed; skipping:"
+            echo "$DONE_FLAG"
+            continue
+        fi
+
+        if [[ ! -f "$REF" ]]; then
+            echo "WARNING: missing reference ref/ref.fasta; skipping $decision/$group_id"
+            continue
+        fi
+
+        if [[ ! -d "$FASTA_DIR" ]]; then
+            echo "WARNING: missing fasta_files; skipping $decision/$group_id"
+            continue
+        fi
+
+        if [[ ! -d "$FASTQ_DIR" ]]; then
+            echo "WARNING: missing fastq_files; skipping $decision/$group_id"
+            continue
+        fi
+
+        mkdir -p "$OUTPUT_BASE"
+
+        make_samples_tsv "$FASTA_DIR" "$FASTQ_DIR" "$READS_LIST" "$MISSING_LIST"
+
+        n_samples=$(wc -l < "$READS_LIST")
+        missing_count=$(awk 'NR > 1' "$MISSING_LIST" | wc -l)
+
+        echo "Reference:"
+        echo "$REF"
+
+        echo "Reads list:"
+        echo "$READS_LIST"
+
+        echo "Sample count: $n_samples"
+        echo "Missing metadata/FASTQ entries: $missing_count"
+
+        echo "First 10 samples:"
+        head "$READS_LIST" || true
+
+        if [[ "$missing_count" -gt 0 ]]; then
+            echo "First 20 missing entries:"
+            head -20 "$MISSING_LIST" || true
+        fi
+
+        if [[ "$n_samples" -lt 2 ]]; then
+            echo "WARNING: fewer than 2 samples; skipping $decision/$group_id"
+            continue
+        fi
+
+        echo "Running DviONT cohort for $decision/$group_id..."
+
+        dviont cohort \
+            --ref "$REF" \
+            --reads-list "$READS_LIST" \
+            --out "$OUTPUT_BASE" \
+            --threads "$THREADS" \
+            --model-name "$CLAIR3_MODEL_NAME" \
+            --model-path "$CLAIR3_MODEL_PATH" \
+            --preset ont-q20 \
+            --vcf-mode clean \
+            --cohort-vcf-source clean \
+            --recombination none
+
+        date > "$DONE_FLAG"
+
+        echo "DviONT cohort complete for $decision/$group_id"
+        echo "Output: $OUTPUT_BASE"
+        echo "Finished group at $(date)"
+
+    done
+done
+
+echo "All DviONT cohort runs complete at $(date)"
+
+conda deactivate

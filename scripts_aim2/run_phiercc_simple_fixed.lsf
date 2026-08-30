@@ -1,0 +1,139 @@
+#!/bin/bash
+#BSUB -J phiercc
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/output_phiercc_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/errors_phiercc_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+#BSUB -W 48:00
+#BSUB -q long
+#BSUB -n 16
+#BSUB -M 64
+#BSUB -R "rusage[mem=64]"
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/phiercc_env
+
+BASE=/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies
+CGMLST_OUT=${BASE}/cgmlst_out
+PHIERCC_OUT=${BASE}/phiercc_out
+SCRIPT_DIR=${SCRIPT_DIR:-${BASE}/scripts}
+
+PREP_SCRIPT=${SCRIPT_DIR}/phiercc_prepare_numeric_profile_fixed.py
+REMAP_SCRIPT=${SCRIPT_DIR}/phiercc_remap_output_fixed.py
+
+THREADS=${LSB_DJOB_NUMPROC:-16}
+RUN_HCCEVAL=${RUN_HCCEVAL:-1}
+HCCEVAL_THREADS=${HCCEVAL_THREADS:-1}
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export NUMBA_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1
+
+mkdir -p "${PHIERCC_OUT}/profiles" "${SCRIPT_DIR}" "${BASE}/logs"
+
+echo "============================================================"
+echo "pHierCC run started: $(date)"
+echo "BASE: ${BASE}"
+echo "CGMLST_OUT: ${CGMLST_OUT}"
+echo "PHIERCC_OUT: ${PHIERCC_OUT}"
+echo "SCRIPT_DIR: ${SCRIPT_DIR}"
+echo "THREADS: ${THREADS}"
+echo "RUN_HCCEVAL: ${RUN_HCCEVAL}"
+echo "HCCEVAL_THREADS: ${HCCEVAL_THREADS}"
+echo "============================================================"
+
+[[ -s "${PREP_SCRIPT}" ]] || { echo "ERROR missing ${PREP_SCRIPT}"; exit 1; }
+[[ -s "${REMAP_SCRIPT}" ]] || { echo "ERROR missing ${REMAP_SCRIPT}"; exit 1; }
+
+run_panel () {
+    PANEL=$1
+    MISS=$2
+
+    INPUT="${CGMLST_OUT}/${PANEL}.tsv"
+    OUTDIR="${PHIERCC_OUT}/${PANEL}"
+    PROFILE="${PHIERCC_OUT}/profiles/${PANEL}.phiercc.profile.tsv.gz"
+    IDMAP="${PHIERCC_OUT}/profiles/${PANEL}.phiercc.id_map.tsv"
+    PREFIX="${OUTDIR}/${PANEL}_HierCC"
+    REMAPPED="${OUTDIR}/${PANEL}_HierCC.with_original_ids.tsv"
+    SELECTED="${OUTDIR}/${PANEL}_selected_HC_levels.with_original_ids.tsv"
+    HLOG="${OUTDIR}/${PANEL}_HCCeval.log"
+
+    echo "------------------------------------------------------------"
+    echo "Panel ${PANEL}; missing allowed ${MISS}"
+    echo "Input ${INPUT}"
+    echo "------------------------------------------------------------"
+
+    if [[ ! -s "${INPUT}" ]]; then
+        echo "WARNING: ${INPUT} missing/empty, skipping"
+        return 0
+    fi
+
+    mkdir -p "${OUTDIR}"
+
+    echo "Preparing 1-based profile for pHierCC..."
+    python "${PREP_SCRIPT}" \
+        --input "${INPUT}" \
+        --profile-out "${PROFILE}" \
+        --id-map-out "${IDMAP}" \
+        --start-id 1
+
+    echo "Profile first rows:"
+    zcat "${PROFILE}" | head -n 3 | cut -f1-5
+
+    echo "Running pHierCC..."
+    pHierCC -p "${PROFILE}" -o "${PREFIX}" -m "${MISS}" -n "${THREADS}"
+
+    [[ -s "${PREFIX}.HierCC.gz" ]] || { echo "ERROR missing ${PREFIX}.HierCC.gz"; exit 1; }
+    [[ -s "${PREFIX}.npz" ]] || { echo "ERROR missing ${PREFIX}.npz"; exit 1; }
+
+    echo "Remapping pHierCC output back to original IDs..."
+    python "${REMAP_SCRIPT}" \
+        --hiercc "${PREFIX}.HierCC.gz" \
+        --id-map "${IDMAP}" \
+        --out "${REMAPPED}" \
+        --selected-out "${SELECTED}"
+
+    if [[ "${RUN_HCCEVAL}" == "1" ]]; then
+        echo "Running HCCeval on normal 1-based files with patched getDistance.py..."
+        rm -f "${OUTDIR}"/HCC_*.sa
+
+        set +e
+        (
+            cd "${OUTDIR}"
+            HCCeval \
+                -p "${PROFILE}" \
+                -c "${PREFIX}.HierCC.gz" \
+                -o "${PREFIX}_eval" \
+                -s 100 \
+                -n "${HCCEVAL_THREADS}"
+        ) > "${HLOG}" 2>&1
+        STATUS=$?
+        set -e
+
+        rm -f "${OUTDIR}"/HCC_*.sa
+
+        if [[ "${STATUS}" -ne 0 ]]; then
+            echo "WARNING HCCeval failed for ${PANEL}; see ${HLOG}"
+        else
+            echo "HCCeval succeeded for ${PANEL}"
+        fi
+    fi
+
+    echo "Done ${PANEL}"
+    echo "Key outputs:"
+    echo "  ${PREFIX}.HierCC.gz"
+    echo "  ${REMAPPED}"
+    echo "  ${SELECTED}"
+    echo "  ${PREFIX}_eval.tsv if HCCeval succeeded"
+    echo "  ${PREFIX}_eval.pdf if HCCeval succeeded"
+}
+
+run_panel cgMLST99 0.03
+run_panel cgMLST95 0.05
+run_panel cgMLST100 0.00
+
+echo "pHierCC run completed: $(date)"
+conda deactivate

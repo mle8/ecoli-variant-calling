@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+#BSUB -J ezclermont_stop_groups
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/ezclermont_stop_groups.%J.out
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/ezclermont_stop_groups.%J.err
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+#BSUB -q medium
+#BSUB -W 08:00
+#BSUB -n 8
+#BSUB -M 32
+#BSUB -R "rusage[mem=32]"
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/ezclermont_env
+
+BASE="/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies"
+VARIANT_DIR="${BASE}/variant_calling"
+META="${BASE}/metadata.tsv"
+SCRIPT="${BASE}/summarize_ezclermont_stop_groups.py"
+
+THREADS=8
+MIN_LENGTH=500
+
+mkdir -p "${BASE}/logs"
+
+echo "[$(date)] Starting EzClermont stop-group phylogroup scan"
+echo "BASE=${BASE}"
+echo "VARIANT_DIR=${VARIANT_DIR}"
+echo "META=${META}"
+echo "SCRIPT=${SCRIPT}"
+echo "THREADS=${THREADS}"
+echo "MIN_LENGTH=${MIN_LENGTH}"
+
+echo ""
+echo "Using ezclermont:"
+which ezclermont
+ezclermont --version || true
+
+echo ""
+echo "Using python:"
+which python
+python --version
+
+if [[ ! -s "$SCRIPT" ]]; then
+    echo "ERROR: summary script not found or empty: $SCRIPT" >&2
+    exit 1
+fi
+
+STOP_CATEGORIES=(
+  STOP_PRIMARY
+  STOP_EXPLORATORY
+  STOP_TERMINAL_SIZE
+  STOP_MAX_DEPTH
+  STOP_SMALL
+  STOP_PAIR_POOR
+)
+
+run_one_fasta() {
+    local fasta="$1"
+    local outdir="$2"
+
+    local fn
+    fn=$(basename "$fasta")
+
+    local sample="$fn"
+    sample="${sample%.fasta}"
+    sample="${sample%.fa}"
+    sample="${sample%.fna}"
+    sample="${sample%.fas}"
+
+    local raw_out="${outdir}/raw/${sample}.ezclermont.out"
+    local log_out="${outdir}/logs/${sample}.ezclermont.log"
+    local done_flag="${outdir}/done/${sample}.done"
+
+    if [[ -s "$done_flag" && -s "$raw_out" ]]; then
+        echo "Already done: ${sample}"
+        return 0
+    fi
+
+    echo "Running EzClermont: ${sample}"
+
+    ezclermont \
+        --min_length "${MIN_LENGTH}" \
+        --experiment_name "${sample}" \
+        --logfile "${log_out}" \
+        "$fasta" \
+        > "${raw_out}"
+
+    touch "$done_flag"
+}
+
+export -f run_one_fasta
+export MIN_LENGTH
+
+for stop_cat in "${STOP_CATEGORIES[@]}"; do
+    cat_dir="${VARIANT_DIR}/${stop_cat}"
+
+    if [[ ! -d "$cat_dir" ]]; then
+        echo "Skipping missing category: ${stop_cat}"
+        continue
+    fi
+
+    for group_dir in "${cat_dir}"/*; do
+        [[ -d "$group_dir" ]] || continue
+
+        group_id=$(basename "$group_dir")
+        fasta_dir="${group_dir}/fasta_files"
+        ez_dir="${group_dir}/ezclermont"
+
+        if [[ ! -d "$fasta_dir" ]]; then
+            echo "Skipping ${stop_cat}/${group_id}: no fasta_files directory"
+            continue
+        fi
+
+        mkdir -p "${ez_dir}/raw" "${ez_dir}/logs" "${ez_dir}/done"
+
+        echo ""
+        echo "===== ${stop_cat}/${group_id} ====="
+        echo "FASTA dir: ${fasta_dir}"
+        echo "Output dir: ${ez_dir}"
+
+        mapfile -t fastas < <(
+            find "$fasta_dir" \( -type f -o -type l \) \
+                \( -name "*.fasta" -o -name "*.fa" -o -name "*.fna" -o -name "*.fas" \) \
+                | sort
+        )
+
+        n_fastas="${#fastas[@]}"
+        echo "Found ${n_fastas} FASTAs"
+
+        if [[ "$n_fastas" -eq 0 ]]; then
+            echo "WARNING: no FASTAs found for ${stop_cat}/${group_id}"
+            continue
+        fi
+
+        printf "%s\n" "${fastas[@]}" | \
+            xargs -I{} -P "${THREADS}" bash -c 'run_one_fasta "$1" "$2"' _ {} "${ez_dir}"
+
+        echo "Finished ${stop_cat}/${group_id}"
+    done
+done
+
+echo ""
+echo "[$(date)] EzClermont runs complete. Building summaries..."
+
+python3 "$SCRIPT" \
+    --variant-dir "$VARIANT_DIR" \
+    --metadata "$META" \
+    --stop-categories "STOP_PRIMARY,STOP_EXPLORATORY,STOP_TERMINAL_SIZE,STOP_MAX_DEPTH,STOP_SMALL,STOP_PAIR_POOR" \
+    --out-isolate "${VARIANT_DIR}/phylogroup_by_isolate.tsv" \
+    --out-summary "${VARIANT_DIR}/phylogroup_summary.tsv"
+
+echo ""
+echo "[$(date)] Done."
+echo "Main outputs:"
+echo "  ${VARIANT_DIR}/phylogroup_by_isolate.tsv"
+echo "  ${VARIANT_DIR}/phylogroup_summary.tsv"
+
+if [[ -s "${VARIANT_DIR}/phylogroup_parse_failed.tsv" ]]; then
+    echo "WARNING: Some phylogroup outputs failed parsing:"
+    echo "  ${VARIANT_DIR}/phylogroup_parse_failed.tsv"
+fi

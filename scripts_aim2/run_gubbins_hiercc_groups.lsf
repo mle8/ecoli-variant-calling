@@ -1,0 +1,242 @@
+#!/bin/bash
+#BSUB -J hiercc_gubbins
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/output_hiercc_gubbins_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/errors_hiercc_gubbins_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+#BSUB -W 48:00
+#BSUB -q long
+#BSUB -n 40
+#BSUB -M 128
+#BSUB -R "rusage[mem=128]"
+
+set -euo pipefail
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/gubbins
+
+BASE="/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies"
+VARIANT_DIR="${BASE}/hiercc_variant"
+
+THREADS_PER_GROUP=${THREADS_PER_GROUP:-10}
+MAX_JOBS=${MAX_JOBS:-4}
+
+HC_LEVELS=(
+  HC400
+  HC1500
+  HC1700
+  HC2000
+  HC2200
+)
+
+CATEGORIES=(
+  primary
+  secondary
+  expanded_coverage
+  exploratory
+)
+
+mkdir -p "${BASE}/logs"
+
+echo "============================================================"
+echo "[$(date)] Starting HierCC Gubbins runs"
+echo "BASE=${BASE}"
+echo "VARIANT_DIR=${VARIANT_DIR}"
+echo "THREADS_PER_GROUP=${THREADS_PER_GROUP}"
+echo "MAX_JOBS=${MAX_JOBS}"
+echo "HC_LEVELS=${HC_LEVELS[*]}"
+echo "CATEGORIES=${CATEGORIES[*]}"
+echo "============================================================"
+
+echo ""
+echo "Tools:"
+which run_gubbins.py
+which snp-dists
+run_gubbins.py --version || true
+snp-dists --version || true
+
+run_one_group() {
+    local hc="$1"
+    local category="$2"
+    local group_dir="$3"
+
+    local group_id
+    group_id=$(basename "${group_dir}")
+
+    local input_alignment="${group_dir}/dviont_cohort/alignments/cohort.snp_alignment.fasta"
+    local outdir="${group_dir}/gubbins"
+    local log="${outdir}/gubbins_run.log"
+    local done_flag="${outdir}/gubbins_complete.flag"
+
+    mkdir -p "${outdir}"
+
+    if [[ -s "${done_flag}" ]]; then
+        echo "Already complete: ${hc}/${category}/${group_id}"
+        return 0
+    fi
+
+    echo "[$(date)] Starting ${hc}/${category}/${group_id}" | tee "${log}"
+
+    if [[ ! -s "${input_alignment}" ]]; then
+        echo "ERROR: missing input alignment: ${input_alignment}" | tee -a "${log}"
+        return 1
+    fi
+
+    local nseq
+    nseq=$(grep -c '^>' "${input_alignment}" || true)
+
+    echo "Input alignment: ${input_alignment}" | tee -a "${log}"
+    echo "Number of sequences: ${nseq}" | tee -a "${log}"
+
+    if [[ "${nseq}" -lt 3 ]]; then
+        echo "ERROR: Gubbins needs at least 3 sequences; found ${nseq}" | tee -a "${log}"
+        return 1
+    fi
+
+    cd "${outdir}"
+
+    local prefix
+    prefix="$(echo "${hc}_${category}_${group_id}.gubbins" | sed 's/[^A-Za-z0-9_.-]/_/g')"
+
+    echo "Running Gubbins..." | tee -a "${log}"
+    echo "Prefix: ${prefix}" | tee -a "${log}"
+
+    run_gubbins.py \
+        --prefix "${prefix}" \
+        --threads "${THREADS_PER_GROUP}" \
+        "${input_alignment}" \
+        >> "${log}" 2>&1
+
+    echo "Gubbins finished at $(date)" | tee -a "${log}"
+
+    local filtered_alignment="${outdir}/${prefix}.filtered_polymorphic_sites.fasta"
+
+    if [[ ! -s "${filtered_alignment}" ]]; then
+        echo "ERROR: Gubbins filtered alignment not found: ${filtered_alignment}" | tee -a "${log}"
+        ls -lh "${outdir}" | tee -a "${log}"
+        return 1
+    fi
+
+    local masked_snp_matrix="${outdir}/${group_id}.gubbins_masked_snp_dists.tsv"
+
+    echo "Running snp-dists on Gubbins filtered alignment..." | tee -a "${log}"
+
+    snp-dists "${filtered_alignment}" > "${masked_snp_matrix}"
+
+    if [[ ! -s "${masked_snp_matrix}" ]]; then
+        echo "ERROR: SNP distance matrix not created: ${masked_snp_matrix}" | tee -a "${log}"
+        return 1
+    fi
+
+    local filtered_len
+    filtered_len=$(awk '
+        /^>/ {
+            if (seq != "") {
+                print length(seq)
+                exit
+            }
+            next
+        }
+        {
+            seq = seq $0
+        }
+        END {
+            if (seq != "") print length(seq)
+        }
+    ' "${filtered_alignment}" | head -n 1)
+
+    local summary="${outdir}/${group_id}.gubbins_summary.tsv"
+
+    {
+        echo -e "hc_level\tcategory\tgroup_id\tn_sequences\tinput_alignment\tfiltered_alignment\tmasked_snp_matrix\tfiltered_alignment_length"
+        echo -e "${hc}\t${category}\t${group_id}\t${nseq}\t${input_alignment}\t${filtered_alignment}\t${masked_snp_matrix}\t${filtered_len}"
+    } > "${summary}"
+
+    touch "${done_flag}"
+
+    echo "Masked SNP distance matrix: ${masked_snp_matrix}" | tee -a "${log}"
+    echo "Summary: ${summary}" | tee -a "${log}"
+    echo "[$(date)] Completed ${hc}/${category}/${group_id}" | tee -a "${log}"
+}
+
+export -f run_one_group
+export THREADS_PER_GROUP
+
+for hc in "${HC_LEVELS[@]}"; do
+    hc_dir="${VARIANT_DIR}/${hc}"
+    if [[ ! -d "${hc_dir}" ]]; then
+        echo "Skipping missing HC folder: ${hc_dir}"
+        continue
+    fi
+
+    for category in "${CATEGORIES[@]}"; do
+        cat_dir="${hc_dir}/${category}"
+        if [[ ! -d "${cat_dir}" ]]; then
+            echo "Skipping missing category folder: ${cat_dir}"
+            continue
+        fi
+
+        for group_dir in "${cat_dir}"/*; do
+            [[ -d "${group_dir}" ]] || continue
+
+            run_one_group "${hc}" "${category}" "${group_dir}" &
+
+            while [[ $(jobs -r -p | wc -l) -ge "${MAX_JOBS}" ]]; do
+                wait -n
+            done
+        done
+    done
+done
+
+wait
+
+echo ""
+echo "[$(date)] Gubbins jobs finished. Building combined summary..."
+
+combined="${VARIANT_DIR}/gubbins_all_hiercc_groups_summary.tsv"
+rm -f "${combined}"
+
+first=1
+while IFS= read -r summary; do
+    if [[ "${first}" -eq 1 ]]; then
+        cat "${summary}" >> "${combined}"
+        first=0
+    else
+        tail -n +2 "${summary}" >> "${combined}"
+    fi
+done < <(find "${VARIANT_DIR}" -path "*/gubbins/*.gubbins_summary.tsv" | sort)
+
+if [[ -s "${combined}" ]]; then
+    echo "Combined summary written:"
+    echo "${combined}"
+    cat "${combined}"
+else
+    echo "WARNING: no combined summary created."
+fi
+
+echo ""
+echo "Checking failed/missing groups..."
+
+for hc in "${HC_LEVELS[@]}"; do
+    hc_dir="${VARIANT_DIR}/${hc}"
+    [[ -d "${hc_dir}" ]] || continue
+
+    for category in "${CATEGORIES[@]}"; do
+        cat_dir="${hc_dir}/${category}"
+        [[ -d "${cat_dir}" ]] || continue
+
+        for group_dir in "${cat_dir}"/*; do
+            [[ -d "${group_dir}" ]] || continue
+
+            group_id=$(basename "${group_dir}")
+
+            if [[ ! -s "${group_dir}/gubbins/gubbins_complete.flag" ]]; then
+                echo "MISSING_OR_FAILED: ${hc}/${category}/${group_id}"
+            fi
+        done
+    done
+done
+
+echo ""
+echo "[$(date)] Done."
+conda deactivate

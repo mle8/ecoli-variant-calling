@@ -1,0 +1,112 @@
+#!/bin/bash
+#BSUB -J select_refs
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/output_select_refs_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/errors_select_refs_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+#BSUB -W 08:00
+#BSUB -q medium
+#BSUB -n 8
+#BSUB -M 32
+#BSUB -R "rusage[mem=32]"
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/mash_env
+
+BASE=/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies
+
+SELECT_SCRIPT=${BASE}/select_central_references.py
+TRIM_SCRIPT=${BASE}/plasmid_trimming.py
+
+VARIANT_DIR=${BASE}/variant_calling_1
+META=${BASE}/metadata.tsv
+
+INCLUDE_DECISIONS=STOP_PRIMARY,STOP_EXPLORATORY,STOP_TERMINAL_SIZE,STOP_MAX_DEPTH
+EXCLUDE_DECISIONS=STOP_SMALL
+
+if [[ ! -f "$SELECT_SCRIPT" ]]; then
+    echo "ERROR: reference selection script not found: $SELECT_SCRIPT"
+    exit 1
+fi
+
+if [[ ! -f "$TRIM_SCRIPT" ]]; then
+    echo "ERROR: chromosome-trimming script not found: $TRIM_SCRIPT"
+    exit 1
+fi
+
+if [[ ! -d "$VARIANT_DIR" ]]; then
+    echo "ERROR: variant_calling dir not found: $VARIANT_DIR"
+    exit 1
+fi
+
+if [[ ! -f "$META" ]]; then
+    echo "ERROR: metadata file not found: $META"
+    exit 1
+fi
+
+echo "Starting reference selection at $(date)"
+echo "BASE: $BASE"
+echo "Variant dir: $VARIANT_DIR"
+echo "Metadata: $META"
+echo "Reference selection script: $SELECT_SCRIPT"
+echo "Reference trimming script: $TRIM_SCRIPT"
+echo "Included decisions: $INCLUDE_DECISIONS"
+echo "Excluded decisions: $EXCLUDE_DECISIONS"
+
+python "$SELECT_SCRIPT" \
+  --variant-dir "$VARIANT_DIR" \
+  --metadata "$META" \
+  --metadata-sep tab \
+  --metadata-id-col full_id \
+  --quality-rank-col assembly_quality_rank \
+  --circular-col largest_contig_circular \
+  --largest-contig-col largest_contig_length \
+  --contig-count-col n_contigs \
+  --total-length-col total_length \
+  --include-decisions "$INCLUDE_DECISIONS" \
+  --exclude-decisions "$EXCLUDE_DECISIONS" \
+  --min-count 20 \
+  --min-count-mode either \
+  --max-quality-rank-num 2 \
+  --threads 8 \
+  --mash-k 21 \
+  --mash-s 10000 \
+  --rename-reference \
+  --copy-reference
+
+echo ""
+echo "Finished reference selection at $(date)"
+echo "Now trimming selected references to largest/chromosomal contig..."
+
+python "$TRIM_SCRIPT" \
+  --variant-dir "$VARIANT_DIR" \
+  --stop-categories "$INCLUDE_DECISIONS"
+
+echo ""
+echo "Finished chromosome-only reference trimming at $(date)"
+
+echo ""
+echo "Checking final ref.fasta contig counts:"
+for ref in $(find "$VARIANT_DIR" -path "*/ref/ref.fasta" | sort); do
+    n_contigs=$(grep -c '^>' "$ref" || true)
+    length=$(awk '
+        /^>/ {next}
+        {total += length($0)}
+        END {print total + 0}
+    ' "$ref")
+
+    echo -e "${n_contigs}\t${length}\t${ref}"
+done
+
+echo ""
+echo "Reference trim summary:"
+echo "${VARIANT_DIR}/reference_chromosome_trim_summary.tsv"
+
+if [[ -s "${VARIANT_DIR}/reference_chromosome_trim_summary.tsv" ]]; then
+    cat "${VARIANT_DIR}/reference_chromosome_trim_summary.tsv"
+else
+    echo "WARNING: reference_chromosome_trim_summary.tsv was not created or is empty."
+fi
+
+echo ""
+echo "Finished all reference selection + chromosome trimming at $(date)"
