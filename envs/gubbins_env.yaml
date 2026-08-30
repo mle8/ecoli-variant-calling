@@ -1,0 +1,13 @@
+name: gubbins
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - gubbins
+  - bcftools
+  - mafft
+  - gff2bed
+  - bedops
+  - snp-dists
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/gubbins

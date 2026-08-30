@@ -1,0 +1,11 @@
+name: poppunk_env
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - poppunk=2.7.8
+  - python=3.10
+  - pp-sketchlib[version='>=2.0.1']
+  - setuptools[version='<82']
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/poppunk_env

@@ -1,0 +1,9 @@
+name: ezclermont_env
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - ezclermont
+  - pandas
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/ezclermont_env

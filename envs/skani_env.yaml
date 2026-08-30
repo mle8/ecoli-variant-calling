@@ -1,0 +1,8 @@
+name: skani_env
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - skani=0.2.1
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/skani_env

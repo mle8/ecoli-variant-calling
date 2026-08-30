@@ -1,0 +1,9 @@
+name: checkm2_env
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - checkm2
+  - tensorflow==2.17[build=*cpu*]
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/checkm2_env

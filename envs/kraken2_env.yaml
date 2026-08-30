@@ -1,0 +1,10 @@
+name: kraken2_env
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - bracken
+  - krakentools
+  - kraken2
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/kraken2_env

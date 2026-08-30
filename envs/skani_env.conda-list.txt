@@ -1,0 +1,11 @@
+# packages in environment at /rsrch8/home/hlth_prof/mle8/miniforge3/envs/skani_env:
+#
+# Name                     Version          Build            Channel
+_libgcc_mutex              0.1              conda_forge      conda-forge
+_openmp_mutex              4.5              2_gnu            conda-forge
+libgcc                     15.1.0           h767d61c_5       conda-forge
+libgcc-ng                  15.1.0           h69a702a_5       conda-forge
+libgomp                    15.1.0           h767d61c_5       conda-forge
+libstdcxx                  15.1.0           h8f9b012_5       conda-forge
+libstdcxx-ng               15.1.0           h4852527_5       conda-forge
+skani                      0.2.1            h919a2d8_1       bioconda

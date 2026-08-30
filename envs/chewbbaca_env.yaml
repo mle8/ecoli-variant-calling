@@ -1,0 +1,8 @@
+name: chewbbaca_env
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - chewbbaca
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/chewbbaca_env

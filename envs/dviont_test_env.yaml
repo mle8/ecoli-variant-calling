@@ -1,0 +1,25 @@
+name: dviont_test
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - python=3.10.20
+  - htslib[version='>=1.20']
+  - minimap2
+  - biopython[version='>=1.82']
+  - pandas
+  - pip
+  - pysam[version='>=0.22']
+  - bcftools[version='>=1.20']
+  - samtools[version='>=1.20']
+  - snp-dists
+  - whatshap[version='>=1.7']
+  - certifi
+  - winnowmap
+  - clair3[version='>=1.0.11']
+  - parallel
+  - ca-certificates
+  - openssl
+  - snpeff
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_test

@@ -1,0 +1,9 @@
+name: ectyper_py39
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - python=3.9
+  - ectyper
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/ectyper_py39

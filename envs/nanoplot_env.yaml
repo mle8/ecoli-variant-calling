@@ -1,0 +1,13 @@
+name: bioconda2
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - mamba
+  - busco=5.8.2
+  - perl
+  - perl-bioperl-core
+  - clair3
+  - nanoplot
+prefix: /rsrch8/home/hlth_prof/mle8/.conda/envs/bioconda2

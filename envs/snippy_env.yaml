@@ -1,0 +1,8 @@
+name: snippy_env
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - snippy
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/snippy_env

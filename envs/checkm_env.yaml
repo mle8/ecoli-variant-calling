@@ -1,0 +1,14 @@
+name: checkm_env
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - python=3.6
+  - numpy
+  - matplotlib
+  - pysam
+  - hmmer
+  - prodigal
+  - pplacer
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/checkm_env

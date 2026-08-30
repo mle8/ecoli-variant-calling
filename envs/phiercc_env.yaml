@@ -1,0 +1,9 @@
+name: phiercc_env
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - phiercc
+  - python=3.8
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/phiercc_env

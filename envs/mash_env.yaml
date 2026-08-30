@@ -1,0 +1,10 @@
+name: mash_env
+channels:
+  - bioconda
+  - conda-forge
+  - r
+dependencies:
+  - mash
+  - python
+  - pandas
+prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/mash_env
