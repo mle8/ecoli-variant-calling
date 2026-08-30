@@ -1,0 +1,163 @@
+#!/bin/bash
+#BSUB -J Flyer
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run5_04172026_MinhLe/logs/output_flyer_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run5_04172026_MinhLe/logs/errors_flyer_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run5_04172026_MinhLe/
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# ---------- Environment ----------
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/flyest_env
+
+# Force Medaka/PyTorch to CPU
+export CUDA_VISIBLE_DEVICES=""
+
+# ---------- Directories ----------
+BASE="/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run5_04172026_MinhLe"
+LONG_READS="${BASE}/fastq_combined"
+OUTBASE="${BASE}/flyer_out"
+mkdir -p "$OUTBASE"
+
+# ---------- Medaka model ----------
+MODEL_DIR="/rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_env/lib/python3.10/site-packages/medaka/data"
+MODEL_R10_SUP="${MODEL_DIR}/r1041_e82_400bps_sup_variant_v5.0.0_model_pt.tar.gz"
+
+# ---------- Samples ----------
+SAMPLES=(
+MB11409
+MB18551
+MB18566
+MB12419
+MB13104
+MB15675
+MB16181
+MB13467
+MB15646
+MB15739
+MB18879
+MB19432
+MB15371
+MB18506
+MB18550
+MB19448
+MB6680
+MB7354
+MB15529
+MB18966
+MB18523
+MB18614
+MB18581
+MB18628
+MB18593
+MB18716
+MB18839
+MB19094
+MB19164
+MB19353
+MB18848
+MB18900
+MB18890
+MB19190
+MB18936
+MB19220
+MB19002
+MB19249
+MB19146
+MB19401
+MB19226
+MB19261
+MB18638
+MB18668
+MB18678
+MB18761
+MB18699
+MB18740
+MB18733
+MB18759
+MB18739
+MB18787
+MB18751
+MB18784
+MB18763
+MB19091
+MB18764
+MB19052
+MB18775
+MB19038
+MB18767
+MB19165
+CR0542
+CR0544
+CR0545
+CR0548
+CR0549
+CR0551
+CR0554
+CR0556
+CR0557
+CR0561
+MB18776
+MB18939
+MB8020-CRO4-1
+MB8064-CRO4-1
+MB8083-CRO4-1
+MB8387-CRO4-1
+MB8564-CRO4-1
+MB9772-CRO4-1
+21-002808-01
+21-015422-01
+22-021597-01
+22-021598-01
+22-028282-01
+22-095761-01
+23-013850-01
+23-035733-01
+23-048193-01
+23-062965-01
+23-091504-01
+23-091525-01
+2059576
+2139582
+2249912
+2254335
+)
+
+MAX_JOBS=10
+THREADS_PER_JOB=4
+
+# ---------- Function ----------
+run_flyer() {
+    SAMPLE=$1
+    LONG="${LONG_READS}/${SAMPLE}.fastq.gz"
+    OUTDIR="${OUTBASE}/${SAMPLE}"
+	
+    echo "🚀  Starting ${SAMPLE}..."
+    flyer_pipeline.sh \
+        -i "$LONG" \
+        -o "$OUTDIR" \
+        -t "$THREADS_PER_JOB" \
+		-s "$SAMPLE" \
+        -m "$MODEL_R10_SUP" \
+        --meta
+    echo "✅  ${SAMPLE} finished"
+}
+
+# ---------- Parallel launcher ----------
+for SAMPLE in "${SAMPLES[@]}"; do
+    run_flyer "$SAMPLE" &
+    while [[ $(jobs -r | wc -l) -ge $MAX_JOBS ]]; do
+        sleep 10
+    done
+done
+
+# wait for remaining jobs to finish
+wait
+
+conda deactivate
+echo "🎯  All 96 assemblies complete."

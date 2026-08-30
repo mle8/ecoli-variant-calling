@@ -1,0 +1,34 @@
+#!/bin/bash
+#BSUB -J Copy_fasta
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run5_04172026_MinhLe/logs/output_copy_fasta_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run5_04172026_MinhLe/logs/errors_copy_fasta_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run5_04172026_MinhLe/
+#BSUB -W 24:00
+#BSUB -q medium
+#BSUB -n 4
+#BSUB -M 32
+#BSUB -R "rusage[mem=32]"
+
+BASE="/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run5_04172026_MinhLe/flyer_out"
+DEST="/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run5_04172026_MinhLe/checkm2_meta"
+
+mkdir -p "$DEST"
+
+while read ID; do
+    # find the sample directory (handles dorado130 / other suffixes)
+    DIR=$(find "$BASE" -maxdepth 1 -type d -name "${ID}*" | head -n 1)
+
+    if [[ -n "$DIR" ]]; then
+        # find consensus fasta inside the folder
+        FILE=$(find "$DIR" -type f -name "*consensus_flyer.fasta")
+        if [[ -n "$FILE" ]]; then
+            echo "Copying $FILE"
+            cp "$FILE" "$DEST/"
+        else
+            echo "❌ No consensus file found for $ID"
+        fi
+    else
+        echo "❌ No folder found for $ID"
+    fi
+done < index_ids.txt

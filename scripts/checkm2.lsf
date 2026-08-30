@@ -1,0 +1,36 @@
+#!/bin/bash
+#BSUB -J CheckM2_Run3
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/checkm2_output_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/logs/checkm2_errors_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies/
+#BSUB -W 24:00
+#BSUB -q medium
+#BSUB -n 16
+#BSUB -M 64
+#BSUB -R "rusage[mem=64]"
+
+# --- Conda env ---
+conda init
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/checkm2_env
+
+# --- Paths ---
+BASE="/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/all_assemblies"
+INPUT_DIR="$BASE/fasta_files"
+OUTDIR="$BASE/checkm2_output"
+
+mkdir -p "$OUTDIR"
+
+echo "Running CheckM2 on FASTAs in: $INPUT_DIR"
+echo "Output directory: $OUTDIR"
+
+checkm2 predict \
+  --threads 16 \
+  --input "$INPUT_DIR" \
+  --output-directory "$OUTDIR" \
+  -x .fasta \
+  --force
+
+echo "✅ CheckM2 finished."
+conda deactivate

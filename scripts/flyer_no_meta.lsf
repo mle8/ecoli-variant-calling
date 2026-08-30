@@ -1,0 +1,162 @@
+#!/bin/bash
+#BSUB -J Flyer_no_meta
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run4_03042026_MinhLe/EcVC_P2S_Run4_03042026_MinhLe_demux_fastq_files/logs/output_flyer_no_meta_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run4_03042026_MinhLe/EcVC_P2S_Run4_03042026_MinhLe_demux_fastq_files/logs/errors_flyer_no_meta_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run4_03042026_MinhLe/EcVC_P2S_Run4_03042026_MinhLe_demux_fastq_files/
+#BSUB -W 48:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# ---------- Environment ----------
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/flyest_env
+
+# Force Medaka/PyTorch to CPU
+export CUDA_VISIBLE_DEVICES=""
+
+# ---------- Directories ----------
+BASE="/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run4_03042026_MinhLe/EcVC_P2S_Run4_03042026_MinhLe_demux_fastq_files"
+LONG_READS="${BASE}/fastq_combined"
+OUTBASE="${BASE}/flyer_no_meta_out"
+mkdir -p "$OUTBASE"
+
+# ---------- Medaka model ----------
+MODEL_DIR="/rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_env/lib/python3.10/site-packages/medaka/data"
+MODEL_R10_SUP="${MODEL_DIR}/r1041_e82_400bps_sup_variant_v5.0.0_model_pt.tar.gz"
+
+# ---------- Samples ----------
+SAMPLES=(
+MB18435
+MB10375
+MB4841
+MB17393
+MB13309
+MB16017
+MB18206
+MB12229
+MB17302
+MB15192
+MB17004
+MB17492
+MB11884
+MB12278
+MB10992
+MB13577
+MB13670
+MB3197
+MB3825A
+MB18456
+MB18508
+MB13820
+MB14415
+MB10006
+MB10185
+MB8775
+MB8859
+MB3195
+MB3738
+MB12615
+MB12781
+MB17326
+MB18011
+MB16077
+MB16396
+MB16970
+MB17523
+MB16453
+MB17552
+MB18509
+MB18188
+MB11125
+MB11330
+MB18223
+MB9555
+MB17151
+MB17450
+MB10797
+MB10928
+MB4507
+MB4591
+MB14386
+MB14987
+MB5007
+MB16883
+MB17142
+MB16134
+MB16266
+MB15259
+MB16167
+MB15954
+MB13645
+MB14269
+MB18426
+MB9340
+MB7786
+MB12502
+MB12673
+MB15841
+MB15546
+MB17415
+MB10139
+MB4931
+MB5267
+MB6255
+MB6475
+MB18442
+MB18612
+MB4589
+MB4842A
+MB9606
+MB10083
+MB13081
+MB13337
+MB17841
+MB18352
+MB13321
+MB13415
+MB15435
+MB18260
+MB16778
+MB17496
+MB13352
+MB18104
+MB18009
+MB18257
+)
+
+MAX_JOBS=10
+THREADS_PER_JOB=4
+
+# ---------- Function ----------
+run_flyer() {
+    SAMPLE=$1
+    LONG="${LONG_READS}/${SAMPLE}.fastq.gz"
+    OUTDIR="${OUTBASE}/${SAMPLE}"
+	
+    echo "🚀  Starting ${SAMPLE}..."
+    flyer_pipeline.sh \
+        -i "$LONG" \
+        -o "$OUTDIR" \
+        -t "$THREADS_PER_JOB" \
+		-s "$SAMPLE" \
+        -m "$MODEL_R10_SUP"
+    echo "✅  ${SAMPLE} finished"
+}
+
+# ---------- Parallel launcher ----------
+for SAMPLE in "${SAMPLES[@]}"; do
+    run_flyer "$SAMPLE" &
+    while [[ $(jobs -r | wc -l) -ge $MAX_JOBS ]]; do
+        sleep 10
+    done
+done
+
+# wait for remaining jobs to finish
+wait
+
+conda deactivate
+echo "🎯  All 96 assemblies complete."

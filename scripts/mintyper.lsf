@@ -1,0 +1,22 @@
+#!/bin/bash
+#BSUB -J mintyper
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/mintyper/logs/output_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/mintyper/logs/errors_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/mintyper/
+#BSUB -W 72:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+conda init
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/mintyper
+
+mintyper \
+	--nanopore /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/mintyper/long_reads_by_ST/ST1193/*.fastq.gz \
+	--db /rsrch8/home/hlth_prof/mle8/mintyper/database/bac_species_db/bac_species_db \
+	--output /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/mintyper/mintyper_out_1193 \
+	--threads 40

@@ -1,0 +1,39 @@
+#!/bin/bash
+#BSUB -J Copy
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch8/home/hlth_prof/mle8/Thesis_Project/output_copy.txt
+#BSUB -e /rsrch8/home/hlth_prof/mle8/Thesis_Project/errors_copy.txt
+#BSUB -cwd /rsrch8/home/hlth_prof/mle8/Thesis_Project/
+#BSUB -W 24:00
+#BSUB -q medium
+#BSUB -n 8
+#BSUB -M 32
+#BSUB -R "rusage[mem=32]"
+
+# Define source and destination directories
+SOURCE="/rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/EcVC_Run2_01062026_MinhLe"
+DESTINATION="/rsrch3/home/infec_dis/Shelburne_Lab/archive_data/archive_ont_pod5_files/EcVC/"
+
+# Check if the source directory exists
+if [ ! -d "$SOURCE" ]; then
+  echo "Source directory does not exist: $SOURCE"
+  exit 1
+fi
+
+# Check if the destination directory exists, if not, create it
+if [ ! -d "$DESTINATION" ]; then
+  echo "Destination directory does not exist. Creating it: $DESTINATION"
+  mkdir -p "$DESTINATION"
+fi
+
+# Use rsync to copy the contents of the source directory to the destination
+echo "Copying files from $SOURCE to $DESTINATION..."
+rsync -av --progress "$SOURCE/" "$DESTINATION/"
+
+# Check if the rsync command was successful
+if [ $? -eq 0 ]; then
+  echo "Copy completed successfully."
+else
+  echo "Error during the copy process."
+  exit 1
+fi

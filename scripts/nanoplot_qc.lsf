@@ -1,0 +1,95 @@
+#!/bin/bash
+#BSUB -J NanoPlot
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run4_03042026_MinhLe/EcVC_P2S_Run4_03042026_MinhLe_demux_fastq_files/logs/output_nanoplot_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run4_03042026_MinhLe/EcVC_P2S_Run4_03042026_MinhLe_demux_fastq_files/logs/errors_nanoplot_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/basecalled_runs/EcVC_P2S_Run4_03042026_MinhLe/EcVC_P2S_Run4_03042026_MinhLe_demux_fastq_files
+#BSUB -W 48:00
+#BSUB -q long
+#BSUB -n 16
+#BSUB -M 64
+#BSUB -R "rusage[mem=64]"
+
+conda init
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/.conda/envs/bioconda2
+
+HOME_DIR="/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC"
+PROJECT_DIR="$HOME_DIR/basecalled_runs/EcVC_P2S_Run4_03042026_MinhLe/EcVC_P2S_Run4_03042026_MinhLe_demux_fastq_files"
+LONG_READS="$PROJECT_DIR/fastq_combined"
+
+# -------- QC for reads --------
+QC_ROOT="$PROJECT_DIR/NanoPlot"
+mkdir -p "$QC_ROOT"
+
+MAX_JOBS=4   # 4 NanoPlot jobs × 4 threads = 16 cores (matches -n 16)
+
+for FQ in "$LONG_READS"/*.fastq.gz; do
+    SAMPLE=$(basename "$FQ" .fastq.gz)
+    OUTDIR="$QC_ROOT/$SAMPLE"
+    mkdir -p "$OUTDIR"
+    echo "📊 Running NanoPlot for $SAMPLE"
+    NanoPlot --fastq "$FQ" --outdir "$OUTDIR" --threads 4 &
+
+    # throttle concurrent jobs so you don't oversubscribe cores
+    while [[ $(jobs -r | wc -l) -ge $MAX_JOBS ]]; do
+        sleep 5
+    done
+done
+
+# wait for all NanoPlot jobs to finish
+wait
+
+# -------- Aggregate NanoStats into one wide TSV --------
+SUMMARY_TSV="$QC_ROOT/NanoPlot_summary.tsv"
+echo -e "sample\tmean_read_length\tmedian_read_length\tread_length_N50\tsd_read_length\ttotal_bases\tmean_read_quality\tnum_reads\tpct_above_q15" > "$SUMMARY_TSV"
+
+# Each OUTDIR should contain NanoStats.txt
+find "$QC_ROOT" -maxdepth 2 -type f -name "NanoStats.txt" | sort | while read -r stats; do
+    sample="$(basename "$(dirname "$stats")")"
+
+    mean_len=""
+    median_len=""
+    n50=""
+    sd_len=""
+    total_bases=""
+    mean_qual=""
+    num_reads=""
+    pct_q15=""
+
+    while IFS= read -r line; do
+        case "$line" in
+            "Mean read length:"*)
+                mean_len=$(echo "$line" | awk -F':' '{print $2}' | xargs | tr -d ',')
+                ;;
+            "Median read length:"*)
+                median_len=$(echo "$line" | awk -F':' '{print $2}' | xargs | tr -d ',')
+                ;;
+            "Read length N50:"*)
+                n50=$(echo "$line" | awk -F':' '{print $2}' | xargs | tr -d ',')
+                ;;
+            "STDEV read length:"*)
+                sd_len=$(echo "$line" | awk -F':' '{print $2}' | xargs | tr -d ',')
+                ;;
+            "Total bases:"*)
+                total_bases=$(echo "$line" | awk -F':' '{print $2}' | xargs | tr -d ',')
+                ;;
+            "Mean read quality:"*)
+                mean_qual=$(echo "$line" | awk -F':' '{print $2}' | xargs | tr -d ',')
+                ;;
+            "Number of reads:"*)
+                num_reads=$(echo "$line" | awk -F':' '{print $2}' | xargs | tr -d ',')
+                ;;
+            ">Q15:"*)
+                # Example: ">Q15:  26241 (100.0%) 391.4Mb"
+                pct_q15=$(echo "$line" | awk -F'[()]' '{print $2}' | sed 's/%//')
+                ;;
+        esac
+    done < "$stats"
+
+    printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" \
+        "$sample" "$mean_len" "$median_len" "$n50" "$sd_len" "$total_bases" "$mean_qual" "$num_reads" "$pct_q15" \
+        >> "$SUMMARY_TSV"
+done
+
+echo "✅ NanoPlot summary saved to: $SUMMARY_TSV"

@@ -1,0 +1,38 @@
+#!/bin/bash
+#BSUB -J gubbins_ST131
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/ST131/output_gubbins_%J.txt
+#BSUB -e /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/ST131/errors_gubbins_%J.txt
+#BSUB -cwd /rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/ST131/
+#BSUB -W 48:00
+#BSUB -q long
+#BSUB -n 16
+#BSUB -M 64
+#BSUB -R "rusage[mem=64]"
+
+set -euo pipefail
+
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/gubbins
+
+PROJECT_DIR="/rsrch3/home/infec_dis/Shelburne_Lab/projects/Shropshire_projects/EcVC/ST131"
+ALIGN_FASTA="${PROJECT_DIR}/gubbins_input/ST131_full_alignment_snpsonly.fasta"
+OUT_PREFIX="${PROJECT_DIR}/gubbins_out/ST131_gubbins"
+
+mkdir -p "${PROJECT_DIR}/gubbins_out"
+
+echo "Running Gubbins on:"
+echo "${ALIGN_FASTA}"
+
+run_gubbins.py \
+    --prefix "${OUT_PREFIX}" \
+    --threads 16 \
+    "${ALIGN_FASTA}"
+
+echo "Gubbins complete."
+echo "Main outputs:"
+echo "${OUT_PREFIX}.filtered_polymorphic_sites.fasta"
+echo "${OUT_PREFIX}.final_tree.tre"
+echo "${OUT_PREFIX}.recombination_predictions.gff"
+
+conda deactivate

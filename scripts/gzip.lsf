@@ -1,0 +1,22 @@
+#!/bin/bash
+#BSUB -J gzip_fastq_parallel
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation/gzip_output.txt
+#BSUB -e /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation/gzip_errors.txt
+#BSUB -cwd /rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation/
+#BSUB -W 48:00
+#BSUB -n 40
+#BSUB -M 128
+#BSUB -R "rusage[mem=128]"
+#BSUB -q egpu
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+
+SIM_ROOT="/rsrch8/home/hlth_prof/mle8/Thesis_Project/simulated_dviont_validation/truth_sets/simulated_reads"
+
+for qdir in "$SIM_ROOT"/*; do
+  (
+    find "$qdir" -name "*.fastq" ! -name "*.gz" -exec gzip {} +
+  ) &
+  [[ $(jobs -r | wc -l) -ge 3 ]] && wait
+done
+wait

@@ -1,0 +1,23 @@
+#!/bin/bash
+#BSUB -J dorado_gpu
+#BSUB -u mle8@mdanderson.org
+#BSUB -o /rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/MGG2025/outputs_%J.txt
+#BSUB -e /rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/MGG2025/errors_%J.txt
+#BSUB -cwd /rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/MGG2025/
+#BSUB -W 360:00
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -q egpu
+#BSUB -n 40
+#BSUB -M 128
+#BSUB -R "rusage[mem=128]"
+
+## dorado-v1.3.0
+
+python3 \
+	/rsrch3/home/infec_dis/Shelburne_Lab/scripts/run_dorado.py /rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/MGG2025/POD5_2_26 \
+	--threads 40 \
+	--sample_sheet /rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/MGG2025/MGG2025_sample_sheet.csv \
+	--kit_name SQK-RBK114-24 \
+	--min_qscore 10 \
+	--output_dir /rsrch8/home/hlth_prof/mle8/Thesis_Project/Sequencing/MGG2025/fastq_0226 \
+	--prefix MGG_0125

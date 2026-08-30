@@ -1,0 +1,113 @@
+#!/bin/bash
+#BSUB -J dviont_real
+#BSUB -u mle8@mdanderson.org
+#BSUB -cwd /rsrch8/home/hlth_prof/mle8/Thesis_Project/dviont_validation
+#BSUB -o  /rsrch8/home/hlth_prof/mle8/Thesis_Project/dviont_validation/output.%J.txt
+#BSUB -e  /rsrch8/home/hlth_prof/mle8/Thesis_Project/dviont_validation/errors.%J.txt
+#BSUB -W 48:00
+#BSUB -q egpu
+#BSUB -gpu "num=1:gmem=16:j_exclusive=yes"
+#BSUB -n 40
+#BSUB -M 256
+#BSUB -R "rusage[mem=256]"
+
+# --- Conda env (use your style) ---
+conda init
+source ~/.bashrc
+conda activate /rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_env
+
+# --- Paths ---
+HOME_DIR="/rsrch8/home/hlth_prof/mle8"
+PROJECT_DIR="$HOME_DIR/Thesis_Project/dviont_validation"
+REFS_DIR="$PROJECT_DIR/refs"
+LONGREADS_DIR="$PROJECT_DIR/long_reads"
+OUT_DIR="$PROJECT_DIR/dviont_results_qc"
+mkdir -p "$OUT_DIR"
+
+# --- DviONT / Clair3-bacteria model ---
+CLAIR3_MODEL_PATH="$HOME_DIR/Thesis_Project/2025_06_11_dorado101_ONT_Run_demux_fastq_files/clair3_models/r1041_e82_400bps_sup_v430_bacteria_finetuned"
+MODEL_NAME="r1041_e82_400bps_sup_v430_bacteria_finetuned"
+THREADS=8
+MAX_PARALLEL=5
+
+# --- Helper to find consensus fasta for sample MBxxxx ---
+resolve_ref() {
+  local sample="$1"
+  for ext in fa fasta fna; do
+    f="$REFS_DIR/${sample}_consensus_flyer.${ext}"
+    [[ -f "$f" ]] && { realpath "$f"; return 0; }
+  done
+  return 1
+}
+
+echo "== DviONT real-sample run =="
+echo "Reads dir: $LONGREADS_DIR"
+echo "Refs  dir: $REFS_DIR"
+echo "Out   dir: $OUT_DIR"
+echo "Model    : $MODEL_NAME"
+echo "Threads  : $THREADS"
+echo "Max jobs : $MAX_PARALLEL"
+echo
+
+shopt -s nullglob
+processed=0
+skipped=0
+
+for fq in "$LONGREADS_DIR"/MB*.fastq.gz; do
+  base=$(basename "$fq")
+  sample="${base%.fastq.gz}"
+
+  ref=$(resolve_ref "$sample" || true)
+  if [[ -z "$ref" ]]; then
+    echo "[SKIP] $sample: no matching consensus in $REFS_DIR"
+    ((skipped++)) || true
+    continue
+  fi
+
+  echo "[RUN]  $sample"
+  (
+    SAMPLE_OUT="$OUT_DIR/$sample"
+
+    dviont \
+      -o "$SAMPLE_OUT" \
+      -r "$ref" \
+      -i "$fq" \
+      -t "$THREADS" \
+      -m "$MODEL_NAME" \
+      -p "$CLAIR3_MODEL_PATH" \
+      -s "$sample"
+
+    # After DviONT finishes, check for consensus
+    consensus_fa="$SAMPLE_OUT/${sample}_consensus.fasta"
+    if [[ -f "$consensus_fa" ]]; then
+      echo "[POST] Indexing and aligning reads back to consensus for $sample"
+
+      # Index FASTA
+      samtools faidx "$consensus_fa"
+
+      # Align reads
+      bam_out="$SAMPLE_OUT/${sample}.consensus.bam"
+      minimap2 -t "$THREADS" -ax map-ont "$consensus_fa" "$fq" \
+        | samtools sort -@4 -o "$bam_out"
+
+      samtools index "$bam_out"
+      echo "[DONE] Consensus alignment for $sample: $bam_out"
+    else
+      echo "[WARN] No consensus FASTA found for $sample"
+    fi
+  ) &
+
+  # throttle to MAX_PARALLEL jobs
+  while [[ $(jobs -r | wc -l) -ge $MAX_PARALLEL ]]; do
+    wait -n
+  done
+
+  ((processed++)) || true
+done
+
+wait   # wait for all background jobs
+
+echo
+echo "Summary: processed=$processed  skipped=$skipped"
+conda deactivate
+echo "All eligible samples processed."
