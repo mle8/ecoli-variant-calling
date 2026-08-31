@@ -20,7 +20,7 @@ vcfdist evaluation
 statistical analysis
 ```
 
-vcfdist evaluation and statistical analysis are not included in this directory yet.
+The workflow is complete through the final statistical analyses and figures.
 
 ## Reference and donors
 
@@ -39,6 +39,8 @@ Edit the variables under `# Edit these` in each LSF and submit it with `bsub < s
 | DeepVariant / Minimap2 | `variant_calling/deepvariant_minimap2.lsf` | `environments/deepvariant_alignment.yaml`, DeepVariant 1.9.0 image |
 | DeepVariant / Winnowmap | `variant_calling/deepvariant_winnowmap.lsf` | `environments/deepvariant_alignment.yaml`, DeepVariant 1.9.0 image |
 | Medaka | `variant_calling/medaka.lsf` | `environments/medaka.yaml` |
+| vcfdist evaluation | `evaluation/vcfdist_evaluation.lsf` | `environments/vcfdist.yaml` (vcfdist 2.6.4) |
+| Statistical analysis and figures | `analysis/*.R` | R packages documented in `analysis/README.md` |
 
 The environment YAMLs are installation specifications. Some were reconstructed and are not exact historical exports; the primary scientific tool versions follow the final manuscript.
 
@@ -51,7 +53,12 @@ The environment YAMLs are installation specifications. Some were reconstructed a
 - The Clair3 benchmark callset is native `clair3/merge_output.vcf.gz`, without additional filtering.
 - DeepVariant v1.9.0 uses `ONT_R104`. Winnowmap v2.03 uses a Meryl v1.4.1 weighted 15-mer list and `map-ont`.
 - Medaka v2.1.1 uses the read-profile-specific models listed in `medaka.lsf`; no Winnowmap Medaka workflow was evaluated.
+- `truth_sets/<sample>/apply.vcf.gz` is the benchmark truth; `truth.vcf.gz` is only the inverse reconstruction check.
+- The evaluator uses native Clair3 `merge_output.vcf.gz`, DeepVariant `output.vcf.gz`, and Medaka `medaka.vcf.gz`. DeepVariant nonvariant records are removed before normalization, and SNPs and INDELs are evaluated separately.
+- Final figures and statistics use unthresholded vcfdist rows (`Threshold = NONE`), not the `BEST` quality-threshold rows also emitted by vcfdist.
+- Final paired aligner comparisons contrast profile-matched Minimap2 (`map-ont` for R9 and `lr:hq` for R10) with Winnowmap; Medaka is excluded because it performs its own Minimap2-based processing.
+- The three Clair3 models are compared within each read-profile and variant-class family using Friedman omnibus tests and paired Wilcoxon post hoc tests with the manuscript-specified correction.
 
 ## Generated files
 
-Generated truth sets, FASTQs, QC reports, alignments, VCFs, model data, container images, results, and LSF logs are excluded from version control.
+Generated truth sets, FASTQs, QC reports, alignments, VCFs, model data, container images, per-comparison vcfdist output, and LSF logs are excluded from version control. The final R scripts read the existing historical `../callers_aligners_analysis/all_callers_aligners_results.xlsx` workbook in place; it is not copied into this directory.
