@@ -1,0 +1,1600 @@
+pair	contig	position	dviont_allele	mapped_count	group_ref_positions	lifted_to_group_ref	inside_gubbins_mask_union_all_taxa	inside_gubbins_mask_pair_taxa_only	evidence_class
+MB17374_MB18413	MB17374_chromosome	44207	C>A	1	contig_2_pilon:44207	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44210	T>A	1	contig_2_pilon:44210	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44212	G>A	1	contig_2_pilon:44212	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44214	T>G	1	contig_2_pilon:44214	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44215	G>T	1	contig_2_pilon:44215	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44216	G>A	1	contig_2_pilon:44216	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44221	G>T	1	contig_2_pilon:44221	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44222	T>G	1	contig_2_pilon:44222	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44223	T>C	1	contig_2_pilon:44223	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44242	T>A	1	contig_2_pilon:44242	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44247	A>T	1	contig_2_pilon:44247	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44249	C>G	1	contig_2_pilon:44249	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	44274	T>A	1	contig_2_pilon:44274	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	45397	G>A	1	contig_2_pilon:45397	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	45403	C>T	1	contig_2_pilon:45403	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	45405	T>A	1	contig_2_pilon:45405	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	45406	T>A	1	contig_2_pilon:45406	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	45407	T>C	1	contig_2_pilon:45407	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	448781	T>C	1	contig_2_pilon:448588	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	449307	T>C	1	contig_2_pilon:449114	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	454265	G>A	1	contig_2_pilon:454072	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	454301	T>A	1	contig_2_pilon:454107	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	454302	T>C	1	contig_2_pilon:454108	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	454454	T>C	1	contig_2_pilon:454260	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	454527	C>A	1	contig_2_pilon:454333	True	True	True	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	454581	C>T	1	contig_2_pilon:454387	True	True	True	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	458562	C>T	1	contig_2_pilon:458368	True	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	672116	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672217	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672235	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672238	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672262	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672277	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672298	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672311	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672340	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672358	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672361	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672376	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672377	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672430	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672442	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672466	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672487	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	672490	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	673360	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	673365	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	673366	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	673369	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	673389	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684255	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684272	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684274	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684275	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684323	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684383	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684404	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684419	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684521	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684560	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684590	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684698	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684752	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684754	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684760	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684794	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684816	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684853	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684855	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684856	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684858	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684864	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684883	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684891	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684897	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684898	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684899	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684912	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684927	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684930	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684940	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684942	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684947	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684948	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684962	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684963	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684969	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684972	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684973	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684975	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684978	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684984	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	684990	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685008	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685011	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685012	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685021	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685026	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685032	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685038	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685041	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685044	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685050	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685051	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685065	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685069	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685070	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685071	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685080	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685083	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685086	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685088	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685089	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685092	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685094	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685101	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685111	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685114	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685116	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685119	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685125	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685127	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685131	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685137	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685148	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685149	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685150	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685151	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685170	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685191	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685200	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685201	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685205	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685206	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685209	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685212	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685215	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685225	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685227	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685230	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685232	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685236	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685242	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685248	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685255	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685257	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685299	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685300	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685302	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685309	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685312	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685314	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685317	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685352	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685353	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685356	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685359	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685362	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685371	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685374	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685380	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685390	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685414	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685416	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685500	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685501	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685506	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685533	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685534	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685536	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685557	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685560	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685575	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685584	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685593	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685594	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685596	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685599	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685612	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685617	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685627	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685629	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685632	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685641	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685644	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685663	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685665	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685677	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685680	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685692	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685698	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685703	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685707	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685708	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685743	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685752	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685761	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685779	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685788	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685808	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685818	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685824	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685839	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685851	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685860	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	685881	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	686865	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	686874	G>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	690247	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690252	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690267	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690275	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690285	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690291	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690296	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690312	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690339	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690342	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690343	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690381	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690414	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690421	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690429	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690431	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690464	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690468	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690492	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690494	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690495	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690516	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690528	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690534	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690552	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690558	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690562	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690563	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690564	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690569	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690570	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690580	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690605	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690612	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690628	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	690638	C>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	690679	C>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	690725	G>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	690728	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	690736	A>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	690775	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	690803	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	690806	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	690833	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	690836	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	690872	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690884	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690887	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690905	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690917	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690919	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690926	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690941	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690948	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690951	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690977	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690986	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690995	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	690999	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691004	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691017	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691022	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691023	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691036	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691054	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691058	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691061	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691069	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691073	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691078	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691105	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691112	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691120	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691141	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691166	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691168	T>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691174	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691191	C>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691198	C>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691241	G>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691246	T>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691255	G>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691288	C>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691291	C>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691297	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691325	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691339	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691342	C>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691348	C>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691350	G>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691355	T>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691356	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691384	C>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691434	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691435	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691444	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691450	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691462	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691468	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691486	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691488	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691492	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691516	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691529	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691545	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691555	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691559	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691570	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691579	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691580	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691585	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691586	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691590	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691604	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691610	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691617	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	691637	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691641	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691649	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	691661	C>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	691664	A>G	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	691693	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	691700	G>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	691722	G>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	691744	A>G	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692006	T>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692048	A>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692105	T>G	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692111	G>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692129	A>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	692131	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	692138	T>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692170	G>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692206	G>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692222	G>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692240	T>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692255	T>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692258	A>G	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692264	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692267	T>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692273	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692276	A>G	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692306	G>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692321	G>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692331	G>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692382	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	692386	G>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692414	G>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692423	G>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	692429	G>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	692432	T>G	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692456	C>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692465	T>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692468	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692518	A>G	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692528	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692533	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692534	T>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692540	T>G	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692555	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	692557	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	692558	G>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692561	T>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692570	T>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692575	A>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692577	A>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	692627	G>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692642	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	692660	T>C	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	692661	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	692675	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785595	T>C	1	contig_2_pilon:753075	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	785678	A>G	1	contig_2_pilon:753158	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785681	T>C	1	contig_2_pilon:753161	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785684	T>C	1	contig_2_pilon:753164	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785699	A>T	1	contig_2_pilon:753179	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785701	C>T	1	contig_2_pilon:753181	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785705	A>C	1	contig_2_pilon:753185	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785706	A>G	1	contig_2_pilon:753186	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785716	T>C	1	contig_2_pilon:753196	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785719	T>A	1	contig_2_pilon:753199	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785720	G>A	1	contig_2_pilon:753200	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785722	G>C	1	contig_2_pilon:753202	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785752	C>T	1	contig_2_pilon:753232	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785803	C>T	1	contig_2_pilon:753283	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785810	G>A	1	contig_2_pilon:753290	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	785839	C>T	1	contig_2_pilon:753319	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	792285	G>C	1	contig_2_pilon:759765	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	794935	A>T	1	contig_2_pilon:762415	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	794945	C>T	1	contig_2_pilon:762425	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	794948	C>T	1	contig_2_pilon:762428	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	794966	C>T	1	contig_2_pilon:762446	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	794981	A>G	1	contig_2_pilon:762461	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	795011	A>T	1	contig_2_pilon:762491	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	795017	C>T	1	contig_2_pilon:762497	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	795019	A>G	1	contig_2_pilon:762499	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	795023	G>A	1	contig_2_pilon:762503	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	812934	A>T	1	contig_2_pilon:780414	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813201	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813286	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813336	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813346	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813348	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813351	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813358	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813363	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813381	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813383	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813384	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813387	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813400	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813421	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813453	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813471	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813473	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813484	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813504	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813513	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813514	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813550	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813592	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813804	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813813	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813868	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	813981	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814016	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814074	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814310	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814315	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814353	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814366	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814435	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814437	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814457	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814461	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814498	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814502	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814504	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814509	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814511	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814519	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814526	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814528	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814530	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814531	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814540	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814543	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814590	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814595	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814613	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814635	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814656	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814679	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814682	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814683	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	814685	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816587	A>C	1	contig_2_pilon:797212	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816610	G>C	1	contig_2_pilon:797235	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816628	C>T	1	contig_2_pilon:797253	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816641	G>A	1	contig_2_pilon:797266	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816655	C>T	1	contig_2_pilon:797280	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816673	T>A	1	contig_2_pilon:797298	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816694	A>G	1	contig_2_pilon:797319	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816695	C>T	1	contig_2_pilon:797320	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816703	T>G	1	contig_2_pilon:797328	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816704	G>A	1	contig_2_pilon:797329	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816705	G>T	1	contig_2_pilon:797330	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816706	G>A	1	contig_2_pilon:797331	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816707	C>A	1	contig_2_pilon:797332	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816709	G>A	1	contig_2_pilon:797334	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816712	G>A	1	contig_2_pilon:797337	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816715	G>A	1	contig_2_pilon:797340	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816718	A>G	1	contig_2_pilon:797343	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816724	A>T	1	contig_2_pilon:797349	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816743	A>T	1	contig_2_pilon:797368	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816744	T>G	1	contig_2_pilon:797369	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816749	C>A	1	contig_2_pilon:797374	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816751	T>A	1	contig_2_pilon:797376	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816753	G>T	1	contig_2_pilon:797378	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816756	C>G	1	contig_2_pilon:797381	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816759	T>A	1	contig_2_pilon:797384	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816768	C>T	1	contig_2_pilon:797393	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816769	G>A	1	contig_2_pilon:797394	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816770	G>T	1	contig_2_pilon:797395	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816778	A>T	1	contig_2_pilon:797403	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816779	A>T	1	contig_2_pilon:797404	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816781	C>T	1	contig_2_pilon:797406	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816784	G>A	1	contig_2_pilon:797409	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816792	G>A	1	contig_2_pilon:797417	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816794	C>T	1	contig_2_pilon:797419	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816796	G>A	1	contig_2_pilon:797421	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816798	G>A	1	contig_2_pilon:797423	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816800	T>A	1	contig_2_pilon:797425	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816802	C>T	1	contig_2_pilon:797427	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816803	G>T	1	contig_2_pilon:797428	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816804	A>T	1	contig_2_pilon:797429	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816807	T>C	1	contig_2_pilon:797432	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816809	G>A	1	contig_2_pilon:797434	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816810	C>T	1	contig_2_pilon:797435	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816816	T>A	1	contig_2_pilon:797441	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816821	T>C	1	contig_2_pilon:797446	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816823	C>A	1	contig_2_pilon:797448	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816828	A>C	1	contig_2_pilon:797453	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816834	C>T	1	contig_2_pilon:797459	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816838	G>T	1	contig_2_pilon:797463	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816843	A>G	1	contig_2_pilon:797468	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816847	G>T	1	contig_2_pilon:797472	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816849	T>C	1	contig_2_pilon:797474	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816852	C>A	1	contig_2_pilon:797477	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816860	G>A	1	contig_2_pilon:797485	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816861	A>T	1	contig_2_pilon:797486	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816864	C>G	1	contig_2_pilon:797489	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816865	T>A	1	contig_2_pilon:797490	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816870	T>C	1	contig_2_pilon:797495	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816873	A>T	1	contig_2_pilon:797498	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816897	A>G	1	contig_2_pilon:797522	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816902	T>G	1	contig_2_pilon:797527	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816911	G>A	1	contig_2_pilon:797536	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816916	G>T	1	contig_2_pilon:797541	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816917	T>A	1	contig_2_pilon:797542	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816924	A>C	1	contig_2_pilon:797549	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816929	T>G	1	contig_2_pilon:797554	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816930	T>G	1	contig_2_pilon:797555	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816931	T>C	1	contig_2_pilon:797556	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816932	G>A	1	contig_2_pilon:797557	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816934	C>T	1	contig_2_pilon:797559	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816939	T>C	1	contig_2_pilon:797564	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816954	T>A	1	contig_2_pilon:797579	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816957	T>C	1	contig_2_pilon:797582	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816961	A>G	1	contig_2_pilon:797586	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816969	G>A	1	contig_2_pilon:797594	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816970	A>G	1	contig_2_pilon:797595	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816974	A>G	1	contig_2_pilon:797599	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	816986	C>T	1	contig_2_pilon:797611	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	817008	A>T	1	contig_2_pilon:797633	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	817084	C>T	1	contig_2_pilon:797709	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	819120	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	819144	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	819147	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	819171	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1209216	G>A	1	contig_2_pilon:1276023	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	1209227	C>T	1	contig_2_pilon:1276034	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	1209230	T>C	1	contig_2_pilon:1276037	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	1209347	C>A	1	contig_2_pilon:1276154	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	1209401	C>A	1	contig_2_pilon:1276208	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	1210862	A>G	1	contig_2_pilon:1277669	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1714679	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1719343	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	1719351	A>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	1719355	T>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	1720200	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721186	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721194	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721196	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721199	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721210	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721218	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721219	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721221	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721234	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721235	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721247	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721252	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721261	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721271	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721275	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721286	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721300	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721355	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721363	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1721368	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1871469	A>C	1	contig_2_pilon:1924075	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	1944541	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1944552	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1959446	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1959469	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963847	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963851	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963853	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963856	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963871	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963881	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963886	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963892	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963898	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963910	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963920	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963924	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963965	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963966	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1963979	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964058	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964064	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964075	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964077	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964081	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964084	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964091	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964094	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964097	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964099	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964100	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964103	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964109	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964112	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964115	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964118	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964121	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964154	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964169	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964181	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964183	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964184	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964185	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964196	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964198	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964201	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964205	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964208	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	1964211	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2081200	C>T	1	contig_2_pilon:2095002	True	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2127690	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127710	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127751	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127758	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127759	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127761	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127764	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127779	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127791	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127804	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127806	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127811	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127862	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127865	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127901	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127905	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127933	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127937	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127940	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127944	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127947	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127950	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127956	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127959	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127964	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127969	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127970	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127980	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127981	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127982	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127987	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127996	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127997	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2127999	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128002	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128003	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128005	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128006	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128013	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128014	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128016	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128020	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128023	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128024	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128029	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128032	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128035	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128038	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128041	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128044	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128046	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128050	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128051	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128053	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128059	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128068	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128071	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128073	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128075	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128077	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128083	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128084	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128086	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128088	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128089	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128092	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128104	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128105	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128106	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128110	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128115	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128116	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128118	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128126	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128127	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128129	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128131	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128137	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128146	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128164	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128170	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128173	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128179	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128191	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128206	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128212	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128218	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2128257	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	2688737	C>T	1	contig_2_pilon:2646931	True	True	False	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2688765	A>G	1	contig_2_pilon:2646959	True	True	False	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2688777	A>C	1	contig_2_pilon:2646971	True	True	False	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2688795	T>C	1	contig_2_pilon:2646989	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2688826	T>C	1	contig_2_pilon:2647020	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2688858	A>G	1	contig_2_pilon:2647052	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689269	C>A	1	contig_2_pilon:2647463	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689274	A>G	1	contig_2_pilon:2647468	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689315	A>C	1	contig_2_pilon:2647509	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689438	G>A	1	contig_2_pilon:2647632	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689604	A>T	1	contig_2_pilon:2647798	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689627	C>T	1	contig_2_pilon:2647821	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689628	T>C	1	contig_2_pilon:2647822	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689651	A>G	1	contig_2_pilon:2647845	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689666	A>G	1	contig_2_pilon:2647860	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689678	C>T	1	contig_2_pilon:2647872	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689764	A>G	1	contig_2_pilon:2647958	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2689855	C>T	1	contig_2_pilon:2648049	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2690099	T>C	1	contig_2_pilon:2648293	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2690105	A>C	1	contig_2_pilon:2648299	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2690110	A>G	1	contig_2_pilon:2648304	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2690123	A>G	1	contig_2_pilon:2648317	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2690154	A>G	1	contig_2_pilon:2648348	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2690198	A>G	1	contig_2_pilon:2648392	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2721340	A>C	1	contig_2_pilon:2682398	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2721499	A>G	1	contig_2_pilon:2682557	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2721961	C>G	1	contig_2_pilon:2683019	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2722015	T>G	1	contig_2_pilon:2683073	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2722027	G>C	1	contig_2_pilon:2683085	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2722048	C>A	1	contig_2_pilon:2683106	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2722090	C>T	1	contig_2_pilon:2683148	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2722116	T>C	1	contig_2_pilon:2683174	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2722174	A>C	1	contig_2_pilon:2683232	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2722195	T>G	1	contig_2_pilon:2683253	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2722210	T>C	1	contig_2_pilon:2683268	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2722306	A>T	1	contig_2_pilon:2683364	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2722309	A>C	1	contig_2_pilon:2683367	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2722360	A>G	1	contig_2_pilon:2683418	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2722411	A>C	1	contig_2_pilon:2683469	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2722417	A>C	1	contig_2_pilon:2683475	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881211	C>T	1	contig_2_pilon:2880833	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881217	T>G	1	contig_2_pilon:2880839	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881235	G>C	1	contig_2_pilon:2880857	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881238	C>T	1	contig_2_pilon:2880860	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881250	T>A	1	contig_2_pilon:2880872	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881256	T>G	1	contig_2_pilon:2880878	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881268	T>C	1	contig_2_pilon:2880890	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881310	C>T	1	contig_2_pilon:2880932	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881322	C>T	1	contig_2_pilon:2880944	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881324	T>C	1	contig_2_pilon:2880946	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881325	T>C	1	contig_2_pilon:2880947	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881335	T>C	1	contig_2_pilon:2880957	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881391	T>C	1	contig_2_pilon:2881013	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881394	C>A	1	contig_2_pilon:2881016	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881397	C>T	1	contig_2_pilon:2881019	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881400	C>T	1	contig_2_pilon:2881022	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881415	C>G	1	contig_2_pilon:2881037	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881421	G>A	1	contig_2_pilon:2881043	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881464	G>A	1	contig_2_pilon:2881086	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881465	C>T	1	contig_2_pilon:2881087	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881505	T>C	1	contig_2_pilon:2881127	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881526	T>A	1	contig_2_pilon:2881148	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881546	C>G	1	contig_2_pilon:2881168	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881547	A>T	1	contig_2_pilon:2881169	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881550	T>C	1	contig_2_pilon:2881172	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881565	T>C	1	contig_2_pilon:2881187	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881571	T>C	1	contig_2_pilon:2881193	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881574	G>C	1	contig_2_pilon:2881196	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881577	C>T	1	contig_2_pilon:2881199	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881583	G>A	1	contig_2_pilon:2881205	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881598	C>T	1	contig_2_pilon:2881220	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881607	T>C	1	contig_2_pilon:2881229	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881613	G>A	1	contig_2_pilon:2881235	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881647	T>C	1	contig_2_pilon:2881269	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881670	A>G	1	contig_2_pilon:2881292	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881676	T>G	1	contig_2_pilon:2881298	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881681	T>C	1	contig_2_pilon:2881303	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881719	G>A	1	contig_2_pilon:2881341	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2881990	C>T	1	contig_2_pilon:2881612	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882000	C>T	1	contig_2_pilon:2881622	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882004	G>C	1	contig_2_pilon:2881626	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882007	G>A	1	contig_2_pilon:2881629	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882009	C>T	1	contig_2_pilon:2881631	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882010	G>A	1	contig_2_pilon:2881632	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882013	T>G	1	contig_2_pilon:2881635	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882016	C>T	1	contig_2_pilon:2881638	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882019	A>G	1	contig_2_pilon:2881641	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882043	C>A	1	contig_2_pilon:2881665	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882046	A>G	1	contig_2_pilon:2881668	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882100	C>T	1	contig_2_pilon:2881722	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882103	C>A	1	contig_2_pilon:2881725	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882112	A>G	1	contig_2_pilon:2881734	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882115	A>G	1	contig_2_pilon:2881737	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882126	T>C	1	contig_2_pilon:2881748	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882133	A>C	1	contig_2_pilon:2881755	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882136	T>C	1	contig_2_pilon:2881758	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882138	A>C	1	contig_2_pilon:2881760	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882142	T>C	1	contig_2_pilon:2881764	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882145	T>G	1	contig_2_pilon:2881767	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882149	A>T	1	contig_2_pilon:2881771	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882155	C>G	1	contig_2_pilon:2881777	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882165	G>C	1	contig_2_pilon:2881787	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882166	G>A	1	contig_2_pilon:2881788	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882169	A>T	1	contig_2_pilon:2881791	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882171	T>C	1	contig_2_pilon:2881793	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882223	C>A	1	contig_2_pilon:2881845	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882235	A>C	1	contig_2_pilon:2881857	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882237	A>T	1	contig_2_pilon:2881859	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882238	A>C	1	contig_2_pilon:2881860	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882241	T>C	1	contig_2_pilon:2881863	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882244	A>C	1	contig_2_pilon:2881866	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882247	A>G	1	contig_2_pilon:2881869	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882250	A>C	1	contig_2_pilon:2881872	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882259	T>G	1	contig_2_pilon:2881881	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882265	C>T	1	contig_2_pilon:2881887	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882267	T>C	1	contig_2_pilon:2881889	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882268	T>C	1	contig_2_pilon:2881890	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882271	G>A	1	contig_2_pilon:2881893	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882277	G>A	1	contig_2_pilon:2881899	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882280	A>G	1	contig_2_pilon:2881902	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882310	T>C	1	contig_2_pilon:2881932	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882340	A>G	1	contig_2_pilon:2881962	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882342	C>T	1	contig_2_pilon:2881964	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882350	C>G	1	contig_2_pilon:2881972	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882352	A>C	1	contig_2_pilon:2881974	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882365	T>G	1	contig_2_pilon:2881987	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882369	T>C	1	contig_2_pilon:2881991	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882379	C>T	1	contig_2_pilon:2882001	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882382	A>C	1	contig_2_pilon:2882004	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882385	A>G	1	contig_2_pilon:2882007	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882391	C>A	1	contig_2_pilon:2882013	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882397	A>G	1	contig_2_pilon:2882019	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882409	C>G	1	contig_2_pilon:2882031	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882430	C>T	1	contig_2_pilon:2882052	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882447	T>C	1	contig_2_pilon:2882069	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882451	A>C	1	contig_2_pilon:2882073	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882454	A>G	1	contig_2_pilon:2882076	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882460	A>G	1	contig_2_pilon:2882082	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882465	T>G	1	contig_2_pilon:2882087	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882466	A>C	1	contig_2_pilon:2882088	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882474	T>C	1	contig_2_pilon:2882096	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882481	G>T	1	contig_2_pilon:2882103	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882482	C>T	1	contig_2_pilon:2882104	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882490	C>T	1	contig_2_pilon:2882112	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882494	A>G	1	contig_2_pilon:2882116	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882505	C>T	1	contig_2_pilon:2882127	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882726	C>T	1	contig_2_pilon:2882348	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882727	T>G	1	contig_2_pilon:2882349	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882745	A>G	1	contig_2_pilon:2882367	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882748	G>A	1	contig_2_pilon:2882370	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882751	G>T	1	contig_2_pilon:2882373	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882754	T>C	1	contig_2_pilon:2882376	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882763	A>G	1	contig_2_pilon:2882385	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882768	G>C	1	contig_2_pilon:2882390	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882770	T>C	1	contig_2_pilon:2882392	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882772	G>A	1	contig_2_pilon:2882394	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882775	A>G	1	contig_2_pilon:2882397	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882778	A>G	1	contig_2_pilon:2882400	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882787	A>G	1	contig_2_pilon:2882409	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882820	A>G	1	contig_2_pilon:2882442	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882823	G>A	1	contig_2_pilon:2882445	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882829	A>G	1	contig_2_pilon:2882451	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882895	A>G	1	contig_2_pilon:2882517	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882898	C>G	1	contig_2_pilon:2882520	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882901	G>T	1	contig_2_pilon:2882523	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882902	C>G	1	contig_2_pilon:2882524	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882906	C>T	1	contig_2_pilon:2882528	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882925	C>G	1	contig_2_pilon:2882547	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2882927	C>T	1	contig_2_pilon:2882549	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2882970	A>G	1	contig_2_pilon:2882592	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2882994	T>G	1	contig_2_pilon:2882616	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883032	G>T	1	contig_2_pilon:2882654	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883036	T>C	1	contig_2_pilon:2882658	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883039	C>T	1	contig_2_pilon:2882661	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883081	C>G	1	contig_2_pilon:2882703	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883090	C>T	1	contig_2_pilon:2882712	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883121	C>G	1	contig_2_pilon:2882743	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883126	G>C	1	contig_2_pilon:2882748	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883127	T>C	1	contig_2_pilon:2882749	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883128	T>G	1	contig_2_pilon:2882750	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883145	C>G	1	contig_2_pilon:2882767	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883173	T>G	1	contig_2_pilon:2882795	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883258	T>C	1	contig_2_pilon:2882880	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883267	T>G	1	contig_2_pilon:2882889	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883309	T>G	1	contig_2_pilon:2882931	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883312	G>A	1	contig_2_pilon:2882934	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883330	G>T	1	contig_2_pilon:2882952	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883357	A>G	1	contig_2_pilon:2882979	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883363	T>G	1	contig_2_pilon:2882985	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883398	T>C	1	contig_2_pilon:2883020	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883411	C>T	1	contig_2_pilon:2883033	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883426	G>A	1	contig_2_pilon:2883048	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883447	G>A	1	contig_2_pilon:2883069	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883453	T>C	1	contig_2_pilon:2883075	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883468	G>A	1	contig_2_pilon:2883090	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883480	T>G	1	contig_2_pilon:2883102	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883513	T>C	1	contig_2_pilon:2883135	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883522	T>C	1	contig_2_pilon:2883144	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883525	A>G	1	contig_2_pilon:2883147	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883531	A>G	1	contig_2_pilon:2883153	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883543	A>C	1	contig_2_pilon:2883165	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883582	A>G	1	contig_2_pilon:2883204	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883676	G>T	1	contig_2_pilon:2883298	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883741	G>A	1	contig_2_pilon:2883363	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883753	G>A	1	contig_2_pilon:2883375	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883759	C>G	1	contig_2_pilon:2883381	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883783	A>T	1	contig_2_pilon:2883405	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883786	A>G	1	contig_2_pilon:2883408	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883789	C>G	1	contig_2_pilon:2883411	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883798	G>A	1	contig_2_pilon:2883420	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883822	C>T	1	contig_2_pilon:2883444	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883867	G>A	1	contig_2_pilon:2883489	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883906	G>A	1	contig_2_pilon:2883528	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883930	A>G	1	contig_2_pilon:2883552	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2883939	G>A	1	contig_2_pilon:2883561	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884092	T>C	1	contig_2_pilon:2883714	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884095	T>C	1	contig_2_pilon:2883717	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884167	A>G	1	contig_2_pilon:2883789	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884173	C>A	1	contig_2_pilon:2883795	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884188	G>A	1	contig_2_pilon:2883810	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884194	T>C	1	contig_2_pilon:2883816	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884206	C>A	1	contig_2_pilon:2883828	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884209	A>G	1	contig_2_pilon:2883831	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884218	A>G	1	contig_2_pilon:2883840	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884236	G>A	1	contig_2_pilon:2883858	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884245	G>A	1	contig_2_pilon:2883867	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884266	G>A	1	contig_2_pilon:2883888	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884268	A>T	1	contig_2_pilon:2883890	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884395	T>A	1	contig_2_pilon:2884017	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884464	G>A	1	contig_2_pilon:2884086	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884473	A>C	1	contig_2_pilon:2884095	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884518	G>A	1	contig_2_pilon:2884140	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884533	A>G	1	contig_2_pilon:2884155	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884606	A>T	1	contig_2_pilon:2884228	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884638	C>T	1	contig_2_pilon:2884260	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884755	G>A	1	contig_2_pilon:2884377	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884782	A>G	1	contig_2_pilon:2884404	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884799	T>G	1	contig_2_pilon:2884421	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884803	T>C	1	contig_2_pilon:2884425	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884833	T>C	1	contig_2_pilon:2884455	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884869	C>A	1	contig_2_pilon:2884491	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884899	A>G	1	contig_2_pilon:2884521	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884932	G>T	1	contig_2_pilon:2884554	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884961	A>T	1	contig_2_pilon:2884583	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884965	C>T	1	contig_2_pilon:2884587	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884977	G>T	1	contig_2_pilon:2884599	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2884998	G>A	1	contig_2_pilon:2884620	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885004	T>G	1	contig_2_pilon:2884626	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885007	A>G	1	contig_2_pilon:2884629	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885084	C>T	1	contig_2_pilon:2884706	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885145	C>T	1	contig_2_pilon:2884767	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885207	T>C	1	contig_2_pilon:2884829	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885219	G>C	1	contig_2_pilon:2884841	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885277	A>G	1	contig_2_pilon:2884899	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885280	A>C	1	contig_2_pilon:2884902	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885292	T>C	1	contig_2_pilon:2884914	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885322	T>C	1	contig_2_pilon:2884944	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885340	G>A	1	contig_2_pilon:2884962	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885354	G>T	1	contig_2_pilon:2884976	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885376	A>G	1	contig_2_pilon:2884998	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885388	A>G	1	contig_2_pilon:2885010	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885391	A>G	1	contig_2_pilon:2885013	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885406	T>C	1	contig_2_pilon:2885028	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885444	G>C	1	contig_2_pilon:2885066	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885448	A>C	1	contig_2_pilon:2885070	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885451	G>T	1	contig_2_pilon:2885073	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885475	A>C	1	contig_2_pilon:2885097	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2885490	A>C	1	contig_2_pilon:2885112	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2885553	C>A	1	contig_2_pilon:2885175	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2885565	C>A	1	contig_2_pilon:2885187	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2885574	A>T	1	contig_2_pilon:2885196	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	2885583	C>A	1	contig_2_pilon:2885205	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885604	T>C	1	contig_2_pilon:2885226	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885622	A>G	1	contig_2_pilon:2885244	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885631	A>G	1	contig_2_pilon:2885253	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885649	T>C	1	contig_2_pilon:2885271	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885684	T>C	1	contig_2_pilon:2885306	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885700	C>G	1	contig_2_pilon:2885322	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885703	T>C	1	contig_2_pilon:2885325	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885718	G>C	1	contig_2_pilon:2885340	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885721	G>A	1	contig_2_pilon:2885343	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885733	A>G	1	contig_2_pilon:2885355	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885751	T>C	1	contig_2_pilon:2885373	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885775	A>G	1	contig_2_pilon:2885397	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885844	C>T	1	contig_2_pilon:2885466	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885948	A>G	1	contig_2_pilon:2885570	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885951	A>G	1	contig_2_pilon:2885573	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885954	A>G	1	contig_2_pilon:2885576	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2885993	A>G	1	contig_2_pilon:2885615	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886017	T>C	1	contig_2_pilon:2885639	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886020	T>C	1	contig_2_pilon:2885642	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886023	T>C	1	contig_2_pilon:2885645	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886088	G>T	1	contig_2_pilon:2885710	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886105	C>T	1	contig_2_pilon:2885727	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886143	A>G	1	contig_2_pilon:2885765	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886149	A>G	1	contig_2_pilon:2885771	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886193	A>G	1	contig_2_pilon:2885815	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886203	A>G	1	contig_2_pilon:2885825	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886224	T>C	1	contig_2_pilon:2885846	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886234	T>G	1	contig_2_pilon:2885856	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886236	A>C	1	contig_2_pilon:2885858	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886239	C>G	1	contig_2_pilon:2885861	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886266	G>A	1	contig_2_pilon:2885888	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886286	T>G	1	contig_2_pilon:2885908	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886290	A>G	1	contig_2_pilon:2885912	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886363	C>T	1	contig_2_pilon:2885985	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886380	C>A	1	contig_2_pilon:2886002	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886382	A>C	1	contig_2_pilon:2886004	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886396	G>C	1	contig_2_pilon:2886018	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886413	G>A	1	contig_2_pilon:2886035	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886445	T>C	1	contig_2_pilon:2886067	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886467	A>G	1	contig_2_pilon:2886089	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886523	G>C	1	contig_2_pilon:2886145	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886533	A>T	1	contig_2_pilon:2886155	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886645	T>C	1	contig_2_pilon:2886267	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886738	T>C	1	contig_2_pilon:2886360	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886771	C>T	1	contig_2_pilon:2886393	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886780	T>C	1	contig_2_pilon:2886402	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886822	A>G	1	contig_2_pilon:2886444	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886861	A>G	1	contig_2_pilon:2886483	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886863	A>C	1	contig_2_pilon:2886485	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886864	A>G	1	contig_2_pilon:2886486	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886951	A>G	1	contig_2_pilon:2886573	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886966	G>C	1	contig_2_pilon:2886588	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886975	A>G	1	contig_2_pilon:2886597	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2886980	A>G	1	contig_2_pilon:2886602	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2887020	T>C	1	contig_2_pilon:2886642	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2887026	A>G	1	contig_2_pilon:2886648	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2887038	A>T	1	contig_2_pilon:2886660	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2887059	C>T	1	contig_2_pilon:2886681	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2887071	T>C	1	contig_2_pilon:2886693	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	2887134	T>A	1	contig_2_pilon:2886756	True	True	False	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	3174640	T>C	1	contig_2_pilon:3174526	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	3896736	T>G	1	contig_2_pilon:3935884	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	3897012	T>A	1	contig_2_pilon:3936160	True	True	True	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	3897017	A>T	1	contig_2_pilon:3936165	True	True	True	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	3897193	C>T	1	contig_2_pilon:3936341	True	True	True	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199128	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199140	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199145	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199147	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199154	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199156	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199157	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199161	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199163	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199166	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199181	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199187	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199190	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199198	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199200	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199201	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199205	G>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199217	C>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199225	C>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199228	G>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199230	C>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199231	G>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199234	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199239	T>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199244	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199245	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199248	A>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199254	A>C	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199263	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199267	C>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199272	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199278	G>C	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199279	T>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199298	G>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199304	C>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199321	A>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199324	C>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199328	C>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199358	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199366	A>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199369	G>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199381	T>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199384	T>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199386	A>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199392	C>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199393	C>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199399	T>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199421	T>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199423	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199424	G>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199429	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199436	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199439	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199442	C>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199457	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199461	T>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199466	C>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199467	A>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199472	G>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199485	T>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199491	C>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199497	T>C	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199498	A>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199510	C>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199515	A>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199518	T>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199526	G>C	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199530	A>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199536	T>C	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199537	C>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199543	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199547	C>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199553	G>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199556	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199562	T>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199564	C>T	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199570	G>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199575	C>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199582	T>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199583	T>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199596	A>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199623	T>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199636	C>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199642	T>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199644	C>G	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199673	T>A	0		False	False	False	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	4199711	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199725	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199735	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199742	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199746	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199748	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199758	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199760	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199763	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199772	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199789	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199791	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199798	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199805	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199810	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199814	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199820	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199822	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199829	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199832	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199852	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199856	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199863	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199865	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199866	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199867	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199876	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199878	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199881	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4199891	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4276197	T>C	1	contig_2_pilon:4316282	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4276302	A>G	1	contig_2_pilon:4316387	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276370	A>G	1	contig_2_pilon:4316455	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276375	A>G	1	contig_2_pilon:4316460	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276389	C>T	1	contig_2_pilon:4316474	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276631	A>G	1	contig_2_pilon:4316716	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276648	T>C	1	contig_2_pilon:4316733	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276686	G>T	1	contig_2_pilon:4316771	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4276703	T>G	1	contig_2_pilon:4316788	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276727	A>G	1	contig_2_pilon:4316812	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276775	G>C	1	contig_2_pilon:4316860	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276793	T>G	1	contig_2_pilon:4316878	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276802	T>C	1	contig_2_pilon:4316887	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4276817	A>G	1	contig_2_pilon:4316902	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4277066	A>G	1	contig_2_pilon:4317151	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4277231	G>A	1	contig_2_pilon:4317316	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4277328	A>G	1	contig_2_pilon:4321636	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4277440	G>A	1	contig_2_pilon:4321748	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4277596	G>A	1	contig_2_pilon:4321904	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4277659	T>C	1	contig_2_pilon:4321967	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4277731	T>C	1	contig_2_pilon:4322039	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4278097	A>G	1	contig_2_pilon:4322405	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4278123	T>C	1	contig_2_pilon:4322431	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4278163	G>A	1	contig_2_pilon:4322471	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278188	C>T	1	contig_2_pilon:4322496	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278247	C>A	1	contig_2_pilon:4322555	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278654	T>C	1	contig_2_pilon:4322962	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278681	A>G	1	contig_2_pilon:4322989	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278694	T>C	1	contig_2_pilon:4323002	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278711	G>A	1	contig_2_pilon:4323019	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278738	G>A	1	contig_2_pilon:4323046	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278786	G>A	1	contig_2_pilon:4323094	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278798	T>C	1	contig_2_pilon:4323106	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278825	T>C	1	contig_2_pilon:4323133	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278837	A>G	1	contig_2_pilon:4323145	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4278849	T>G	1	contig_2_pilon:4323157	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279020	A>G	1	contig_2_pilon:4323328	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4279042	G>A	1	contig_2_pilon:4323350	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4279140	G>A	1	contig_2_pilon:4323448	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4279329	A>G	1	contig_2_pilon:4323637	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279353	G>C	1	contig_2_pilon:4323661	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279412	T>C	1	contig_2_pilon:4323720	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279493	A>G	1	contig_2_pilon:4323801	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279520	C>T	1	contig_2_pilon:4323828	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279521	A>G	1	contig_2_pilon:4323829	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279559	A>C	1	contig_2_pilon:4323867	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279571	G>A	1	contig_2_pilon:4323879	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279572	A>C	1	contig_2_pilon:4323880	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279618	A>G	1	contig_2_pilon:4323926	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279621	A>G	1	contig_2_pilon:4323929	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279637	G>A	1	contig_2_pilon:4323945	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279642	T>C	1	contig_2_pilon:4323950	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4279661	G>A	1	contig_2_pilon:4323969	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4282716	A>T	1	contig_2_pilon:4327024	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4282986	A>G	1	contig_2_pilon:4327294	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4283267	T>C	1	contig_2_pilon:4327575	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4283299	G>C	1	contig_2_pilon:4327607	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4283342	G>A	1	contig_2_pilon:4327650	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4283375	C>T	1	contig_2_pilon:4327683	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4283378	C>G	1	contig_2_pilon:4327686	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4283620	T>C	1	contig_2_pilon:4327928	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4283669	A>G	1	contig_2_pilon:4327977	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4283691	C>T	1	contig_2_pilon:4327999	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4283693	T>C	1	contig_2_pilon:4328001	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4284533	C>T	1	contig_2_pilon:4328841	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4284683	G>C	1	contig_2_pilon:4328991	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4284930	T>C	1	contig_2_pilon:4329238	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4284988	A>G	1	contig_2_pilon:4329296	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4285649	G>T	1	contig_2_pilon:4329957	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4285926	C>T	1	contig_2_pilon:4330234	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4286845	T>C	1	contig_2_pilon:4331153	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4286902	A>G	1	contig_2_pilon:4331210	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4286947	T>G	1	contig_2_pilon:4331255	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4286957	T>G	1	contig_2_pilon:4331265	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4286974	T>C	1	contig_2_pilon:4331282	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4287539	T>C	1	contig_2_pilon:4331847	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4287557	C>T	1	contig_2_pilon:4331865	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4287558	A>G	1	contig_2_pilon:4331866	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4287587	T>C	1	contig_2_pilon:4331895	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4287705	A>G	1	contig_2_pilon:4332013	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4287718	A>G	1	contig_2_pilon:4332026	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4287869	C>T	1	contig_2_pilon:4332177	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4288180	A>G	1	contig_2_pilon:4332488	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4288475	A>C	1	contig_2_pilon:4332783	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4295086	A>G	1	contig_2_pilon:4339394	True	True	True	Low Illumina AF <0.20
+MB17374_MB18413	MB17374_chromosome	4295180	T>C	1	contig_2_pilon:4339488	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4295221	T>C	1	contig_2_pilon:4339529	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4295441	A>G	1	contig_2_pilon:4339749	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4466746	G>A	2	contig_2_pilon:4513560;contig_2_pilon:893233	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4466760	A>G	2	contig_2_pilon:4513574;contig_2_pilon:893219	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4466768	A>G	2	contig_2_pilon:4513582;contig_2_pilon:893211	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4466779	T>C	2	contig_2_pilon:4513593;contig_2_pilon:893200	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4466782	A>G	2	contig_2_pilon:4513596;contig_2_pilon:893197	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4466785	T>G	2	contig_2_pilon:4513599;contig_2_pilon:893194	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4466786	A>C	2	contig_2_pilon:4513600;contig_2_pilon:893193	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4476631	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4476652	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4476654	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4477426	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4477429	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4477436	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4477452	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4477464	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4477468	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4485052	A>G	1	contig_2_pilon:887203	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4487025	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4487034	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4487038	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4487041	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4487046	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4487048	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4487054	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4487055	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4487058	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4487063	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4528395	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529649	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529650	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529652	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529653	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529664	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529666	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529668	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529676	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529680	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529691	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529702	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529709	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529714	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529722	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529724	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529744	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529749	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529766	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529782	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529791	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529838	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529893	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4529895	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545539	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545545	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545546	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545548	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545558	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545560	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545570	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545586	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545602	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545605	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545615	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545621	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545623	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545655	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545677	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545682	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545683	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545686	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545693	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545707	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545712	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545722	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545729	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545732	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545733	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545740	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545742	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545761	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545769	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545773	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545776	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545785	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545786	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545794	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545796	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4545867	T>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4546260	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546261	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546264	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546266	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546281	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546282	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546287	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546290	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546311	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546315	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546322	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546332	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546335	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546339	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546344	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546352	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546362	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546388	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546392	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546410	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546443	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546450	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546456	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546466	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546472	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546477	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546497	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546503	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546512	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546529	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546531	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546541	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546587	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546595	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546602	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546606	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546610	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546616	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546624	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546641	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546673	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546682	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546685	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546687	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546688	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546690	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546694	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546708	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546711	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4546713	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4567202	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4567229	C>T	1	contig_2_pilon:884964	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4567368	G>T	1	contig_2_pilon:884825	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4567416	G>A	1	contig_2_pilon:884777	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4567490	A>G	1	contig_2_pilon:884703	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4567584	C>T	1	contig_2_pilon:884609	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4567625	G>A	1	contig_2_pilon:884568	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4567629	C>T	1	contig_2_pilon:884564	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4567638	G>A	1	contig_2_pilon:884555	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4567650	C>T	1	contig_2_pilon:884543	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4570040	G>A	1	contig_2_pilon:884423	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4570446	T>C	1	contig_2_pilon:884017	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4570587	T>C	1	contig_2_pilon:883876	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4570600	A>T	1	contig_2_pilon:883863	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4570637	C>T	1	contig_2_pilon:883826	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4570696	T>A	1	contig_2_pilon:883767	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4570729	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4570731	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583250	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583252	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583258	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583259	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583273	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583281	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583282	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583327	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583336	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583339	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583345	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583349	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583351	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583400	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583445	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4583448	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584082	G>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584103	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584124	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584125	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584199	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584231	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584259	G>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584260	G>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584277	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584503	G>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584504	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584509	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584518	C>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584523	C>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584563	C>T	1	contig_2_pilon:1901780	True	True	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4584629	T>C	1	contig_2_pilon:1901714	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584641	C>T	1	contig_2_pilon:1901702	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584644	G>T	1	contig_2_pilon:1901699	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584677	T>C	1	contig_2_pilon:1901666	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584680	C>G	1	contig_2_pilon:1901663	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584689	A>G	1	contig_2_pilon:1901654	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584695	T>C	1	contig_2_pilon:1901648	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584707	A>C	1	contig_2_pilon:1901636	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584715	G>A	1	contig_2_pilon:1901628	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584716	A>C	1	contig_2_pilon:1901627	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584722	C>A	1	contig_2_pilon:1901621	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584726	A>G	1	contig_2_pilon:1901617	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584782	C>T	1	contig_2_pilon:1901561	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584788	A>T	1	contig_2_pilon:1901555	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584831	T>A	1	contig_2_pilon:1901518	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584857	T>C	1	contig_2_pilon:1901492	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584895	A>G	1	contig_2_pilon:1901454	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584928	T>A	1	contig_2_pilon:1901421	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584958	A>C	1	contig_2_pilon:1901391	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584963	A>C	1	contig_2_pilon:1901386	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4584988	C>T	1	contig_2_pilon:1901361	True	True	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4585018	C>T	2	contig_2_pilon:825144;contig_2_pilon:1901331	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4585117	G>A	2	contig_2_pilon:825045;contig_2_pilon:1901232	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4585129	C>T	2	contig_2_pilon:825033;contig_2_pilon:1901220	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4585139	A>C	2	contig_2_pilon:825023;contig_2_pilon:1901210	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4585225	C>T	2	contig_2_pilon:824937;contig_2_pilon:1901124	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4585240	C>T	2	contig_2_pilon:824922;contig_2_pilon:1901109	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4585246	A>G	2	contig_2_pilon:824916;contig_2_pilon:1901103	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4585252	G>A	2	contig_2_pilon:824910;contig_2_pilon:1901097	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585279	A>C	2	contig_2_pilon:824883;contig_2_pilon:1901070	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585285	C>T	2	contig_2_pilon:824877;contig_2_pilon:1901064	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585329	G>C	2	contig_2_pilon:824833;contig_2_pilon:1901019	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585348	G>A	2	contig_2_pilon:824814;contig_2_pilon:1901000	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585366	C>T	2	contig_2_pilon:824796;contig_2_pilon:1900982	True	True	True	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585375	C>T	1	contig_2_pilon:1900973	True	True	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585387	C>T	1	contig_2_pilon:1900961	True	True	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585423	T>C	1	contig_2_pilon:1900925	True	True	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585436	T>C	1	contig_2_pilon:1900912	True	True	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585447	G>A	1	contig_2_pilon:1900901	True	True	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585520	A>G	1	contig_2_pilon:1900828	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585521	A>T	1	contig_2_pilon:1900827	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585524	A>G	1	contig_2_pilon:1900824	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585554	T>C	1	contig_2_pilon:1900794	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585581	C>T	1	contig_2_pilon:1900767	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585582	A>G	1	contig_2_pilon:1900766	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585587	A>G	1	contig_2_pilon:1900761	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585588	G>A	1	contig_2_pilon:1900760	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585608	G>A	1	contig_2_pilon:1900740	True	True	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585632	T>C	1	contig_2_pilon:1900716	True	True	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585641	A>T	1	contig_2_pilon:1900707	True	True	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585692	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4585713	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4585717	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4585947	C>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4585956	A>G	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4586047	A>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4586049	C>G	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4586064	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586076	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586091	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586095	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586096	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586097	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586133	G>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586135	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586140	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586141	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586142	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586144	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586153	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586161	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586168	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586170	C>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586173	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586177	A>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586195	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586201	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586209	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586224	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586243	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4586371	G>C	1	contig_2_pilon:820590	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4586386	C>T	1	contig_2_pilon:820575	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4586404	T>G	1	contig_2_pilon:820557	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4586425	T>A	1	contig_2_pilon:820536	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4586457	C>G	1	contig_2_pilon:820504	True	True	True	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4586922	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4587152	C>A	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4587164	C>T	0		False	False	False	Intermediate Illumina AF 0.20-0.80
+MB17374_MB18413	MB17374_chromosome	4587201	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587212	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587222	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587231	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587235	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587237	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587239	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587240	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587242	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587245	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587248	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587263	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587276	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587278	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587280	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587289	T>G	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587300	C>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587335	C>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587572	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587575	C>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587600	G>A	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587626	T>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587629	C>T	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587635	A>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587665	A>C	0		False	False	False	High Illumina AF >0.80
+MB17374_MB18413	MB17374_chromosome	4587674	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587677	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587689	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587713	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587722	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587725	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587788	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587790	T>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587791	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587797	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587815	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587818	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587821	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587824	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587838	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587854	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587859	G>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587860	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587905	A>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587912	C>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587914	G>A	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587929	T>G	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587940	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587947	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587978	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4587981	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4588001	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4588004	T>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4588022	A>C	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4588025	C>T	0		False	False	False	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4823369	A>T	1	contig_2_pilon:4744461	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4823370	C>A	1	contig_2_pilon:4744462	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4823379	G>T	1	contig_2_pilon:4744471	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4823380	C>A	1	contig_2_pilon:4744472	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4952515	A>T	1	contig_2_pilon:4873607	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4952516	C>A	1	contig_2_pilon:4873608	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4952525	G>T	1	contig_2_pilon:4873617	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	4952526	C>A	1	contig_2_pilon:4873618	True	True	True	Limited Illumina raw depth <10x
+MB17374_MB18413	MB17374_chromosome	5067016	A>T	1	contig_2_pilon:4988102	True	True	True	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	5067017	C>A	1	contig_2_pilon:4988103	True	True	True	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	5067026	G>T	1	contig_2_pilon:4988112	True	True	True	No usable high-quality Illumina bases
+MB17374_MB18413	MB17374_chromosome	5067027	C>A	1	contig_2_pilon:4988113	True	True	True	No usable high-quality Illumina bases

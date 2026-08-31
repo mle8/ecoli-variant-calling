@@ -1,0 +1,5 @@
+evidence_class	total	lifted	in_mask_union_all_taxa	in_mask_pair_taxa_only	pct_mask_union_all_taxa_total	pct_mask_pair_taxa_only_total
+ALL	186	186	185	183	99.46236559139786	98.38709677419355
+High Illumina AF >0.80	7	7	7	7	100.0	100.0
+Intermediate Illumina AF 0.20-0.80	1	1	1	1	100.0	100.0
+Limited Illumina raw depth <10x	178	178	177	175	99.43820224719101	98.31460674157303

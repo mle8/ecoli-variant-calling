@@ -1,0 +1,4 @@
+"Pair","Total atomized discordant positions","DviONT-only positions","Snippy-only positions","Same-position/different-ALT","Limited Illumina callability among DviONT-only","High Illumina AF for DviONT ALT","Intermediate Illumina AF for DviONT ALT","Low Illumina AF for DviONT ALT","DviONT-only in/near ONT structural-break interval","Projected to Aim 2 group reference","Gubbins-masked among projected positions","Not projectable to Aim 2 group reference"
+"MB10129/MB16388",203,"186 (91.6%)","13 (6.4%)","4 (2%)","178 (95.7%)","7 (3.8%)","1 (0.5%)","0 (0%)","186 (100%)","186 (100%)","185/186 (99.5%)","0 (0%)"
+"MB17374/MB18413",1639,"1599 (97.6%)","38 (2.3%)","2 (0.1%)","1004 (62.8%)","97 (6.1%)","319 (19.9%)","179 (11.2%)","1590 (99.4%)","658 (41.2%)","656/658 (99.7%)","941 (58.8%)"
+"Combined",1842,"1785 (96.9%)","51 (2.8%)","6 (0.3%)","1182 (66.2%)","104 (5.8%)","320 (17.9%)","179 (10%)","1776 (99.5%)","844 (47.3%)","841/844 (99.6%)","941 (52.7%)"
