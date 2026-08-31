@@ -1,10 +1,10 @@
 # Final Aim 1.1 analysis
 
-Run these scripts from this directory. They read the existing historical evaluation
-workbook at `../../callers_aligners_analysis/all_callers_aligners_results.xlsx` and
-write figures and result tables to the current directory. The workbook is not copied
-or modified here. It contains the vcfdist summary rows needed by the scripts; raw VCFs
-and per-comparison vcfdist directories are not retained in this repository.
+Run these scripts from this directory. The retained master evaluation workbook belongs
+at `../results/evaluation/all_callers_aligners_results.xlsx`. The scripts read that
+workbook and write figures and result tables to the current directory without modifying
+the workbook. It contains the vcfdist summary rows needed by the scripts; raw VCFs and
+per-comparison vcfdist directories are not retained in this repository.
 
 All final analyses filter to unthresholded vcfdist results (`Threshold = NONE`), as
 specified in the final thesis.
