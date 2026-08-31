@@ -218,9 +218,10 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Aim 1.1 generated sequencing inputs and outputs
-aim1_simulation/donors/
-aim1_simulation/truth_sets/
-aim1_simulation/results/
+aim1_1_simulation/donors/
+aim1_1_simulation/truth_sets/
+aim1_1_simulation/results/*
+!aim1_1_simulation/results/README.md
 **/qc_reports/
 *.sif
 *.simg

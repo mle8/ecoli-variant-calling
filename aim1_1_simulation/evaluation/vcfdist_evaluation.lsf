@@ -1,0 +1,116 @@
+#!/bin/bash
+#BSUB -J vcfdist_evaluation
+#BSUB -o vcfdist_evaluation.%J.out
+#BSUB -e vcfdist_evaluation.%J.err
+#BSUB -W 48:00
+#BSUB -q long
+#BSUB -n 2
+#BSUB -M 32
+#BSUB -R "rusage[mem=32]"
+
+# Edit these
+REFERENCE="/path/to/MB9081.fna"
+MANIFEST="/path/to/aim1_1_simulation/donor_selection/donor_manifest.tsv"
+TRUTH_DIR="/path/to/truth_sets"
+DVIONT_DIR="/path/to/dviont_output"
+DEEPVARIANT_MINIMAP2_DIR="/path/to/deepvariant_minimap2_output"
+DEEPVARIANT_WINNOWMAP_DIR="/path/to/deepvariant_winnowmap_output"
+MEDAKA_DIR="/path/to/medaka_output"
+OUTPUT_DIR="/path/to/vcfdist_evaluation"
+VCFDIST_ENV="aim1-vcfdist"
+THREADS=2
+
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$VCFDIST_ENV"
+mkdir -p "$OUTPUT_DIR/comparisons"
+
+summary="$OUTPUT_DIR/vcfdist_summary.tsv"
+printf "Sample\tANI\tANI_tier\tTier\tCaller\tAligner\tVCF_Type\tThreshold\tMin_Qual\tTP\tFP\tFN\tPrecision\tRecall\tF1\n" > "$summary"
+
+profiles=(R9_Albacore R9.4.1_Guppy_HAC R10_K14_simplex_SUP R10_K14_mixed_SUP R10_K14_duplex_SUP)
+models=(Clair3-R10-bacteria Clair3-R10 Clair3-R9)
+
+tail -n +2 "$MANIFEST" | while IFS=$'\t' read -r sample source accession namespace biosample bioproject ani aligned_ref aligned_query ani_tier; do
+    for profile in "${profiles[@]}"; do
+        case "$profile" in
+            R9_Albacore) tier="R9_fast" ;;
+            R9.4.1_Guppy_HAC) tier="R9_hac" ;;
+            R10_K14_simplex_SUP) tier="R10_simplex" ;;
+            R10_K14_mixed_SUP) tier="R10_mixed" ;;
+            R10_K14_duplex_SUP) tier="R10_duplex" ;;
+        esac
+
+        for aligner in minimap2 winnowmap; do
+            callers=("${models[@]}" DeepVariant)
+            if [ "$aligner" = "minimap2" ]; then
+                callers+=(Medaka)
+            fi
+
+            for caller in "${callers[@]}"; do
+                case "$caller:$aligner" in
+                    Clair3-R10-bacteria:*) model="r1041_e82_400bps_sup_v430_bacteria_finetuned" ;;
+                    Clair3-R10:*) model="r1041_e82_400bps_sup_v500" ;;
+                    Clair3-R9:*) model="r941_prom_sup_g5014" ;;
+                esac
+
+                case "$caller:$aligner" in
+                    Clair3-*:*) pred="$DVIONT_DIR/$aligner/$model/$profile/$sample/clair3/merge_output.vcf.gz" ;;
+                    DeepVariant:minimap2) pred="$DEEPVARIANT_MINIMAP2_DIR/$profile/$sample/output.vcf.gz" ;;
+                    DeepVariant:winnowmap) pred="$DEEPVARIANT_WINNOWMAP_DIR/$profile/$sample/output.vcf.gz" ;;
+                    Medaka:minimap2) pred="$MEDAKA_DIR/$profile/$sample/medaka.vcf.gz" ;;
+                esac
+                truth="$TRUTH_DIR/$sample/apply.vcf.gz"
+
+                if [ ! -f "$truth" ] || [ ! -f "$pred" ]; then
+                    echo "Missing truth or prediction: $sample $profile $caller $aligner" >&2
+                    continue
+                fi
+
+                tmpdir=$(mktemp -d)
+                pred_for_norm="$pred"
+
+                # DeepVariant output includes homozygous-reference and symbolic nonvariant records.
+                if [ "$caller" = "DeepVariant" ]; then
+                    pred_for_norm="$tmpdir/pred.filtered.vcf.gz"
+                    bcftools view -i 'GT!="0/0" && GT!="." && ALT!="." && ALT!="<*>"' "$pred" -Oz -o "$pred_for_norm"
+                    tabix -f -p vcf "$pred_for_norm"
+                fi
+
+                # Decompose and left-normalize both callsets against the benchmark reference.
+                bcftools norm -f "$REFERENCE" -m -both "$truth" -Oz -o "$tmpdir/truth.norm.vcf.gz"
+                bcftools norm -f "$REFERENCE" -m -both "$pred_for_norm" -Oz -o "$tmpdir/pred.norm.vcf.gz"
+
+                # Remove GT so diploid caller encodings can be compared as haploid calls.
+                bcftools annotate -x FORMAT/GT "$tmpdir/truth.norm.vcf.gz" -Oz -o "$tmpdir/truth.hap.vcf.gz"
+                bcftools annotate -x FORMAT/GT "$tmpdir/pred.norm.vcf.gz" -Oz -o "$tmpdir/pred.hap.vcf.gz"
+
+                for type in SNP INDEL; do
+                    if [ "$type" = "SNP" ]; then variant_selector="snps"; else variant_selector="indels"; fi
+                    bcftools view -v "$variant_selector" "$tmpdir/truth.hap.vcf.gz" -Oz -o "$tmpdir/truth.$type.vcf.gz"
+                    bcftools view -v "$variant_selector" "$tmpdir/pred.hap.vcf.gz" -Oz -o "$tmpdir/pred.$type.vcf.gz"
+                    tabix -f -p vcf "$tmpdir/truth.$type.vcf.gz"
+                    tabix -f -p vcf "$tmpdir/pred.$type.vcf.gz"
+
+                    comparison_dir="$OUTPUT_DIR/comparisons/$aligner/$caller/$profile/${sample}_$type"
+                    mkdir -p "$comparison_dir"
+                    prefix="$comparison_dir/$sample"
+                    vcfdist "$tmpdir/pred.$type.vcf.gz" "$tmpdir/truth.$type.vcf.gz" "$REFERENCE" -p "$prefix" -t "$THREADS" --verbosity 1
+
+                    pr_summary="${prefix}precision-recall-summary.tsv"
+                    if [ -f "$pr_summary" ]; then
+                        awk -F'\t' -v sample="$sample" -v ani="$ani" -v ani_tier="$ani_tier" -v tier="$tier" -v caller="$caller" -v aligner="$aligner" -v type="$type" '
+                            BEGIN { OFS="\t" }
+                            NR == 1 { for (i=1; i<=NF; i++) h[$i]=i; next }
+                            $h["VAR_TYPE"] == type && ($h["TRUTH_TP"]+$h["TRUTH_FN"]+$h["QUERY_FP"] > 0) {
+                                print sample, ani, ani_tier, tier, caller, aligner, type,
+                                      $h["THRESHOLD"], $h["MIN_QUAL"], $h["TRUTH_TP"],
+                                      $h["QUERY_FP"], $h["TRUTH_FN"], $h["PREC"],
+                                      $h["RECALL"], $h["F1_SCORE"]
+                            }' "$pr_summary" >> "$summary"
+                    fi
+                done
+                rm -rf "$tmpdir"
+            done
+        done
+    done
+done

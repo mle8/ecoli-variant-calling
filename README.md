@@ -4,4 +4,6 @@ Reproducibility scripts and analysis workflows for benchmarking Oxford Nanopore 
 
 ## Workflows
 
-- [`aim1_simulation/`](aim1_simulation/) documents the Aim 1.1 simulated-read benchmark. The current first pass contains donor metadata, truth/mutant-reference generation, and Badread simulation organization.
+- [`aim1_1_simulation/`](aim1_1_simulation/) contains the completed Aim 1.1 simulated-read benchmark: donor selection, truth generation, read simulation, read QC, variant calling, vcfdist evaluation, and final statistical analysis and figures.
+
+The historical source directories `callers_aligners_analysis/`, `scripts/`, `envs/`, and `scripts_aim2/` remain in place as archive material.
