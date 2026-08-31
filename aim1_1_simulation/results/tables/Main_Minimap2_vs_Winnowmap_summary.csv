@@ -1,0 +1,11 @@
+"VCF_Type","Tier_label","Minimap2_preset","caller_comparisons","raw_significant_Minimap2_higher","raw_significant_Winnowmap_higher","raw_not_significant","Holm_significant_Minimap2_higher","Holm_significant_Winnowmap_higher","Holm_not_significant","minimum_median_delta_percentage_points","maximum_median_delta_percentage_points"
+"SNP","R9 fast","map-ont",4,0,4,0,0,4,0,-0.2,-0.0612500000000016
+"SNP","R9 hac","map-ont",4,4,0,0,4,0,0,0.0097999999999987,0.0158999999999965
+"SNP","R10 simplex","lr:hq",4,4,0,0,4,0,0,0.00904999999999934,0.0261000000000067
+"SNP","R10 mixed","lr:hq",4,4,0,0,4,0,0,0.00860000000000305,0.0174999999999981
+"SNP","R10 duplex","lr:hq",4,4,0,0,4,0,0,0.00574999999999881,0.0144999999999951
+"INDEL","R9 fast","map-ont",4,0,4,0,0,4,0,-2.31985,-1.1094
+"INDEL","R9 hac","map-ont",4,0,0,4,0,0,4,0,0.0806499999999988
+"INDEL","R10 simplex","lr:hq",4,0,0,3,0,0,4,0,0
+"INDEL","R10 mixed","lr:hq",4,0,0,4,0,0,4,0,0.0149999999999983
+"INDEL","R10 duplex","lr:hq",4,1,0,0,1,0,0,0,0.110650000000001
