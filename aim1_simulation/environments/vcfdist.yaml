@@ -1,0 +1,9 @@
+name: aim1-vcfdist
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  # Reproducibility specification; the thesis records vcfdist 2.6.4.
+  - vcfdist=2.6.4
+  - bcftools=1.21
+  - htslib=1.21
