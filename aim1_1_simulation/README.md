@@ -61,4 +61,4 @@ The environment YAMLs are installation specifications. Some were reconstructed a
 
 ## Generated files
 
-Generated truth sets, FASTQs, QC reports, alignments, VCFs, model data, container images, per-comparison vcfdist output, and LSF logs are excluded from version control. The final R scripts read the existing historical `../callers_aligners_analysis/all_callers_aligners_results.xlsx` workbook in place; it is not copied into this directory.
+Generated truth sets, FASTQs, QC reports, alignments, VCFs, model data, container images, per-comparison vcfdist output, and LSF logs are excluded from version control. Retained final outputs are organized under `results/`; the master evaluation workbook belongs at `results/evaluation/all_callers_aligners_results.xlsx`.

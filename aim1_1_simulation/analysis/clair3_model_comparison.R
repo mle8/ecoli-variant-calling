@@ -39,7 +39,7 @@ library(scales)
 # 1. LOAD DATA
 # ================================================================
 
-input_file <- "../../callers_aligners_analysis/all_callers_aligners_results.xlsx"
+input_file <- "../results/evaluation/all_callers_aligners_results.xlsx"
 
 dat <- read_excel(input_file) %>%
   filter(
