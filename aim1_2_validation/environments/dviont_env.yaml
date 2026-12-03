@@ -23,4 +23,3 @@ dependencies:
   - snp-dists
   - samtools[version='>=1.20']
   - minimap2
-prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/dviont_env

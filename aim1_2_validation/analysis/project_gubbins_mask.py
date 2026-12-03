@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Project DviONT-only sites to group coordinates and lift Gubbins mask intervals.
+# Inputs: discordant-position TSV, pair-to-group PAF, Gubbins GFF and optional evidence TSV.
+# Outputs: per-site overlap and summary TSVs, plus lifted pair-reference mask intervals.
 
 import argparse
 import csv

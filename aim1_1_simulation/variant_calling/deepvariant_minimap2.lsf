@@ -11,7 +11,7 @@
 
 # Edit these
 READS_DIR="/path/to/simulated_reads"
-REFERENCE="/path/to/MB9081.fna"
+REFERENCE="${REFERENCE:-aim1_1_simulation/reference_genome/MB9081.fna}"
 OUTPUT_DIR="/path/to/deepvariant_minimap2_output"
 ALIGNMENT_ENV="aim1-deepvariant-alignment"
 DEEPVARIANT_IMAGE="/path/to/deepvariant_1.9.0.sif"

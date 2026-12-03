@@ -5,4 +5,3 @@ channels:
   - r
 dependencies:
   - fastp
-prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/fastp_env

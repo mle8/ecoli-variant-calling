@@ -12,6 +12,8 @@
 # - Lift Aim 2 Gubbins mask intervals from group-reference coordinates
 #   back onto the Aim 1.2 pair-specific reference coordinates using PAF.
 #
+# Run from aim1_2_validation/. Inputs are the retained position TSVs, PAFs and archived GFFs.
+# Outputs are lifted-mask TSVs and the genome-track PDF and PNG.
 # Required packages:
 # install.packages(c("ggplot2", "dplyr", "stringr", "patchwork"))
 # ============================================================
@@ -32,7 +34,7 @@ pairs <- list(
     label = "MB10129/MB16388",
     reference_label = "MB10129",
     discordant_positions = "results/tables/discordant_positions_MB10129.tsv",
-    gubbins_gff = "results/projection_inputs/HC400_primary_B2_ST1193_like_cluster20_n60_pairs19.gubbins.recombination_predictions_MB10129.gff",
+    gubbins_gff = "../archive/aim2/projection_inputs/HC400_primary_B2_ST1193_like_cluster20_n60_pairs19.gubbins.recombination_predictions_MB10129.gff",
     paf = "results/projection_inputs/MB3918_to_MB10129.paf",
     genome_length = 4985966
   ),
@@ -40,13 +42,14 @@ pairs <- list(
     label = "MB17374/MB18413",
     reference_label = "MB17374",
     discordant_positions = "results/tables/discordant_positions_MB17374.tsv",
-    gubbins_gff = "results/projection_inputs/HC400_primary_B2_ST131_like_cluster8_n143_pairs52.gubbins.recombination_predictions_MB17374.gff",
+    gubbins_gff = "../archive/aim2/projection_inputs/HC400_primary_B2_ST131_like_cluster8_n143_pairs52.gubbins.recombination_predictions_MB17374.gff",
     paf = "results/projection_inputs/MB10992_to_MB17374.paf",
     genome_length = 5128120
   )
 )
 
-outdir <- "aim12_genome_gubbins_track"
+args <- commandArgs(trailingOnly = TRUE)
+outdir <- if (length(args)) args[1] else "aim12_genome_gubbins_track"
 dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
 
 # -----------------------------

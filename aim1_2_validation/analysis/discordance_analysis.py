@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Compare atomized outlier SNPs and review Illumina evidence and ONT structural context.
+# Inputs: pair/reference identifiers, an index FASTA, two VCFs and both BAMs.
+# Outputs: atomized VCFs, position/evidence tables, review loci and overlap summaries.
 
 import argparse
 import csv

@@ -10,7 +10,7 @@
 
 # Edit these
 READS_DIR="/path/to/simulated_reads"
-REFERENCE="/path/to/MB9081.fna"
+REFERENCE="${REFERENCE:-aim1_1_simulation/reference_genome/MB9081.fna}"
 OUTPUT_DIR="/path/to/medaka_output"
 MEDAKA_ENV="aim1-medaka"
 THREADS=4

@@ -9,7 +9,7 @@
 #BSUB -R "rusage[mem=32]"
 
 # Edit these
-REFERENCE="/path/to/MB9081.fna"
+REFERENCE="${REFERENCE:-aim1_1_simulation/reference_genome/MB9081.fna}"
 MANIFEST="/path/to/aim1_1_simulation/donor_selection/donor_manifest.tsv"
 TRUTH_DIR="/path/to/truth_sets"
 DVIONT_DIR="/path/to/dviont_output"

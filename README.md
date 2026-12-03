@@ -1,8 +1,8 @@
-# _E. coli_ ONT variant-calling reproducibility repository
+# E. coli ONT variant-calling reproducibility repository
 
-Reproducibility scripts and analysis workflows for benchmarking Oxford Nanopore Technologies (ONT) variant calling and deriving lineage-aware SNP thresholds for *Escherichia coli* outbreak genomics.
+The [final thesis](Thesis_Manuscript_MinhLe_Final.docx) describes the scientific methods and results for the simulation benchmark, empirical validation, and lineage-aware SNP thresholds.
 
-## Workflows
-
-- [`aim1_1_simulation/`](aim1_1_simulation/) contains the completed Aim 1.1 simulated-read benchmark: donor selection, truth generation, read simulation, read QC, variant calling, vcfdist evaluation, and statistical analysis and figures.
-- [`aim1_2_validation/`](aim1_2_validation/) contains the empirical ONT versus Illumina SNP concordance workflow and the evidence, structural-context, and Gubbins-mask analyses of the two high-discordance pairs.
+- [Aim 1.1 · Simulation benchmark](aim1_1_simulation/README.md) compares ONT alignment and variant-calling configurations against simulated truth. It contains the MB9081 reference chromosome, donor selection and simulation materials, caller and vcfdist scripts, and retained statistical tables, figure data, and figures.
+- [Aim 1.2 · Empirical validation](aim1_2_validation/README.md) compares DviONT/Clair3 with matched Illumina/Snippy calls on common pair-specific references. It documents the primary SNP-callset comparison, manual discordance review, and detailed analyses of the two high-discordance pairs, with scripts, tables, and figures.
+- [Sequencing metadata and QC](sequencing_metadata_qc/README.md) contains sequencing/run metadata and laboratory QC records, including Qubit measurements and DNA integrity numbers (DIN).
+- [Archived Aim 2](archive/aim2/README.md) contains the lineage-aware SNP-threshold work for provenance and reference. [Supporting field workflows](archive/field_workflows/README.md) contain shared sequencing and assembly preparation material.
