@@ -10,7 +10,7 @@
 #BSUB -R "rusage[mem=256]"
 
 # Edit these
-REFERENCE="/path/to/MB9081.fna"
+REFERENCE="${REFERENCE:-aim1_1_simulation/reference_genome/MB9081.fna}"
 DONOR_DIR="/path/to/donors"
 OUTPUT_DIR="/path/to/truth_sets"
 TRUTH_SCRIPT="/path/to/create_mutref_local.py"

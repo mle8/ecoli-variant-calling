@@ -26,11 +26,11 @@ The final R analyses use the same evaluation workbook independently. See [analys
 
 ## Reference and donors
 
-`../MB9081.fna` is the simulation reference (BioSample `SAMN28174088`; SRA `SRS12965117`). The 40 donors comprise 10 genomes in each nominal ANI tier (100%, 99.5%, 98.5%, and 97%). `donor_selection/donor_manifest.tsv` records donor identifiers, accessions, skani ANI, reciprocal aligned percentages, and ANI tiers. `donor_selection/checkm2_selected_donors.tsv` contains the corresponding CheckM2 results.
+The [MB9081 chromosome](reference_genome/README.md) is the simulation reference. The 40 donors comprise 10 genomes in each nominal ANI tier (100%, 99.5%, 98.5%, and 97%). `donor_selection/donor_manifest.tsv` records donor identifiers, accessions, skani ANI, reciprocal aligned percentages, and ANI tiers. `donor_selection/checkm2_selected_donors.tsv` contains the corresponding CheckM2 results.
 
 ## Scripts
 
-Edit the variables under `# Edit these` in each LSF and submit it with `bsub < script.lsf`.
+From the repository root, edit the variables under `# Edit these` in each LSF and submit it with `bsub < script.lsf`. The default reference path is `aim1_1_simulation/reference_genome/MB9081.fna`, relative to that working directory.
 
 | Stage | Script | Runtime |
 | --- | --- | --- |

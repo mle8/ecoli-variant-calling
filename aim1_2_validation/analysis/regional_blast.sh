@@ -1,6 +1,8 @@
 #!/bin/bash
 
-# Optional helper for manual regional review.
+# Compare a reference region against the index reference and recurrent assembly.
+# Inputs: locus name, contig, inclusive bounds, two FASTAs and an output directory.
+# Outputs: extracted FASTA, BLAST tables/databases, and a regional Minimap2 PAF.
 # Usage: regional_blast.sh NAME CONTIG START END REFERENCE RECURRENT_ASSEMBLY OUTDIR
 
 NAME="$1"

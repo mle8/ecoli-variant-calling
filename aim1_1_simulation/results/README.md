@@ -10,10 +10,4 @@
 | Clair3 model comparison | `Clair3_model_comparison_heatmap_combined.{pdf,png}`, separate SNP and INDEL heatmaps, heatmap-data CSV, `Clair3_Friedman_results.csv`, `Clair3_pairwise_Wilcoxon_Bonferroni_results.csv`, and `Clair3_model_statistical_analysis.xlsx`. | Figure 4 and Tables S3–S4 |
 | Simulated donors | `Table_1_simulated_donor_genome_characteristics.xlsx`. | Table 1 |
 
-## Historical and diagnostic outputs
-
-- `F1_scores_all_ANI_BEST_selected_aligners` PDF, PNG and source CSV use the vcfdist `BEST` quality threshold. They are retained as diagnostics.
-- The `R9_*_NONE.csv` and `R10_wilcoxon_results_NONE.csv` tables, R9 and R10 delta plots, and `DviONT_statistical_results.xlsx` come from the earlier aligner comparisons. The `all_callers_aligners_NONE_threshold_analysis.xlsx` and `all_callers_aligners_statistical_analysis.xlsx` workbooks retain earlier analyses and audit sheets. The workbook assembly procedure is undocumented.
-- The combined Minimap2/Winnowmap PDF without `_orange` and the `_combined_new.png` are alternate renderings with an unclear generating revision. The current script writes the `_combined_orange` files.
-
-The former top-level caller/aligner directory contained 27 byte-identical copies of files already in these result folders. The existing copies are canonical. Unique tables, figure data and figures were moved into the same result folders with their original filenames. Generated sequencing intermediates remain outside version control.
+The retained combined aligner heatmap is available in several renderings. The current script generates the orange rendering. Generated sequencing intermediates remain outside version control.

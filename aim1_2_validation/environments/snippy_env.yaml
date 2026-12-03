@@ -5,4 +5,3 @@ channels:
   - r
 dependencies:
   - snippy
-prefix: /rsrch8/home/hlth_prof/mle8/miniforge3/envs/snippy_env
