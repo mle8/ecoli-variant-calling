@@ -31,17 +31,17 @@ pairs <- list(
   MB10129_MB16388 = list(
     label = "MB10129/MB16388",
     reference_label = "MB10129",
-    discordant_positions = "discordant_positions_MB10129.tsv",
-    gubbins_gff = "HC400_primary_B2_ST1193_like_cluster20_n60_pairs19.gubbins.recombination_predictions_MB10129.gff",
-    paf = "MB3918_to_MB10129.paf",
+    discordant_positions = "results/tables/discordant_positions_MB10129.tsv",
+    gubbins_gff = "results/projection_inputs/HC400_primary_B2_ST1193_like_cluster20_n60_pairs19.gubbins.recombination_predictions_MB10129.gff",
+    paf = "results/projection_inputs/MB3918_to_MB10129.paf",
     genome_length = 4985966
   ),
   MB17374_MB18413 = list(
     label = "MB17374/MB18413",
     reference_label = "MB17374",
-    discordant_positions = "discordant_positions_MB17374.tsv",
-    gubbins_gff = "HC400_primary_B2_ST131_like_cluster8_n143_pairs52.gubbins.recombination_predictions_MB17374.gff",
-    paf = "MB10992_to_MB17374.paf",
+    discordant_positions = "results/tables/discordant_positions_MB17374.tsv",
+    gubbins_gff = "results/projection_inputs/HC400_primary_B2_ST131_like_cluster8_n143_pairs52.gubbins.recombination_predictions_MB17374.gff",
+    paf = "results/projection_inputs/MB10992_to_MB17374.paf",
     genome_length = 5128120
   )
 )

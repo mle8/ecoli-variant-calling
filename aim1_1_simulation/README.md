@@ -1,6 +1,6 @@
 # Aim 1.1: simulated ONT variant-calling benchmark
 
-This directory contains the reproducibility materials for the Aim 1.1 benchmark described in the final thesis. The manuscript is authoritative for reported software versions, models, and analysis settings.
+This directory contains the reproducibility materials for the Aim 1.1 benchmark described in the final thesis. The [final thesis](../Thesis_Manuscript_MinhLe_Final.docx) is authoritative for reported software versions, models, and analysis settings.
 
 ## Workflow
 
@@ -17,10 +17,12 @@ variant calling (DviONT/Clair3, DeepVariant, Medaka)
     ↓
 vcfdist evaluation
     ↓
-statistical analysis
+statistical analysis and retained figures/tables
+    ↓
+selected DviONT configuration for Aim 1.2 and downstream SNP distances
 ```
 
-The workflow is complete through the final statistical analyses and figures.
+The final R analyses use the same evaluation workbook independently. See [analysis](analysis/README.md) for a reporting order and [retained results](results/README.md) for the output inventory.
 
 ## Reference and donors
 
@@ -58,6 +60,8 @@ The environment YAMLs are installation specifications. Some were reconstructed a
 - Final figures and statistics use unthresholded vcfdist rows (`Threshold = NONE`), not the `BEST` quality-threshold rows also emitted by vcfdist.
 - Final paired aligner comparisons contrast profile-matched Minimap2 (`map-ont` for R9 and `lr:hq` for R10) with Winnowmap; Medaka is excluded because it performs its own Minimap2-based processing.
 - The three Clair3 models are compared within each read-profile and variant-class family using Friedman omnibus tests and paired Wilcoxon post hoc tests with the manuscript-specified correction.
+
+The thesis carried forward native Clair3-R10-bacteria calls from DviONT v0.3.1 with Minimap2 `ont-q20` for [Aim 1.2 empirical validation](../aim1_2_validation/README.md) and downstream SNP-distance modeling. Clair3-R10 was the secondary empirical comparator.
 
 ## Generated files
 
