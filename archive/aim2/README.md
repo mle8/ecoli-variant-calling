@@ -5,6 +5,6 @@ These materials document the 492-isolate population-structure and SNP-threshold 
 - [`scripts/`](scripts/) contains the cgMLST/chewBBACA, pHierCC/HCCeval, PopPUNK, lineage selection and reference preparation, DviONT cohort, Gubbins, SNP-distance, and threshold modeling workflows.
 - [`metadata/`](metadata/) contains the 492-isolate cohort metadata. [`environments/`](environments/) contains Aim 2-specific environment specifications and exports.
 - [`projection_inputs/`](projection_inputs/) contains the two group-reference Gubbins predictions also read by Aim 1.2. Aim 1.2 retains its pair-to-group PAFs and the outputs of its own overlap analysis.
-- [`preliminary/`](preliminary/) contains earlier cgMLST and Gubbins jobs related to the cohort analysis.
+- [`preliminary/`](preliminary/) contains cgMLST and Gubbins jobs for cohort profiling.
 
-The archive preserves the checked-in provenance. Its jobs may contain original cluster paths and depend on inputs and generated cohort outputs held outside this repository.
+Set the job paths for your computing environment and supply the cohort inputs and generated outputs required by each job.

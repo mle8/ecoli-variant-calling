@@ -10,4 +10,4 @@
 | Clair3 model comparison | `Clair3_model_comparison_heatmap_combined.{pdf,png}`, separate SNP and INDEL heatmaps, heatmap-data CSV, `Clair3_Friedman_results.csv`, `Clair3_pairwise_Wilcoxon_Bonferroni_results.csv`, and `Clair3_model_statistical_analysis.xlsx`. | Figure 4 and Tables S3–S4 |
 | Simulated donors | `Table_1_simulated_donor_genome_characteristics.xlsx`. | Table 1 |
 
-The retained combined aligner heatmap is available in several renderings. The current script generates the orange rendering. Generated sequencing intermediates remain outside version control.
+Sequencing intermediates are generated during evaluation.

@@ -30,7 +30,7 @@ The [MB9081 chromosome](reference_genome/README.md) is the simulation reference.
 
 ## Scripts
 
-From the repository root, edit the variables under `# Edit these` in each LSF and submit it with `bsub < script.lsf`. The default reference path is `aim1_1_simulation/reference_genome/MB9081.fna`, relative to that working directory.
+From the repository root, edit the variables under `# Edit these` in each LSF and submit it with `bsub < script.lsf`. Set `TRUTH_SCRIPT` to `aim1_1_simulation/truth_generation/create_mutref_local.py` for truth generation. The default reference path is `aim1_1_simulation/reference_genome/MB9081.fna`, relative to that working directory.
 
 | Stage | Script | Runtime |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ From the repository root, edit the variables under `# Edit these` in each LSF an
 | vcfdist evaluation | `evaluation/vcfdist_evaluation.lsf` | `environments/vcfdist.yaml` (vcfdist 2.6.4) |
 | Statistical analysis and figures | `analysis/*.R` | R packages documented in `analysis/README.md` |
 
-The environment YAMLs are installation specifications. Some were reconstructed and are not exact historical exports; the primary scientific tool versions follow the final manuscript.
+Use the YAML files under `environments/` to create the tool environments for each stage.
 
 ## Analysis settings
 
@@ -57,7 +57,7 @@ The environment YAMLs are installation specifications. Some were reconstructed a
 - Medaka v2.1.1 uses the read-profile-specific models listed in `medaka.lsf`; no Winnowmap Medaka workflow was evaluated.
 - `truth_sets/<sample>/apply.vcf.gz` is the benchmark truth; `truth.vcf.gz` is only the inverse reconstruction check.
 - The evaluator uses native Clair3 `merge_output.vcf.gz`, DeepVariant `output.vcf.gz`, and Medaka `medaka.vcf.gz`. DeepVariant nonvariant records are removed before normalization, and SNPs and INDELs are evaluated separately.
-- Final figures and statistics use unthresholded vcfdist rows (`Threshold = NONE`), not the `BEST` quality-threshold rows also emitted by vcfdist.
+- Figures and statistics use unthresholded vcfdist rows (`Threshold = NONE`).
 - Final paired aligner comparisons contrast profile-matched Minimap2 (`map-ont` for R9 and `lr:hq` for R10) with Winnowmap; Medaka is excluded because it performs its own Minimap2-based processing.
 - The three Clair3 models are compared within each read-profile and variant-class family using Friedman omnibus tests and paired Wilcoxon post hoc tests with the manuscript-specified correction.
 
