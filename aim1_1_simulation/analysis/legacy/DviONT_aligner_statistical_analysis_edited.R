@@ -11,7 +11,7 @@ library(writexl)
 # 1. LOAD AND CLEAN DATA
 # ================================================================
 
-input_file <- "all_callers_aligners_results.xlsx"
+input_file <- "../results/evaluation/all_callers_aligners_results.xlsx"
 
 dat <- read_excel(input_file) %>%
   filter(Threshold == "NONE") %>%
