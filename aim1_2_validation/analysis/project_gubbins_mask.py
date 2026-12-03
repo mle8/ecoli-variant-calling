@@ -212,9 +212,8 @@ def main():
             if tpos0 is not None:
                 mappings.append((segment[4], tpos0))
 
-        # Historical projection treated a site inside a PAF-aligned span as
-        # projectable even if it fell in a short query-side insertion. Use the
-        # exact CIGAR mapping when available, then fall back to the aligned span.
+        # Prefer exact CIGAR mappings. For sites without an exact mapping,
+        # try the reverse-strand PAF span, including short query-side insertions.
         if not mappings:
             for span in spans_by_query.get(site["contig"], []):
                 _, qstart, qend, strand, tname, tstart, tend = span

@@ -23,7 +23,6 @@ specified in the final thesis.
   correction within each read-profile by variant-class family.
 
 The R scripts require `readxl`, `dplyr`/`tidyr` (or `tidyverse`), `purrr`, `ggplot2`,
-`writexl`, `scales`, `paletteer`, and `patchwork`. Package versions were not recoverable
-from the thesis, so no exact historical R environment is claimed.
+`writexl`, `scales`, `paletteer`, and `readr`.
 
 Load `readr` before sourcing `clair3_model_comparison.R` in a clean session. The script calls `write_csv()`. The caller plots use the `palettetown::salamence` palette through `paletteer`. See [retained results](../results/README.md) for the output inventory.
